@@ -1487,11 +1487,49 @@
     // =========================================================================
     // 3. DUAL-ENGINE TTS (EXACT zh-HK / zh-CN / en-US + CLOUD TTS FALLBACK)
     // =========================================================================
+    let sharedAudioPlayer = null;
+    let ttsPlaybackToken = 0;
+    let mobileAudioUnlocked = false;
+
+    function getSharedAudioPlayer() {
+      if (!sharedAudioPlayer) {
+        sharedAudioPlayer = new Audio();
+        sharedAudioPlayer.preload = 'auto';
+        sharedAudioPlayer.setAttribute('playsinline', 'true');
+      }
+      return sharedAudioPlayer;
+    }
+
+    function unlockMobileAudioEngines() {
+      if (mobileAudioUnlocked) return;
+      mobileAudioUnlocked = true;
+      ensureAudioCtx();
+      if ('speechSynthesis' in window) {
+        try {
+          const primer = new SpeechSynthesisUtterance('');
+          primer.volume = 0;
+          window.speechSynthesis.speak(primer);
+        } catch (_) {}
+      }
+      // Prime shared HTML5 audio element silently on first touch so all 3 languages play on mobile
+      try {
+        const audio = getSharedAudioPlayer();
+        if (!audio.src) {
+          audio.muted = true;
+          audio.play().catch(() => {});
+          audio.pause();
+          audio.muted = false;
+        }
+      } catch (_) {}
+    }
+
     function stopAllGuideAudio() {
+      ttsPlaybackToken++;
       if (activeGuideAudio) {
         try {
           activeGuideAudio.pause();
-          activeGuideAudio.currentTime = 0;
+          activeGuideAudio.onended = null;
+          activeGuideAudio.onerror = null;
         } catch (_) {}
         activeGuideAudio = null;
       }
@@ -1501,16 +1539,38 @@
     }
 
     function stopAllPronounceAudio() {
+      ttsPlaybackToken++;
       if (activePronounceAudio) {
         try {
           activePronounceAudio.pause();
-          activePronounceAudio.currentTime = 0;
+          activePronounceAudio.onended = null;
+          activePronounceAudio.onerror = null;
         } catch (_) {}
         activePronounceAudio = null;
       }
       if ('speechSynthesis' in window) {
         try { window.speechSynthesis.cancel(); } catch (_) {}
       }
+    }
+
+    function splitTextIntoTtsChunks(text, maxLen = 150) {
+      const clean = (text || '').trim();
+      if (clean.length <= maxLen) return [clean];
+      const parts = clean.match(/[^。！？!?]+[。！？!?]?/g) || [clean];
+      const chunks = [];
+      let current = '';
+      for (const p of parts) {
+        const trimmed = p.trim();
+        if (!trimmed) continue;
+        if ((current + ' ' + trimmed).trim().length <= maxLen) {
+          current = (current + ' ' + trimmed).trim();
+        } else {
+          if (current) chunks.push(current);
+          current = trimmed.slice(0, maxLen);
+        }
+      }
+      if (current) chunks.push(current);
+      return chunks.length ? chunks : [clean.slice(0, maxLen)];
     }
 
     function findStrictVoice(langCode) {
@@ -1551,109 +1611,157 @@
         (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     }
 
-    function speakWithDualEngine(text, langCode, isPronunciation = false) {
+    function speakWithDualEngine(text, langCode, isPronunciation = false, isAutoplay = false) {
       if (!text) return;
       ensureAudioCtx();
       stopAllGuideAudio();
       stopAllPronounceAudio();
 
+      const myToken = ++ttsPlaybackToken;
       const tlMap = { 'zh-HK': 'zh-HK', 'zh-CN': 'zh-CN', 'en-US': 'en' };
       const tl = tlMap[langCode] || 'zh-HK';
-      const fallbackUrls = [
-        `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=${encodeURIComponent(tl)}&q=${encodeURIComponent(text)}`,
-        `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(text)}&le=${langCode === 'en-US' ? 'eng' : 'zh'}`
-      ];
+      const chunks = splitTextIntoTtsChunks(text, 145);
 
-      function playCloudFallback(idx = 0) {
-        if (idx >= fallbackUrls.length) return;
+      // Play cloud TTS sequentially without crossOrigin attribute (which causes iOS/Android Safari/Chrome to block audio)
+      function playCloudChunks(chunkIndex = 0, providerIndex = 0) {
+        if (myToken !== ttsPlaybackToken || chunkIndex >= chunks.length) return;
+        const chunkText = chunks[chunkIndex];
+        const urls = [
+          `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=${encodeURIComponent(tl)}&q=${encodeURIComponent(chunkText)}`,
+          `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(chunkText)}&le=${langCode === 'en-US' ? 'eng' : 'zh'}`
+        ];
+        if (providerIndex >= urls.length) {
+          // If all cloud providers fail, fall back to native speechSynthesis without strict voice requirement
+          speakNativeFallback(text, langCode);
+          return;
+        }
+
         try {
-          const audio = new Audio();
-          audio.crossOrigin = 'anonymous';
-          audio.src = fallbackUrls[idx];
+          const audio = getSharedAudioPlayer();
+          audio.pause();
+          audio.removeAttribute('crossorigin');
+          audio.src = urls[providerIndex];
           if (isPronunciation) activePronounceAudio = audio;
           else activeGuideAudio = audio;
-          audio.onerror = () => playCloudFallback(idx + 1);
-          const p = audio.play();
-          if (p && typeof p.catch === 'function') {
-            p.catch(() => playCloudFallback(idx + 1));
+
+          audio.onended = () => {
+            if (myToken === ttsPlaybackToken) {
+              playCloudChunks(chunkIndex + 1, 0);
+            }
+          };
+          audio.onerror = () => {
+            if (myToken === ttsPlaybackToken) {
+              playCloudChunks(chunkIndex, providerIndex + 1);
+            }
+          };
+
+          const playPromise = audio.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {
+              if (myToken !== ttsPlaybackToken) return;
+              playCloudChunks(chunkIndex, providerIndex + 1);
+            });
           }
         } catch (_) {
-          playCloudFallback(idx + 1);
+          playCloudChunks(chunkIndex, providerIndex + 1);
         }
       }
 
-      // On mobile browsers (Chrome, Google app, Safari on iOS/Android), prefer direct HTML5 Audio TTS
-      // when speechSynthesis lacks a matching voice or on iOS/Android where English speechSynthesis often stalls
-      const strictVoice = findStrictVoice(langCode);
-      if (isMobileBrowser() && (!strictVoice || langCode === 'en-US')) {
-        playCloudFallback(0);
-        return;
+      function speakNativeFallback(rawText, code) {
+        if (!('speechSynthesis' in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(rawText);
+          const matchedVoice = findStrictVoice(code);
+          if (matchedVoice) {
+            utter.voice = matchedVoice;
+            utter.lang = matchedVoice.lang || code;
+          } else {
+            utter.lang = code;
+          }
+          utter.rate = isPronunciation ? 0.92 : 0.96;
+          utter.pitch = 1.04;
+          window.speechSynthesis.speak(utter);
+        } catch (_) {}
       }
 
+      // On smartphones, first try native speechSynthesis when tapped directly (zero network latency),
+      // and automatically start cloud HTML5 audio if speechSynthesis doesn't fire onstart within 280ms
       if ('speechSynthesis' in window) {
         try {
-          if (!strictVoice) {
-            playCloudFallback(0);
+          const strictVoice = findStrictVoice(langCode);
+          // On mobile, if voices haven't populated yet, still attempt speechSynthesis with utter.lang
+          if (strictVoice || isMobileBrowser()) {
+            const utter = new SpeechSynthesisUtterance(text);
+            if (strictVoice) {
+              utter.voice = strictVoice;
+              utter.lang = strictVoice.lang || langCode;
+            } else {
+              utter.lang = langCode;
+            }
+            utter.rate = isPronunciation ? 0.92 : 0.96;
+            utter.pitch = 1.04;
+
+            let started = false;
+            utter.onstart = () => {
+              started = true;
+              mobileAudioUnlocked = true;
+            };
+            utter.onerror = () => {
+              if (myToken === ttsPlaybackToken) playCloudChunks(0, 0);
+            };
+
+            window.speechSynthesis.speak(utter);
+
+            setTimeout(() => {
+              if (myToken !== ttsPlaybackToken) return;
+              if (!started && !window.speechSynthesis.speaking) {
+                try { window.speechSynthesis.cancel(); } catch (_) {}
+                playCloudChunks(0, 0);
+              }
+            }, 300);
             return;
           }
-
-          const utter = new SpeechSynthesisUtterance(text);
-          utter.voice = strictVoice;
-          utter.lang = strictVoice.lang || langCode;
-          utter.rate = isPronunciation ? 0.92 : 0.98;
-          utter.pitch = 1.05;
-
-          let started = false;
-          utter.onstart = () => { started = true; };
-          utter.onerror = () => playCloudFallback(0);
-          window.speechSynthesis.speak(utter);
-
-          setTimeout(() => {
-            if (!started && !window.speechSynthesis.speaking) {
-              try { window.speechSynthesis.cancel(); } catch (_) {}
-              playCloudFallback(0);
-            }
-          }, 360);
-          return;
-        } catch (_) {
-          playCloudFallback(0);
-          return;
-        }
+        } catch (_) {}
       }
 
-      playCloudFallback(0);
+      playCloudChunks(0, 0);
     }
 
-    function speakGuideStep(stepKey, overrideLang = null) {
+    function speakGuideStep(stepKey, overrideLang = null, isUserTriggered = false) {
       currentGuideKey = stepKey;
       const lang = overrideLang || voiceGuideLang;
       if (lang === 'off') return;
       const entry = GUIDE_SCRIPTS[stepKey];
       if (!entry) return;
       const text = entry[lang] || entry['zh-HK'];
-      speakWithDualEngine(text, lang, false);
+      speakWithDualEngine(text, lang, false, !isUserTriggered);
     }
 
     function replayCurrentGuide() {
+      unlockMobileAudioEngines();
       playPopSound(620);
       const lang = voiceGuideLang === 'off' ? 'zh-HK' : voiceGuideLang;
-      speakGuideStep(currentGuideKey, lang);
+      speakGuideStep(currentGuideKey, lang, true);
     }
 
     function playGuideInSpecificLang(langCode) {
+      unlockMobileAudioEngines();
       playPopSound(620);
       const entry = GUIDE_SCRIPTS[currentGuideKey] || GUIDE_SCRIPTS.hub;
       const text = entry[langCode] || entry['zh-HK'];
-      speakWithDualEngine(text, langCode, false);
+      speakWithDualEngine(text, langCode, false, false);
     }
 
     function cycleVoiceGuideLanguage() {
+      unlockMobileAudioEngines();
       const order = ['zh-HK', 'zh-CN', 'en-US', 'off'];
       const next = order[(order.indexOf(voiceGuideLang) + 1) % order.length];
       setVoiceGuideLanguage(next);
     }
 
     function setVoiceGuideLanguage(newLang) {
+      unlockMobileAudioEngines();
       voiceGuideLang = newLang;
       const cycleLabelMap = {
         'zh-HK': '🗣️ Guide: Cantonese 粵語',
@@ -1681,7 +1789,7 @@
 
       const confirmText = GUIDE_SCRIPTS.lang_switched[newLang];
       const stepText = (GUIDE_SCRIPTS[currentGuideKey] || GUIDE_SCRIPTS.hub)[newLang];
-      speakWithDualEngine(`${confirmText} ${stepText}`, newLang, false);
+      speakWithDualEngine(`${confirmText} ${stepText}`, newLang, false, false);
     }
 
     // =========================================================================
@@ -2707,6 +2815,14 @@
     // =========================================================================
     // 10. INITIALIZE ON WINDOW LOAD
     // =========================================================================
+    // 10. INITIALIZE ON WINDOW LOAD & MOBILE TOUCH UNLOCKER
+    // =========================================================================
+    ['touchstart', 'pointerdown', 'click'].forEach(evtName => {
+      document.addEventListener(evtName, () => {
+        unlockMobileAudioEngines();
+      }, { once: true, passive: true });
+    });
+
     window.onload = function () {
       if ('speechSynthesis' in window) {
         window.speechSynthesis.getVoices();
@@ -2717,7 +2833,7 @@
       renderSelectedPhrase();
       currentGuideKey = 'hub';
       setTimeout(() => {
-        speakGuideStep('hub');
+        speakGuideStep('hub', null, false);
       }, 350);
     };
   </script>
