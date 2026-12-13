@@ -740,8 +740,8 @@
               3. Lemon Squeezing 擠檸檬放鬆法
             </h2>
             <p class="text-sm text-slate-600 mb-4">
-              Tighten your fist hard like squeezing lemons across 3 rounds (4s squeeze, 3s release), then shake out shyness for 5s!<br>
-              用力握緊拳頭擠檸檬 3 回合（握緊4秒、放鬆3秒），再甩甩身體 5 秒！
+              Breathe in and tighten both fists for 5s, hold for 5s, and breathe out to release for 5s across 3 rounds, then shake out shyness for 5s!<br>
+              吸氣時用力握緊拳頭 5 秒、屏息 5 秒，呼氣時鬆開雙手 5 秒（共 3 回合），再甩甩身體 5 秒！
             </p>
           </div>
           <button type="button" class="btn btn-green w-full" onclick="startChapter3()">
@@ -802,122 +802,74 @@
         <h2 class="text-2xl sm:text-3xl font-extrabold text-amber-900 text-center mb-2">
           🪨 Chapter 1: Break the Rock 打破大石頭
         </h2>
-
-        <div id="ch1ParentTip" class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3 text-sm font-semibold text-amber-950 mb-4 text-center">
-          👨‍👩‍👧 Parent & Child Cue 親子提示：Squat down tight like a heavy rock, tap where your body feels tense, then tap the rock 3 times to break it open!
-        </div>
+        <p id="ch1InstructionText" class="text-center font-bold text-slate-600 max-w-xl mx-auto mb-4">
+          Squat down tight like a heavy rock! Tap where your body feels tight, then tap the rock 3 times to break it open!<br>
+          像重重的大石頭一樣蹲下來緊抱雙腿！點選身體感到緊繃的地方，再連按大石頭 3 下把它打破！
+        </p>
 
         <!-- Body Tension Check Pills -->
-        <div class="mb-4 text-center">
-          <div class="text-xs sm:text-sm font-extrabold text-slate-600 mb-2">
-            1. Tap where your body feels tight like a rock 點擊身體感到緊繃的部位：
-          </div>
-          <div class="flex flex-wrap justify-center gap-2">
-            <button type="button" class="nav-pill-btn border-amber-300 text-amber-900" onclick="toggleTensionPill(this)">
-              💓 Tight Chest 胸口緊緊
-            </button>
-            <button type="button" class="nav-pill-btn border-amber-300 text-amber-900" onclick="toggleTensionPill(this)">
-              🥁 Fast Heartbeat 心跳很快
-            </button>
-            <button type="button" class="nav-pill-btn border-amber-300 text-amber-900" onclick="toggleTensionPill(this)">
-              👐 Shaky Hands 小手發抖
-            </button>
-            <button type="button" class="nav-pill-btn border-amber-300 text-amber-900" onclick="toggleTensionPill(this)">
-              🗣️ Tight Throat 喉嚨緊緊
-            </button>
-          </div>
+        <div class="flex flex-wrap justify-center gap-2 mb-4" id="tensionPillsRow">
+          <button type="button" class="nav-pill-btn border-amber-300 text-amber-900" onclick="toggleTensionPill(this)">
+            💓 Fast Heartbeat 心跳很快
+          </button>
+          <button type="button" class="nav-pill-btn border-amber-300 text-amber-900" onclick="toggleTensionPill(this)">
+            🫁 Tight Chest 胸口緊緊
+          </button>
+          <button type="button" class="nav-pill-btn border-amber-300 text-amber-900" onclick="toggleTensionPill(this)">
+            🤲 Shaky Hands 小手發抖
+          </button>
+          <button type="button" class="nav-pill-btn border-amber-300 text-amber-900" onclick="toggleTensionPill(this)">
+            🗣️ Tight Throat 喉嚨緊緊
+          </button>
         </div>
 
-        <!-- Interactive Rock SVG with Progressive Cracks & Debris -->
-        <div class="text-center my-3">
-          <div class="text-xs sm:text-sm font-extrabold text-slate-600 mb-2">
-            2. Tap the heavy rock 3 times to crack it open!<br>
-            點擊大石頭 3 下把它打破！
-          </div>
-
-          <button id="rockTapTarget" type="button" onclick="tapCrackRock()" class="mx-auto block bg-transparent border-0 cursor-pointer focus:outline-none transition-transform duration-200 hover:scale-105" aria-label="Tap Rock to Crack">
-            <svg viewBox="0 0 320 225" class="w-64 h-48 sm:w-76 sm:h-56 mx-auto drop-shadow-lg overflow-visible">
-              <defs>
-                <radialGradient id="ch1GoldenLight" cx="50%" cy="55%" r="50%">
-                  <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95" />
-                  <stop offset="65%" stop-color="#fde047" stop-opacity="0.4" />
-                  <stop offset="100%" stop-color="#fef08a" stop-opacity="0" />
-                </radialGradient>
-              </defs>
-              <!-- Soft Meadow Hill Base -->
-              <ellipse cx="160" cy="184" rx="125" ry="26" fill="#bbf7d0" stroke="#86efac" stroke-width="2" />
-              <!-- Outer Golden Glow when cracked -->
-              <circle id="rockInnerGlow" cx="160" cy="120" r="102" fill="url(#ch1GoldenLight)" opacity="0" class="transition-opacity duration-500" />
-              <!-- Storybook Boulder Body -->
-              <polygon id="rockPolygon" points="72,178 52,124 86,62 160,36 232,58 266,118 244,178" fill="#d6d3d1" stroke="#57534e" stroke-width="5" stroke-linejoin="round" />
-              <!-- Pastel Highlight Shading -->
-              <polygon points="86,62 160,36 184,96 112,114" fill="#f5f5f4" opacity="0.65" />
-              <!-- Cute Rock Face -->
-              <circle cx="132" cy="116" r="5.5" fill="#44403c" />
-              <circle cx="188" cy="116" r="5.5" fill="#44403c" />
-              <ellipse cx="118" cy="124" rx="6" ry="3.5" fill="#fda4af" opacity="0.65" />
-              <ellipse cx="202" cy="124" rx="6" ry="3.5" fill="#fda4af" opacity="0.65" />
-              <path id="rockMouth" d="M 145 138 Q 160 128 175 138" fill="none" stroke="#44403c" stroke-width="4.5" stroke-linecap="round" />
-              <!-- Crack 1 -->
-              <polyline id="rockCrack1" points="160,36 148,76 168,98 152,126" fill="none" stroke="#facc15" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" style="display: none;" />
-              <!-- Crack 2 -->
-              <polyline id="rockCrack2" points="86,62 122,92 106,124 132,158" fill="none" stroke="#facc15" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" style="display: none;" />
-              <!-- Crack 3 -->
-              <polyline id="rockCrack3" points="232,58 196,90 214,124 184,166" fill="none" stroke="#fef08a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" style="display: none;" />
-              <!-- Storybook Little Birds & Sparkles when Cracked -->
-              <g id="rockDebrisGroup" style="display: none;">
-                <!-- Top Left Orange Bird -->
-                <g transform="translate(116, 42)">
-                  <ellipse cx="0" cy="0" rx="11" ry="8" fill="#fb923c" stroke="#7c2d12" stroke-width="2" />
-                  <polygon points="10,-2 16,0 10,2" fill="#facc15" />
-                  <circle cx="5" cy="-2" r="1.8" fill="#1c1917" />
-                </g>
-                <!-- Top Right Blue Bird -->
-                <g transform="translate(202, 42)">
-                  <ellipse cx="0" cy="0" rx="11" ry="8" fill="#38bdf8" stroke="#0c4a6e" stroke-width="2" />
-                  <polygon points="-10,-2 -16,0 -10,2" fill="#facc15" />
-                  <circle cx="-5" cy="-2" r="1.8" fill="#1c1917" />
-                </g>
-                <text x="160" y="22" text-anchor="middle" font-size="22">✨💛✨</text>
+        <!-- Interactive Rock Illustration -->
+        <div class="flex flex-col items-center justify-center my-3">
+          <button type="button" id="rockTapTarget" onclick="tapRockAction()" class="w-56 sm:w-64 bg-transparent border-0 cursor-pointer focus:outline-none transition-transform hover:scale-105 active:scale-95" aria-label="Tap the Rock">
+            <svg viewBox="0 0 260 210" class="w-full h-auto drop-shadow-lg overflow-visible">
+              <ellipse cx="130" cy="186" rx="92" ry="16" fill="#bbf7d0" />
+              <!-- Golden Glow behind Rock -->
+              <circle id="rockBackGlow" cx="130" cy="110" r="82" fill="#fef08a" opacity="0.25" />
+              <!-- Rock Polygon -->
+              <polygon id="rockMainBody" points="52,174 42,126 74,64 130,38 188,66 218,126 206,174" fill="#d6d3d1" stroke="#57534e" stroke-width="4" stroke-linejoin="round" />
+              <polygon points="74,64 130,38 148,96 92,114" fill="#e7e5e4" opacity="0.7" />
+              <!-- Progressive Golden Cracks -->
+              <polyline id="rockCrack1" points="72,132 102,118 124,136" fill="none" stroke="#facc15" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="display: none;" />
+              <polyline id="rockCrack2" points="124,136 154,116 188,136" fill="none" stroke="#facc15" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="display: none;" />
+              <polyline id="rockCrack3" points="110,82 124,136 116,172" fill="none" stroke="#fef08a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="display: none;" />
+              <!-- Rock Face -->
+              <path id="rockEyeLeft" d="M 102 98 Q 110 105 118 98" fill="none" stroke="#44403c" stroke-width="3.5" stroke-linecap="round" />
+              <path id="rockEyeRight" d="M 142 98 Q 150 105 158 98" fill="none" stroke="#44403c" stroke-width="3.5" stroke-linecap="round" />
+              <path id="rockMouth" d="M 120 112 Q 130 120 140 112" fill="none" stroke="#44403c" stroke-width="3.2" stroke-linecap="round" />
+              <!-- Little Birds -->
+              <g transform="translate(96, 48)">
+                <ellipse cx="0" cy="0" rx="11" ry="8" fill="#fb923c" stroke="#7c2d12" stroke-width="2" />
+                <polygon points="10,-2 16,0 10,2" fill="#facc15" />
+                <circle cx="5" cy="-2" r="1.8" fill="#1c1917" />
               </g>
-              <!-- Meadow Wildflowers along Base -->
-              <circle cx="62" cy="182" r="5" fill="#fda4af" /><circle cx="62" cy="182" r="2" fill="#facc15" />
-              <circle cx="258" cy="182" r="5" fill="#fde047" /><circle cx="258" cy="182" r="2" fill="#ea580c" />
+              <g transform="translate(164, 50)">
+                <ellipse cx="0" cy="0" rx="11" ry="8" fill="#38bdf8" stroke="#0c4a6e" stroke-width="2" />
+                <polygon points="-10,-2 -16,0 -10,2" fill="#facc15" />
+                <circle cx="-5" cy="-2" r="1.8" fill="#1c1917" />
+              </g>
             </svg>
           </button>
 
-          <div class="max-w-md mx-auto bg-slate-200 rounded-full h-5 overflow-hidden my-3 border border-slate-300">
-            <div id="rockCrackFill" class="bg-gradient-to-r from-amber-500 via-yellow-400 to-emerald-500 h-full transition-all duration-300" style="width: 0%;"></div>
+          <div id="rockTapCounterBadge" class="px-5 py-2 rounded-full bg-amber-100 border-2 border-amber-300 text-amber-950 font-extrabold text-sm sm:text-base mt-2">
+            🪨 Taps: 0 / 3 — Tap the Rock! 點擊大石頭 3 下！
           </div>
-
-          <button id="rockTapBtn" type="button" class="btn btn-amber text-lg px-8 py-4" onclick="tapCrackRock()">
-            🪨 Tap to Crack the Rock! (0 / 3) 點擊打破大石頭！
-          </button>
         </div>
 
-        <!-- Rock Broken Celebration Box -->
-        <div id="ch1BrokenBox" style="display: none;" class="text-center mt-5 bg-emerald-50 border-2 border-emerald-300 rounded-3xl p-5">
-          <div class="text-5xl mb-2">✨💎✨</div>
-          <h3 class="text-2xl font-extrabold text-emerald-800 mb-1">
-            Crack! The Worry Rock Broke Open! 大石頭打破啦！
-          </h3>
-          <p class="text-sm sm:text-base font-bold text-slate-600 mb-4">
-            You noticed your body tension and broke the heavy rock open! 你察覺了身體緊繃並成功打破了大石頭！
-          </p>
-          <div class="flex flex-wrap justify-center gap-3">
-            <button type="button" class="btn btn-green text-lg px-8 py-4" onclick="startChapter2()">
-              ▶ Next Step: Chapter 2 Rainbow Breathing 下一步：第二章彩虹呼吸法
-            </button>
-            <button type="button" class="btn btn-soft text-base px-6 py-4" onclick="goHome()">
-              🏠 Back to Hub 返回故事主頁
-            </button>
-          </div>
+        <div id="ch1NextRow" style="display: none;" class="text-center mt-4">
+          <button type="button" class="btn btn-blue text-lg px-8 py-4" onclick="startChapter2()">
+            🌈 Next Step: Chapter 2 Rainbow Breathing 下一步：第二章彩虹呼吸法
+          </button>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SCREEN 2: CHAPTER 2 - RAINBOW BREATHING (3 CYCLES: 5s-5s-5s)          -->
+    <!-- SCREEN 2: CHAPTER 2 - RAINBOW BREATHING (5s-5s-5s + 7-BAND RAINBOW)   -->
     <!-- ===================================================================== -->
     <section id="screen-ch2" class="screen">
       <div class="game-card border-sky-300">
@@ -935,103 +887,85 @@
           </div>
         </div>
 
-        <!-- Large Vivid 7-Band SVG Rainbow Arc Guide with Cute Smiling Clouds & Green Meadow -->
-        <div class="relative max-w-xl mx-auto my-3 bg-gradient-to-b from-sky-100 via-amber-50 to-emerald-100 rounded-3xl border-2 border-sky-200 p-4 sm:p-5 shadow-inner overflow-hidden">
-          <svg id="rainbowGuideSvg" viewBox="0 0 380 250" class="w-full h-auto overflow-visible select-none">
-            <defs>
-              <filter id="tracerGlow" x="-45%" y="-45%" width="190%" height="190%">
-                <feGaussianBlur stdDeviation="5" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-            </defs>
-
-            <!-- Soft Green Meadow Ground -->
-            <path d="M 0 212 Q 190 188 380 212 L 380 250 L 0 250 Z" fill="#bbf7d0" />
-
-            <!-- Soft Sky Halo Track behind Rainbow -->
-            <path d="M 46 196 A 144 144 0 0 1 334 196" fill="none" stroke="#e0f2fe" stroke-width="68" stroke-linecap="round" />
-
-            <!-- 7 Pastel-Vivid Storybook Rainbow Bands -->
-            <path id="rbBand0" d="M 22 196 A 168 168 0 0 1 358 196" fill="none" stroke="#fb7185" stroke-width="9.5" stroke-linecap="round" opacity="0.95" />
-            <path id="rbBand1" d="M 31.5 196 A 158.5 158.5 0 0 1 348.5 196" fill="none" stroke="#fb923c" stroke-width="9.5" stroke-linecap="round" opacity="0.95" />
-            <path id="rbBand2" d="M 41 196 A 149 149 0 0 1 339 196" fill="none" stroke="#facc15" stroke-width="9.5" stroke-linecap="round" opacity="0.95" />
-            <path id="rbBand3" d="M 50.5 196 A 139.5 139.5 0 0 1 329.5 196" fill="none" stroke="#4ade80" stroke-width="9.5" stroke-linecap="round" opacity="0.95" />
-            <path id="rbBand4" d="M 60 196 A 130 130 0 0 1 320 196" fill="none" stroke="#38bdf8" stroke-width="9.5" stroke-linecap="round" opacity="0.95" />
-            <path id="rbBand5" d="M 69.5 196 A 120.5 120.5 0 0 1 310.5 196" fill="none" stroke="#818cf8" stroke-width="9.5" stroke-linecap="round" opacity="0.95" />
-            <path id="rbBand6" d="M 79 196 A 111 111 0 0 1 301 196" fill="none" stroke="#c084fc" stroke-width="9.5" stroke-linecap="round" opacity="0.95" />
-
-            <!-- White Dotted Guide Path along Middle Green Band (R = 139.5, Center = 190, 196) -->
-            <path d="M 50.5 196 A 139.5 139.5 0 0 1 329.5 196" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.95" />
-
-            <!-- Left Cute Smiling Cloud Anchor -->
-            <g transform="translate(52, 194)">
-              <path d="M -32 10 C -44 10 -48 0 -42 -8 C -38 -20 -24 -22 -16 -14 C -8 -26 12 -26 20 -14 C 30 -20 42 -14 44 -2 C 50 4 46 12 34 12 Z" fill="#ffffff" stroke="#bae6fd" stroke-width="2.5" />
-              <circle cx="-8" cy="-2" r="2.2" fill="#475569" />
-              <circle cx="8" cy="-2" r="2.2" fill="#475569" />
-              <circle cx="-13" cy="2" r="2.8" fill="#fda4af" opacity="0.7" />
-              <circle cx="13" cy="2" r="2.8" fill="#fda4af" opacity="0.7" />
-              <path d="M -4 2 Q 0 6 4 2" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" />
-            </g>
-
-            <!-- Right Cute Smiling Cloud Anchor -->
-            <g transform="translate(328, 194)">
-              <path d="M -32 10 C -44 10 -48 0 -42 -8 C -38 -20 -24 -22 -16 -14 C -8 -26 12 -26 20 -14 C 30 -20 42 -14 44 -2 C 50 4 46 12 34 12 Z" fill="#ffffff" stroke="#bae6fd" stroke-width="2.5" />
-              <path d="M -10 -2 Q -7 -5 -4 -2" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" />
-              <path d="M 4 -2 Q 7 -5 10 -2" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" />
-              <circle cx="-13" cy="2" r="2.8" fill="#fda4af" opacity="0.7" />
-              <circle cx="13" cy="2" r="2.8" fill="#fda4af" opacity="0.7" />
-              <path d="M -4 2 Q 0 7 4 2" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" />
-            </g>
-
-            <!-- Right Fluffy White Cloud Anchor -->
-            <g transform="translate(290, 178)">
-              <circle cx="20" cy="20" r="15" fill="#ffffff" stroke="#bae6fd" stroke-width="2.5" />
-              <circle cx="38" cy="15" r="19" fill="#ffffff" stroke="#bae6fd" stroke-width="2.5" />
-              <circle cx="56" cy="20" r="15" fill="#ffffff" stroke="#bae6fd" stroke-width="2.5" />
-              <rect x="18" y="18" width="40" height="18" rx="9" fill="#ffffff" />
-            </g>
-
-            <!-- Directional Phase Labels -->
-            <text x="16" y="106" font-size="11.5" font-weight="800" fill="#0369a1">↗ 5s Inhale 吸氣</text>
-            <text x="190" y="15" text-anchor="middle" font-size="12" font-weight="800" fill="#7e22ce">✨ 5s Hold 屏氣 ✨</text>
-            <text x="364" y="106" text-anchor="end" font-size="11.5" font-weight="800" fill="#047857">5s Exhale 呼氣 ↘</text>
-
-            <!-- Center Live Phase & Countdown Readout Inside Rainbow Arch -->
-            <g transform="translate(190, 156)">
-              <rect x="-92" y="-48" width="184" height="84" rx="24" fill="#ffffff" stroke="#bae6fd" stroke-width="3" />
-              <text id="ch2PhaseLabel" x="0" y="-17" text-anchor="middle" font-size="14" font-weight="800" fill="#0c4a6e">
-                Ready 準備 (5-5-5)
-              </text>
-              <text id="ch2TimerLabel" x="0" y="22" text-anchor="middle" font-size="34" font-weight="900" fill="#7e22ce">
-                5
-              </text>
-            </g>
-
-            <!-- Animated Glowing Star & Cloud Breath Tracer -->
-            <g id="rainbowBreathTracer" transform="translate(50.5, 196)" filter="url(#tracerGlow)">
-              <circle id="tracerHalo" cx="0" cy="0" r="22" fill="#fde047" opacity="0.5" />
-              <circle cx="0" cy="0" r="15" fill="#ffffff" stroke="#f59e0b" stroke-width="3" />
-              <text x="0" y="5.5" text-anchor="middle" font-size="17">⭐</text>
-            </g>
-          </svg>
+        <!-- Quick 3-Language Step Guide Strip -->
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
+          <button type="button" class="nav-pill-btn border-amber-300 text-amber-900 text-xs py-1 px-3" onclick="playGuideInSpecificLang('zh-HK')">🔊 粵語指示</button>
+          <button type="button" class="nav-pill-btn border-pink-300 text-pink-900 text-xs py-1 px-3" onclick="playGuideInSpecificLang('zh-CN')">🔊 普通話指示</button>
+          <button type="button" class="nav-pill-btn border-sky-300 text-sky-900 text-xs py-1 px-3" onclick="playGuideInSpecificLang('en-US')">🔊 English Guide</button>
         </div>
 
-        <div class="flex flex-wrap justify-center gap-3 mt-4">
-          <button id="ch2StartBtn" type="button" class="btn btn-blue text-lg px-8 py-4" onclick="startRainbowBreathingCycles()">
-            🌬️ Start 3 Rainbow Breaths (5s-5s-5s) 開始 3 次彩虹呼吸
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-sky-900 text-center mb-1">
+          🌈 Chapter 2: Rainbow Breathing 彩虹呼吸法
+        </h2>
+        <p class="text-center text-xs sm:text-sm font-bold text-slate-600 mb-3">
+          Follow the glowing star along the 7-color rainbow: <strong>5s Inhale 吸氣 5 秒</strong> → <strong>5s Hold 屏氣 5 秒</strong> → <strong>5s Exhale 呼氣 5 秒</strong>
+        </p>
+
+        <!-- Interactive 7-Band Rainbow Arc Guide with Animated Star Tracer -->
+        <div class="max-w-xl mx-auto my-2 bg-gradient-to-b from-sky-50 to-emerald-50 rounded-3xl p-4 border-2 border-sky-200 text-center">
+          <svg viewBox="0 0 420 225" class="w-full h-auto overflow-visible select-none">
+            <!-- Soft Meadow Base -->
+            <ellipse cx="210" cy="198" rx="195" ry="20" fill="#bbf7d0" />
+
+            <!-- Directional Labels -->
+            <text x="58" y="96" font-size="12" font-weight="800" fill="#0369a1" text-anchor="middle">↗ Inhale 吸氣 5s</text>
+            <text x="210" y="24" font-size="13" font-weight="800" fill="#7c3aed" text-anchor="middle">✨ Hold 屏氣 5s ✨</text>
+            <text x="362" y="96" font-size="12" font-weight="800" fill="#047857" text-anchor="middle">Exhale 呼氣 5s ↘</text>
+
+            <!-- 7-Color Rainbow Bands -->
+            <path d="M 55 185 A 155 145 0 0 1 365 185" fill="none" stroke="#FF4D4D" stroke-width="10" stroke-linecap="round" />
+            <path d="M 65 185 A 145 135 0 0 1 355 185" fill="none" stroke="#FF9F1C" stroke-width="10" stroke-linecap="round" />
+            <path d="M 75 185 A 135 125 0 0 1 345 185" fill="none" stroke="#FFD166" stroke-width="10" stroke-linecap="round" />
+            <path d="M 85 185 A 125 115 0 0 1 335 185" fill="none" stroke="#06D6A0" stroke-width="10" stroke-linecap="round" />
+            <path d="M 95 185 A 115 105 0 0 1 325 185" fill="none" stroke="#118AB2" stroke-width="10" stroke-linecap="round" />
+            <path d="M 105 185 A 105 95 0 0 1 315 185" fill="none" stroke="#5E60CE" stroke-width="10" stroke-linecap="round" />
+            <path d="M 115 185 A 95 85 0 0 1 305 185" fill="none" stroke="#9B5DE5" stroke-width="10" stroke-linecap="round" />
+
+            <!-- Left Fluffy Smiling Cloud -->
+            <g transform="translate(65, 185)">
+              <path d="M -34 10 C -46 10 -52 0 -46 -8 C -42 -20 -28 -22 -20 -14 C -12 -26 10 -26 18 -14 C 28 -20 42 -14 44 -2 C 50 4 46 12 34 12 Z" fill="#ffffff" stroke="#93c5fd" stroke-width="2.5" />
+              <circle cx="-9" cy="-2" r="2.2" fill="#334155" />
+              <circle cx="9" cy="-2" r="2.2" fill="#334155" />
+              <path d="M -4 2 Q 0 6 4 2" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" />
+            </g>
+
+            <!-- Right Fluffy Smiling Cloud -->
+            <g transform="translate(355, 185)">
+              <path d="M -34 10 C -46 10 -52 0 -46 -8 C -42 -20 -28 -22 -20 -14 C -12 -26 10 -26 18 -14 C 28 -20 42 -14 44 -2 C 50 4 46 12 34 12 Z" fill="#ffffff" stroke="#93c5fd" stroke-width="2.5" />
+              <circle cx="-9" cy="-2" r="2.2" fill="#334155" />
+              <circle cx="9" cy="-2" r="2.2" fill="#334155" />
+              <path d="M -4 2 Q 0 6 4 2" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" />
+            </g>
+
+            <!-- Animated Glowing Star Tracer along the Rainbow -->
+            <g id="rainbowStarTracer" transform="translate(55, 185)">
+              <circle cx="0" cy="0" r="18" fill="#fef08a" opacity="0.7" />
+              <polygon points="0,-14 4,-4 14,-4 6,3 9,13 0,7 -9,13 -6,3 -14,-4 -4,-4" fill="#facc15" stroke="#b45309" stroke-width="2" />
+            </g>
+          </svg>
+
+          <!-- Phase & Countdown Display -->
+          <div class="mt-1">
+            <div id="rainbowPhaseBanner" class="inline-block px-5 py-2 rounded-full bg-sky-100 border-2 border-sky-300 text-sky-950 font-extrabold text-base sm:text-lg mb-2">
+              🌈 Ready to Breathe! 準備開始彩虹呼吸！
+            </div>
+            <div class="text-4xl font-extrabold text-purple-800" id="rainbowCountdownDisplay">5</div>
+          </div>
+        </div>
+
+        <div class="text-center mt-4">
+          <button id="startRainbowBtn" type="button" class="btn btn-blue text-lg px-8 py-4" onclick="startRainbowBreathing()">
+            🌈 Start 5-5-5 Rainbow Breathing 開始彩虹呼吸
           </button>
           <button id="ch2NextBtn" type="button" style="display: none;" class="btn btn-green text-lg px-8 py-4" onclick="startChapter3()">
-            🍋 Next Step: Chapter 3 Lemon Squeezing 下一步：第三章擠檸檬
+            🍋 Next Step: Chapter 3 Lemon Squeezing 下一步：第三章擠檸檬放鬆法
           </button>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SCREEN 3: CHAPTER 3 - LEMON SQUEEZING (3 ROUNDS: 4s-3s + 5s SHAKE)    -->
+    <!-- SCREEN 3: CHAPTER 3 - LEMON SQUEEZING (5s-5s-5s + 5s SHAKE IT OFF)    -->
     <!-- ===================================================================== -->
     <section id="screen-ch3" class="screen">
       <div class="game-card border-yellow-300">
@@ -1052,6 +986,24 @@
         <!-- Quick 3-Language Step Guide Strip -->
         <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
           <button type="button" class="nav-pill-btn border-amber-300 text-amber-900 text-xs py-1 px-3" onclick="playGuideInSpecificLang('zh-HK')">🔊 粵語指示</button>
+          <button type="button" class="nav-pill-btn border-pink-300 text-pink-900 text-xs py-1 px-3" onclick="playGuideInSpecificLang('zh-CN')">🔊 普通話指示</button>
+          <button type="button" class="nav-pill-btn border-sky-300 text-sky-900 text-xs py-1 px-3" onclick="playGuideInSpecificLang('en-US')">🔊 English Guide</button>
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-yellow-900 text-center mb-2">
+          🍋 Chapter 3: Lemon Squeezing 擠檸檬放鬆法
+        </h2>
+
+        <!-- Stage A: 3 Rounds of 5s Inhale & Tighten Both Fists / 5s Hold / 5s Exhale & Release -->
+        <div id="lemonSqueezeStage" class="text-center">
+          <div class="bg-yellow-50 border-2 border-yellow-200 rounded-2xl p-3 text-xs sm:text-sm font-bold text-yellow-950 mb-3">
+            👨‍👩‍👧 3 Rounds 3 回合：<strong>5s Inhale & Tighten Both Fists 吸氣用力握緊拳頭 5 秒</strong> → <strong>5s Hold 屏息 5 秒</strong> → <strong>5s Exhale & Release 呼氣鬆開雙手 5 秒</strong>
+          </div>
+
+          <div id="fistCueBadge" class="inline-block px-5 py-2 rounded-full bg-amber-100 border-2 border-amber-400 text-amber-950 font-extrabold text-sm sm:text-base mb-2">
+            🌬️✊ Breathe in & tighten both fists! 吸氣時用力握緊拳頭 5 秒！
+          </div>
+
           <!-- Interactive Storybook Lemon Character SVGs + Countdown -->
           <div class="flex items-center justify-center gap-5 sm:gap-10 my-3">
             <div id="leftLemonSvg" class="w-28 h-28 sm:w-32 sm:h-32 transition-transform duration-300">
@@ -1076,8 +1028,8 @@
             </div>
 
             <div class="w-24 h-24 rounded-full bg-yellow-100 border-4 border-yellow-400 flex flex-col items-center justify-center font-extrabold text-yellow-900 shadow-sm">
-              <span class="text-xs">Timer 秒數</span>
-              <span id="lemonCountdown" class="text-3xl">4</span>
+              <span id="lemonPhaseShort" class="text-[11px] leading-tight">5-5-5</span>
+              <span id="lemonCountdown" class="text-3xl">5</span>
             </div>
 
             <div id="rightLemonSvg" class="w-28 h-28 sm:w-32 sm:h-32 transition-transform duration-300">
@@ -1443,19 +1395,24 @@
         'en-US': 'Rainbow Breathing complete! You earned your Rainbow Star! Tap the green button for Chapter 3: Lemon Squeezing!'
       },
       ch3_intro: {
-        'zh-HK': '第三章，擠檸檬放鬆法！想像雙手各握著一顆檸檬，按黃色按鈕開始三個回合：用力握緊拳頭四秒榨檸檬汁，再鬆開雙手放鬆三秒！',
-        'zh-CN': '第三章，挤柠檬放松法！想象双手各握着一颗柠檬，按黄色按钮开始三个回合：用力握紧拳头四秒榨柠檬汁，再松开双手放松三秒！',
-        'en-US': 'Chapter 3: Lemon Squeezing! Pretend you are holding two lemons. Tap the yellow button for 3 rounds: tighten your fist hard for 4 seconds, then let go and relax for 3 seconds!'
+        'zh-HK': '第三章，擠檸檬放鬆法！想像雙手各握著一顆檸檬，按黃色按鈕開始三個回合：吸氣時用力握緊拳頭五秒、屏息五秒，呼氣時鬆開雙手五秒！',
+        'zh-CN': '第三章，挤柠檬放松法！想象双手各握着一颗柠檬，按黄色按钮开始三个回合：吸气时用力握紧拳头五秒、屏息五秒，呼气时松开双手五秒！',
+        'en-US': 'Chapter 3: Lemon Squeezing! Pretend you are holding two lemons. Tap the yellow button for 3 rounds: breathe in and tighten both fists for 5 seconds, hold for 5 seconds, and breathe out to release for 5 seconds!'
       },
       ch3_squeeze: {
-        'zh-HK': '用力握緊拳頭！榨檸檬汁！',
-        'zh-CN': '用力握紧拳头！榨柠檬汁！',
-        'en-US': 'Tighten your fist! Squeeze the lemon!'
+        'zh-HK': '吸氣，用力握緊拳頭五秒！',
+        'zh-CN': '吸气，用力握紧拳头五秒！',
+        'en-US': 'Breathe in and tighten both fists for 5 seconds!'
+      },
+      ch3_hold: {
+        'zh-HK': '屏息保持握緊五秒！',
+        'zh-CN': '屏息保持握紧五秒！',
+        'en-US': 'Hold your breath and hold tight for 5 seconds!'
       },
       ch3_release: {
-        'zh-HK': '放鬆雙手！',
-        'zh-CN': '放松双手！',
-        'en-US': 'Let go and relax your hands!'
+        'zh-HK': '慢慢呼氣，鬆開雙手放鬆五秒！',
+        'zh-CN': '慢慢呼气，松开双手放松五秒！',
+        'en-US': 'Breathe out and let go to relax for 5 seconds!'
       },
       ch3_shake: {
         'zh-HK': '甩甩手放鬆全身！按綠色按鈕一齊倒數五秒，把害羞同緊張全部甩走！',
@@ -1561,27 +1518,37 @@
       const voices = window.speechSynthesis.getVoices() || [];
       if (!voices.length) return null;
 
-      const lower = langCode.toLowerCase();
-      if (lower === 'zh-hk') {
+      // Normalize underscore/hyphen tags (e.g. en_US, en_GB, zh_HK) on mobile Chrome/Android
+      const norm = (str) => (str || '').toLowerCase().replace(/_/g, '-');
+      const target = norm(langCode);
+
+      if (target === 'zh-hk') {
         return (
-          voices.find(v => v.lang.toLowerCase() === 'zh-hk') ||
-          voices.find(v => /cantonese|hong\s*kong|zh-hk|yue/i.test(`${v.name} ${v.lang}`)) ||
-          null // Never fall back to zh-CN Mandarin!
+          voices.find(v => norm(v.lang) === 'zh-hk') ||
+          voices.find(v => /cantonese|hong\s*kong|zh-hk|yue/i.test(`${v.name} ${norm(v.lang)}`)) ||
+          null // Never fall back to zh-CN Mandarin
         );
       }
-      if (lower === 'zh-cn') {
+      if (target === 'zh-cn') {
         return (
-          voices.find(v => v.lang.toLowerCase() === 'zh-cn') ||
-          voices.find(v => /mandarin|putonghua|zh-cn|chinese.*mainland/i.test(`${v.name} ${v.lang}`)) ||
-          voices.find(v => v.lang.toLowerCase().startsWith('zh') && !/hk|cantonese|yue/i.test(`${v.name} ${v.lang}`)) ||
+          voices.find(v => norm(v.lang) === 'zh-cn') ||
+          voices.find(v => /mandarin|putonghua|zh-cn|chinese.*mainland/i.test(`${v.name} ${norm(v.lang)}`)) ||
+          voices.find(v => norm(v.lang).startsWith('zh') && !/hk|cantonese|yue/i.test(`${v.name} ${norm(v.lang)}`)) ||
           null
         );
       }
+      // Flexible English voice matching across mobile & desktop (en-US, en_US, en-GB, en-HK, etc.)
       return (
-        voices.find(v => v.lang.toLowerCase() === 'en-us') ||
-        voices.find(v => v.lang.toLowerCase().startsWith('en-')) ||
+        voices.find(v => norm(v.lang) === 'en-us') ||
+        voices.find(v => norm(v.lang).startsWith('en-')) ||
+        voices.find(v => /english/i.test(`${v.name} ${norm(v.lang)}`)) ||
         null
       );
+    }
+
+    function isMobileBrowser() {
+      return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || '') ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     }
 
     function speakWithDualEngine(text, langCode, isPronunciation = false) {
@@ -1615,9 +1582,16 @@
         }
       }
 
+      // On mobile browsers (Chrome, Google app, Safari on iOS/Android), prefer direct HTML5 Audio TTS
+      // when speechSynthesis lacks a matching voice or on iOS/Android where English speechSynthesis often stalls
+      const strictVoice = findStrictVoice(langCode);
+      if (isMobileBrowser() && (!strictVoice || langCode === 'en-US')) {
+        playCloudFallback(0);
+        return;
+      }
+
       if ('speechSynthesis' in window) {
         try {
-          const strictVoice = findStrictVoice(langCode);
           if (!strictVoice) {
             playCloudFallback(0);
             return;
@@ -1625,7 +1599,7 @@
 
           const utter = new SpeechSynthesisUtterance(text);
           utter.voice = strictVoice;
-          utter.lang = langCode;
+          utter.lang = strictVoice.lang || langCode;
           utter.rate = isPronunciation ? 0.92 : 0.98;
           utter.pitch = 1.05;
 
@@ -1639,7 +1613,7 @@
               try { window.speechSynthesis.cancel(); } catch (_) {}
               playCloudFallback(0);
             }
-          }, 420);
+          }, 360);
           return;
         } catch (_) {
           playCloudFallback(0);
@@ -1711,113 +1685,18 @@
     }
 
     // =========================================================================
-    // 4. WEB AUDIO API SOUND EFFECTS
+    // 4. WEB AUDIO SOUND EFFECTS & CONFETTI CELEBRATION
     // =========================================================================
     function ensureAudioCtx() {
-      if (!soundFxEnabled) return null;
       if (!audioCtx) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (AC) audioCtx = new AC();
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
       }
       if (audioCtx && audioCtx.state === 'suspended') {
         audioCtx.resume().catch(() => {});
       }
-      return audioCtx;
-    }
-
-    function playPopSound(freq = 520, duration = 0.13) {
-      const ctx = ensureAudioCtx();
-      if (!ctx) return;
-      try {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        const now = ctx.currentTime;
-        osc.frequency.setValueAtTime(freq, now);
-        osc.frequency.exponentialRampToValueAtTime(freq * 1.25, now + duration);
-        gain.gain.setValueAtTime(0.14, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + duration);
-      } catch (_) {}
-    }
-
-    function playRockCrackSound() {
-      const ctx = ensureAudioCtx();
-      if (!ctx) return;
-      try {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'triangle';
-        const now = ctx.currentTime;
-        osc.frequency.setValueAtTime(175, now);
-        osc.frequency.exponentialRampToValueAtTime(52, now + 0.22);
-        gain.gain.setValueAtTime(0.24, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.24);
-      } catch (_) {}
-    }
-
-    function playHarmonicBreathTone(phase) {
-      const ctx = ensureAudioCtx();
-      if (!ctx) return;
-      try {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        const now = ctx.currentTime;
-        if (phase === 'inhale') {
-          osc.frequency.setValueAtTime(293.66, now);
-          osc.frequency.linearRampToValueAtTime(440.0, now + 0.65);
-        } else if (phase === 'hold') {
-          osc.frequency.setValueAtTime(440.0, now);
-        } else {
-          osc.frequency.setValueAtTime(440.0, now);
-          osc.frequency.linearRampToValueAtTime(261.63, now + 0.65);
-        }
-        gain.gain.setValueAtTime(0.12, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.7);
-      } catch (_) {}
-    }
-
-    function playLemonSqueezeSqueak() {
-      const ctx = ensureAudioCtx();
-      if (!ctx) return;
-      try {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sawtooth';
-        const now = ctx.currentTime;
-        osc.frequency.setValueAtTime(240, now);
-        osc.frequency.exponentialRampToValueAtTime(660, now + 0.35);
-        gain.gain.setValueAtTime(0.1, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.38);
-      } catch (_) {}
-    }
-
-    function playLemonSplashRelease() {
-      [659.25, 523.25, 392.0].forEach((f, idx) => {
-        setTimeout(() => playPopSound(f, 0.16), idx * 80);
-      });
-    }
-
-    function playCelebrationFanfare() {
-      [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
-        setTimeout(() => playPopSound(f, 0.2), idx * 95);
-      });
     }
 
     function toggleSound() {
@@ -1829,59 +1708,123 @@
       if (soundFxEnabled) playPopSound(660);
     }
 
-    // =========================================================================
-    // 5. NAVIGATION, STAR TRACKER & CONFETTI
-    // =========================================================================
-    let ch2AnimFrame = null;
-    let ch3Interval = null;
-    let wiggleInterval = null;
-
-    function clearRunningTimers() {
-      if (ch2AnimFrame) { cancelAnimationFrame(ch2AnimFrame); ch2AnimFrame = null; }
-      if (ch3Interval) { clearInterval(ch3Interval); ch3Interval = null; }
-      if (wiggleInterval) { clearInterval(wiggleInterval); wiggleInterval = null; }
-      stopSpeechRecognition(true);
-      stopAllGuideAudio();
-      stopAllPronounceAudio();
+    function playPopSound(freq = 540, duration = 0.12) {
+      if (!soundFxEnabled) return;
+      try {
+        ensureAudioCtx();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.25, audioCtx.currentTime + duration);
+        gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (_) {}
     }
 
-    function showScreen(screenId) {
-      clearRunningTimers();
-      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-      const target = document.getElementById(screenId);
-      if (target) target.classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    function playRockCrackSound(step) {
+      if (!soundFxEnabled) return;
+      try {
+        ensureAudioCtx();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        const baseFreq = step === 1 ? 180 : step === 2 ? 240 : 340;
+        osc.frequency.setValueAtTime(baseFreq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(80, audioCtx.currentTime + 0.22);
+        gain.gain.setValueAtTime(0.22, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.24);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.24);
+      } catch (_) {}
     }
 
-    function goHome() {
-      playPopSound(480);
-      showScreen('screen-hub');
-      speakGuideStep('hub');
+    function playHarmonicBreathTone(phase) {
+      if (!soundFxEnabled) return;
+      try {
+        ensureAudioCtx();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        const freq = phase === 'inhale' ? 392 : phase === 'hold' ? 523.25 : 329.63;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.8);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.8);
+      } catch (_) {}
     }
 
-    function awardStar(key) {
-      earnedStars[key] = true;
-      const totalEarned = Object.values(earnedStars).filter(Boolean).length;
-      const countBadge = document.getElementById('starCountBadge');
-      if (countBadge) countBadge.textContent = `⭐ ${totalEarned} / 4 Stars`;
+    function playLemonSqueezeSqueak() {
+      if (!soundFxEnabled) return;
+      try {
+        ensureAudioCtx();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(420, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(680, audioCtx.currentTime + 0.28);
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.3);
+      } catch (_) {}
+    }
 
-      const map = {
-        rock: { id: 'star-rock', hubId: 'hubBadge-rock', emoji: '🪨', text: '⭐ 1. Rock 石頭' },
-        rainbow: { id: 'star-rainbow', hubId: 'hubBadge-rainbow', emoji: '🌈', text: '⭐ 2. Rainbow 彩虹' },
-        lemon: { id: 'star-lemon', hubId: 'hubBadge-lemon', emoji: '🍋', text: '⭐ 3. Lemon 檸檬' },
-        brave: { id: 'star-brave', hubId: 'hubBadge-brave', emoji: '🎤', text: '⭐ 4. Speak 說話' }
-      };
-      const item = map[key];
-      if (item) {
-        const el = document.getElementById(item.id);
-        if (el) {
-          el.textContent = item.text;
-          el.className = 'px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-300 text-amber-950 border-2 border-amber-500 shadow-xs transition-all';
-        }
-        const hubBadge = document.getElementById(item.hubId);
-        if (hubBadge) hubBadge.textContent = `${item.emoji} ⭐`;
-      }
+    function playLemonSplashRelease() {
+      if (!soundFxEnabled) return;
+      try {
+        ensureAudioCtx();
+        if (!audioCtx) return;
+        [523.25, 659.25, 783.99].forEach((f, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, audioCtx.currentTime + idx * 0.08);
+          gain.gain.setValueAtTime(0.1, audioCtx.currentTime + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + idx * 0.08 + 0.3);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(audioCtx.currentTime + idx * 0.08);
+          osc.stop(audioCtx.currentTime + idx * 0.08 + 0.3);
+        });
+      } catch (_) {}
+    }
+
+    function playCelebrationFanfare() {
       launchConfetti();
+      if (!soundFxEnabled) return;
+      try {
+        ensureAudioCtx();
+        if (!audioCtx) return;
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime + i * 0.11);
+          gain.gain.setValueAtTime(0.16, audioCtx.currentTime + i * 0.11);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * 0.11 + 0.35);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(audioCtx.currentTime + i * 0.11);
+          osc.stop(audioCtx.currentTime + i * 0.11 + 0.35);
+        });
+      } catch (_) {}
     }
 
     function launchConfetti() {
@@ -1890,98 +1833,147 @@
       const ctx = canvas.getContext('2d');
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-      const colors = ['#f43f5e', '#f59e0b', '#eab308', '#22c55e', '#3b82f6', '#a855f7'];
-      const particles = Array.from({ length: 80 }, () => ({
+      const colors = ['#f43f5e', '#f59e0b', '#10b981', '#3b82f6', '#a855f7', '#facc15'];
+      const pieces = Array.from({ length: 75 }, () => ({
         x: Math.random() * canvas.width,
         y: -20 - Math.random() * 140,
         r: 5 + Math.random() * 6,
         c: colors[Math.floor(Math.random() * colors.length)],
-        vx: -2.2 + Math.random() * 4.4,
-        vy: 3 + Math.random() * 4.2,
-        rot: Math.random() * 360
+        vx: -2 + Math.random() * 4,
+        vy: 3 + Math.random() * 4,
+        rot: Math.random() * Math.PI * 2
       }));
-
       let frame = 0;
-      function step() {
+      function draw() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        particles.forEach(p => {
+        pieces.forEach(p => {
           p.x += p.vx;
           p.y += p.vy;
-          p.rot += 6;
+          p.rot += 0.08;
           ctx.save();
           ctx.translate(p.x, p.y);
-          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.rotate(p.rot);
           ctx.fillStyle = p.c;
           ctx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r);
           ctx.restore();
         });
         frame++;
-        if (frame < 110) requestAnimationFrame(step);
+        if (frame < 115) requestAnimationFrame(draw);
         else ctx.clearRect(0, 0, canvas.width, canvas.height);
       }
-      step();
+      requestAnimationFrame(draw);
     }
 
     // =========================================================================
-    // 6. CHAPTER 1: BREAK THE ROCK (3 TAPS + TENSION CHECK, NO RAINBOW)
+    // 5. NAVIGATION & STAR TRACKER
+    // =========================================================================
+    let ch2Interval = null;
+    let ch2RafId = null;
+    let ch3Interval = null;
+    let wiggleInterval = null;
+
+    function clearAllActivityTimers() {
+      if (ch2Interval) { clearInterval(ch2Interval); ch2Interval = null; }
+      if (ch2RafId) { cancelAnimationFrame(ch2RafId); ch2RafId = null; }
+      if (ch3Interval) { clearInterval(ch3Interval); ch3Interval = null; }
+      if (wiggleInterval) { clearInterval(wiggleInterval); wiggleInterval = null; }
+      stopSpeechRecognition(true);
+    }
+
+    function showScreen(screenId) {
+      clearAllActivityTimers();
+      document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById(screenId);
+      if (target) target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() {
+      playPopSound(520);
+      showScreen('screen-hub');
+      speakGuideStep('hub');
+    }
+
+    function awardStar(key) {
+      earnedStars[key] = true;
+      const total = Object.values(earnedStars).filter(Boolean).length;
+      const badge = document.getElementById('starCountBadge');
+      if (badge) badge.textContent = `⭐ ${total} / 4 Stars`;
+
+      const pillMap = {
+        rock: { id: 'star-rock', label: '⭐ 1. Rock 石頭', hubId: 'hubBadge-rock', icon: '🪨 ⭐' },
+        rainbow: { id: 'star-rainbow', label: '⭐ 2. Rainbow 彩虹', hubId: 'hubBadge-rainbow', icon: '🌈 ⭐' },
+        lemon: { id: 'star-lemon', label: '⭐ 3. Lemon 檸檬', hubId: 'hubBadge-lemon', icon: '🍋 ⭐' },
+        brave: { id: 'star-brave', label: '⭐ 4. Speak 說話', hubId: 'hubBadge-brave', icon: '🎤 ⭐' }
+      };
+      const cfg = pillMap[key];
+      if (!cfg) return;
+      const pill = document.getElementById(cfg.id);
+      if (pill) {
+        pill.textContent = cfg.label;
+        pill.className = 'px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900 border border-amber-400 shadow-xs transition-all';
+      }
+      const hubBadge = document.getElementById(cfg.hubId);
+      if (hubBadge) hubBadge.textContent = cfg.icon;
+    }
+
+    // =========================================================================
+    // 6. CHAPTER 1: BREAK THE ROCK (NO RAINBOW BREATHING)
     // =========================================================================
     let rockTaps = 0;
 
     function startChapter1() {
-      playPopSound(540);
+      playPopSound(560);
       showScreen('screen-ch1');
       rockTaps = 0;
       document.getElementById('ch1StepPill').textContent = 'Step 1 of 3 第 1 步（共 3 步）';
-      document.getElementById('rockCrackFill').style.width = '0%';
-      document.getElementById('rockCrack1').style.display = 'none';
-      document.getElementById('rockCrack2').style.display = 'none';
-      document.getElementById('rockCrack3').style.display = 'none';
-      document.getElementById('rockDebrisGroup').style.display = 'none';
-      document.getElementById('rockInnerGlow').style.opacity = '0';
-      document.getElementById('rockMouth').setAttribute('d', 'M 115 136 Q 130 126 145 136');
-      document.getElementById('ch1BrokenBox').style.display = 'none';
-      const btn = document.getElementById('rockTapBtn');
-      btn.style.display = 'inline-flex';
-      btn.textContent = '🪨 Tap to Crack the Rock! (0 / 3) 點擊打破大石頭！';
+      document.getElementById('rockTapCounterBadge').textContent = '🪨 Taps: 0 / 3 — Tap the Rock! 點擊大石頭 3 下！';
+      document.getElementById('ch1NextRow').style.display = 'none';
+      ['rockCrack1', 'rockCrack2', 'rockCrack3'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+      });
+      const rockBody = document.getElementById('rockMainBody');
+      if (rockBody) rockBody.setAttribute('fill', '#d6d3d1');
+      const backGlow = document.getElementById('rockBackGlow');
+      if (backGlow) backGlow.setAttribute('opacity', '0.25');
       speakGuideStep('ch1_intro');
     }
 
     function toggleTensionPill(btn) {
-      playPopSound(580);
-      btn.classList.toggle('bg-amber-300');
-      btn.classList.toggle('border-amber-600');
-      if (rockTaps === 0) {
-        speakGuideStep('ch1_crack');
-      }
+      playPopSound(600);
+      btn.classList.toggle('bg-amber-200');
+      btn.classList.toggle('border-amber-500');
     }
 
-    function tapCrackRock() {
+    function tapRockAction() {
       if (rockTaps >= 3) return;
       rockTaps++;
-      playRockCrackSound();
+      const target = document.getElementById('rockTapTarget');
+      target.classList.remove('rock-shaking');
+      void target.offsetWidth;
+      target.classList.add('rock-shaking');
+      setTimeout(() => target.classList.remove('rock-shaking'), 420);
 
-      const rockSvg = document.getElementById('rockTapTarget');
-      rockSvg.classList.add('rock-shaking');
-      setTimeout(() => rockSvg.classList.remove('rock-shaking'), 380);
-
-      document.getElementById('rockCrackFill').style.width = `${Math.round((rockTaps / 3) * 100)}%`;
-      document.getElementById('rockTapBtn').textContent = `🪨 Tap to Crack the Rock! (${rockTaps} / 3) 點擊打破大石頭！`;
+      playRockCrackSound(rockTaps);
+      document.getElementById('ch1StepPill').textContent = `Step ${rockTaps} of 3 第 ${rockTaps} 步（共 3 步）`;
 
       if (rockTaps === 1) {
         document.getElementById('rockCrack1').style.display = 'block';
-        document.getElementById('ch1StepPill').textContent = 'Step 2 of 3 第 2 步（共 3 步）';
+        document.getElementById('rockBackGlow').setAttribute('opacity', '0.45');
+        document.getElementById('rockTapCounterBadge').textContent = '💥 Crack 1 / 3! Keep tapping! 裂開第 1 條縫啦，繼續按！';
         speakGuideStep('ch1_crack');
       } else if (rockTaps === 2) {
         document.getElementById('rockCrack2').style.display = 'block';
-        document.getElementById('rockInnerGlow').style.opacity = '0.45';
-      } else if (rockTaps >= 3) {
+        document.getElementById('rockBackGlow').setAttribute('opacity', '0.7');
+        document.getElementById('rockTapCounterBadge').textContent = '💥 Crack 2 / 3! One more tap! 裂開第 2 條縫啦，最後 1 下！';
+        speakGuideStep('ch1_crack');
+      } else if (rockTaps === 3) {
         document.getElementById('rockCrack3').style.display = 'block';
-        document.getElementById('rockDebrisGroup').style.display = 'block';
-        document.getElementById('rockInnerGlow').style.opacity = '0.95';
-        document.getElementById('rockMouth').setAttribute('d', 'M 112 128 Q 130 146 148 128');
-        document.getElementById('ch1StepPill').textContent = 'Step 3 of 3 第 3 步（完成！）';
-        document.getElementById('rockTapBtn').style.display = 'none';
-        document.getElementById('ch1BrokenBox').style.display = 'block';
+        document.getElementById('rockMainBody').setAttribute('fill', '#fef3c7');
+        document.getElementById('rockBackGlow').setAttribute('opacity', '0.95');
+        document.getElementById('rockTapCounterBadge').textContent = '✨⭐ Rock Broken Open! 大石頭打破啦！獲得勇敢星星！';
+        document.getElementById('ch1NextRow').style.display = 'block';
         playCelebrationFanfare();
         awardStar('rock');
         speakGuideStep('ch1_done');
@@ -1989,146 +1981,105 @@
     }
 
     // =========================================================================
-    // 7. CHAPTER 2: RAINBOW BREATHING (3 CYCLES: 5s INHALE, 5s HOLD, 5s EXHALE)
+    // 7. CHAPTER 2: RAINBOW BREATHING (5s-5s-5s + 7-BAND RAINBOW TRACER)
     // =========================================================================
-    function setRainbowTracerAngle(angleDeg, scale = 1, haloOpacity = 0.5) {
-      const tracer = document.getElementById('rainbowBreathTracer');
-      const halo = document.getElementById('tracerHalo');
-      if (!tracer) return;
-      // Arc center (190, 196), middle green band radius = 139.5;
-      // angleDeg: 180 = left base cloud, 90 = top rainbow peak, 0 = right base cloud
-      const rad = (angleDeg * Math.PI) / 180;
-      const x = 190 + 139.5 * Math.cos(rad);
-      const y = 196 - 139.5 * Math.sin(rad);
-      tracer.setAttribute('transform', `translate(${x.toFixed(2)}, ${y.toFixed(2)}) scale(${scale.toFixed(2)})`);
-      if (halo) {
-        halo.setAttribute('opacity', haloOpacity.toFixed(2));
-      }
-    }
-
     function startChapter2() {
-      playPopSound(560);
+      playPopSound(580);
       showScreen('screen-ch2');
       document.getElementById('ch2CyclePill').textContent = 'Cycle 1 of 3 第 1 次呼吸（共 3 次）';
-      document.getElementById('ch2StartBtn').style.display = 'inline-flex';
-      document.getElementById('ch2StartBtn').textContent = '🌬️ Start 3 Rainbow Breaths (5s-5s-5s) 開始 3 次彩虹呼吸';
+      document.getElementById('rainbowPhaseBanner').textContent = '🌈 Ready to Breathe! 準備開始彩虹呼吸！';
+      document.getElementById('rainbowCountdownDisplay').textContent = '5';
+      document.getElementById('startRainbowBtn').style.display = 'inline-flex';
       document.getElementById('ch2NextBtn').style.display = 'none';
-      document.getElementById('ch2PhaseLabel').textContent = 'Ready 準備 (5-5-5)';
-      document.getElementById('ch2TimerLabel').textContent = '5';
-      setRainbowTracerAngle(180, 1, 0.5);
+      positionRainbowStar(0);
       speakGuideStep('ch2_intro');
     }
 
-    function startRainbowBreathingCycles() {
-      document.getElementById('ch2StartBtn').style.display = 'none';
-      const phaseEl = document.getElementById('ch2PhaseLabel');
-      const timerEl = document.getElementById('ch2TimerLabel');
-      const pillEl = document.getElementById('ch2CyclePill');
+    function positionRainbowStar(progress0To1) {
+      // Arc from angle PI (left, x=55, y=185) to 0 (right, x=365, y=185)
+      const tracer = document.getElementById('rainbowStarTracer');
+      if (!tracer) return;
+      const clamped = Math.max(0, Math.min(1, progress0To1));
+      const theta = Math.PI * (1 - clamped);
+      const x = 210 + 155 * Math.cos(theta);
+      const y = 185 - 145 * Math.sin(theta);
+      tracer.setAttribute('transform', `translate(${x.toFixed(1)}, ${y.toFixed(1)})`);
+    }
 
-      const totalCycles = 3;
-      const cycleDurationMs = 15000; // 5s Inhale + 5s Hold + 5s Exhale = 15s per cycle
+    function startRainbowBreathing() {
+      document.getElementById('startRainbowBtn').style.display = 'none';
+      const cyclePill = document.getElementById('ch2CyclePill');
+      const phaseBanner = document.getElementById('rainbowPhaseBanner');
+      const countEl = document.getElementById('rainbowCountdownDisplay');
+
       let cycle = 1;
-      let cycleStartTime = performance.now();
-      let lastCueKey = '';
-      let lastShownSec = -1;
+      const phases = [
+        { key: 'ch2_inhale', label: '↗ Breathe In Slowly 慢慢吸氣 (5s)', secs: 5, tone: 'inhale', startP: 0, endP: 0.5 },
+        { key: 'ch2_hold', label: '✨ Hold Gently at the Peak 屏住呼吸 (5s)', secs: 5, tone: 'hold', startP: 0.5, endP: 0.5 },
+        { key: 'ch2_exhale', label: 'Breathe Out Softly 輕輕呼氣 (5s) ↘', secs: 5, tone: 'exhale', startP: 0.5, endP: 1.0 }
+      ];
 
-      function updateRainbowFrame(now) {
-        const elapsed = now - cycleStartTime;
+      let pIdx = 0;
+      let sec = phases[0].secs;
+      let phaseStartTime = performance.now();
 
-        if (elapsed >= cycleDurationMs) {
-          if (cycle < totalCycles) {
+      function applyPhase() {
+        const ph = phases[pIdx];
+        cyclePill.textContent = `Cycle ${cycle} of 3 第 ${cycle} 次呼吸（共 3 次）`;
+        phaseBanner.textContent = ph.label;
+        countEl.textContent = sec;
+        phaseStartTime = performance.now();
+        playHarmonicBreathTone(ph.tone);
+        if (voiceGuideLang !== 'off') {
+          speakWithDualEngine(GUIDE_SCRIPTS[ph.key][voiceGuideLang], voiceGuideLang, false);
+        }
+      }
+
+      function animateStar(now) {
+        if (!ch2Interval) return;
+        const ph = phases[pIdx];
+        const elapsed = (now - phaseStartTime) / 1000;
+        const frac = Math.min(1, elapsed / ph.secs);
+        const p = ph.startP + (ph.endP - ph.startP) * frac;
+        positionRainbowStar(p);
+        ch2RafId = requestAnimationFrame(animateStar);
+      }
+
+      applyPhase();
+      ch2RafId = requestAnimationFrame(animateStar);
+
+      ch2Interval = setInterval(() => {
+        sec--;
+        if (sec > 0) {
+          countEl.textContent = sec;
+        } else {
+          pIdx++;
+          if (pIdx < phases.length) {
+            sec = phases[pIdx].secs;
+            applyPhase();
+          } else if (cycle < 3) {
             cycle++;
-            cycleStartTime = now;
-            lastCueKey = '';
-            lastShownSec = -1;
-            ch2AnimFrame = requestAnimationFrame(updateRainbowFrame);
-            return;
+            pIdx = 0;
+            sec = phases[0].secs;
+            applyPhase();
           } else {
-            // All 3 cycles (5s-5s-5s) complete
-            ch2AnimFrame = null;
-            setRainbowTracerAngle(0, 1.12, 0.7);
-            phaseEl.textContent = 'Peaceful! 平靜完成';
-            timerEl.textContent = '⭐';
-            document.getElementById('ch2StartBtn').style.display = 'inline-flex';
-            document.getElementById('ch2StartBtn').textContent = '🔄 Practice Again 再練習一次';
+            clearInterval(ch2Interval);
+            ch2Interval = null;
+            if (ch2RafId) { cancelAnimationFrame(ch2RafId); ch2RafId = null; }
+            positionRainbowStar(1);
+            phaseBanner.textContent = '🌈⭐ Rainbow Breathing Complete! 彩虹呼吸完成啦！';
+            countEl.textContent = '⭐';
             document.getElementById('ch2NextBtn').style.display = 'inline-flex';
             playCelebrationFanfare();
             awardStar('rainbow');
             speakGuideStep('ch2_done');
-            return;
           }
         }
-
-        pillEl.textContent = `Cycle ${cycle} of ${totalCycles} 第 ${cycle} 次呼吸（共 ${totalCycles} 次）`;
-
-        let currentCueKey = '';
-        let phaseLabel = '';
-        let secRemaining = 1;
-        let angleDeg = 180;
-        let tracerScale = 1;
-        let haloOpacity = 0.5;
-        let toneType = 'inhale';
-
-        if (elapsed < 5000) {
-          // Phase 1: 5s Inhale — travel smoothly up left side of rainbow (180° -> 90°)
-          const t = elapsed / 5000;
-          const ease = 0.5 - 0.5 * Math.cos(Math.PI * t);
-          currentCueKey = 'ch2_inhale';
-          phaseLabel = 'Inhale Up 吸氣向上';
-          secRemaining = Math.ceil((5000 - elapsed) / 1000);
-          angleDeg = 180 - 90 * ease;
-          tracerScale = 1 + 0.25 * ease;
-          haloOpacity = 0.5 + 0.35 * ease;
-          toneType = 'inhale';
-        } else if (elapsed < 10000) {
-          // Phase 2: 5s Hold — pulse and glow brightly at top rainbow peak (90°)
-          const t = (elapsed - 5000) / 5000;
-          const pulse = Math.sin(t * Math.PI * 5);
-          currentCueKey = 'ch2_hold';
-          phaseLabel = 'Hold at Top 山頂屏氣';
-          secRemaining = Math.ceil((10000 - elapsed) / 1000);
-          angleDeg = 90;
-          tracerScale = 1.28 + 0.14 * pulse;
-          haloOpacity = 0.82 + 0.18 * pulse;
-          toneType = 'hold';
-        } else {
-          // Phase 3: 5s Exhale — glide smoothly down right side of rainbow (90° -> 0°)
-          const t = (elapsed - 10000) / 5000;
-          const ease = 0.5 - 0.5 * Math.cos(Math.PI * t);
-          currentCueKey = 'ch2_exhale';
-          phaseLabel = 'Exhale Down 呼氣向下';
-          secRemaining = Math.ceil((15000 - elapsed) / 1000);
-          angleDeg = 90 - 90 * ease;
-          tracerScale = 1.25 - 0.25 * ease;
-          haloOpacity = 0.85 - 0.35 * ease;
-          toneType = 'exhale';
-        }
-
-        setRainbowTracerAngle(angleDeg, tracerScale, haloOpacity);
-
-        if (currentCueKey !== lastCueKey) {
-          lastCueKey = currentCueKey;
-          phaseEl.textContent = phaseLabel;
-          playHarmonicBreathTone(toneType);
-          if (voiceGuideLang !== 'off') {
-            const cueText = GUIDE_SCRIPTS[currentCueKey][voiceGuideLang];
-            speakWithDualEngine(cueText, voiceGuideLang, false);
-          }
-        }
-
-        if (secRemaining !== lastShownSec) {
-          lastShownSec = secRemaining;
-          timerEl.textContent = secRemaining;
-        }
-
-        ch2AnimFrame = requestAnimationFrame(updateRainbowFrame);
-      }
-
-      ch2AnimFrame = requestAnimationFrame(updateRainbowFrame);
+      }, 1000);
     }
 
     // =========================================================================
-    // 8. CHAPTER 3: LEMON SQUEEZING (3 ROUNDS: 4s SQUEEZE, 3s RELEASE + 5s SHAKE)
+    // 8. CHAPTER 3: LEMON SQUEEZING (3 ROUNDS: 5s INHALE & SQUEEZE, 5s HOLD, 5s EXHALE & RELEASE + 5s SHAKE)
     // =========================================================================
     let lemonRound = 1;
 
@@ -2140,8 +2091,10 @@
       document.getElementById('lemonSqueezeStage').style.display = 'block';
       document.getElementById('shakeItOffStage').style.display = 'none';
       document.getElementById('lemonJuiceSplash').style.display = 'none';
-      document.getElementById('fistCueBadge').textContent = '✊✊ Tighten your fist! 用力握緊拳頭！';
-      document.getElementById('lemonCountdown').textContent = '4';
+      document.getElementById('fistCueBadge').textContent = '🌬️✊ Breathe in & tighten both fists! 吸氣時用力握緊拳頭 5 秒！';
+      const phaseShortEl = document.getElementById('lemonPhaseShort');
+      if (phaseShortEl) phaseShortEl.textContent = '5-5-5';
+      document.getElementById('lemonCountdown').textContent = '5';
       document.getElementById('fistMeterFill').style.width = '0%';
       const btn = document.getElementById('lemonStartRoundBtn');
       btn.style.display = 'inline-flex';
@@ -2154,6 +2107,7 @@
       const leftL = document.getElementById('leftLemonSvg');
       const rightL = document.getElementById('rightLemonSvg');
       const cueBadge = document.getElementById('fistCueBadge');
+      const phaseShortEl = document.getElementById('lemonPhaseShort');
       const countEl = document.getElementById('lemonCountdown');
       const meterEl = document.getElementById('fistMeterFill');
       const splashEl = document.getElementById('lemonJuiceSplash');
@@ -2161,16 +2115,26 @@
       const steps = [
         {
           key: 'ch3_squeeze',
-          badge: '✊✊ Tighten your fist! Squeeze the lemon! 用力握緊拳頭！榨檸檬汁！',
-          secs: 4,
-          squeeze: true,
+          shortLabel: 'Inhale 吸氣',
+          badge: '🌬️✊ Breathe in & tighten both fists! 吸氣時用力握緊拳頭 5 秒！',
+          secs: 5,
+          mode: 'squeeze',
+          meter: '85%'
+        },
+        {
+          key: 'ch3_hold',
+          shortLabel: 'Hold 屏息',
+          badge: '✨✊ Hold breath & hold tight! 屏息保持握緊 5 秒！',
+          secs: 5,
+          mode: 'hold',
           meter: '100%'
         },
         {
           key: 'ch3_release',
-          badge: '🖐️🖐️ Let go and relax your hands! 放鬆雙手！',
-          secs: 3,
-          squeeze: false,
+          shortLabel: 'Exhale 呼氣',
+          badge: '🍃🖐️ Breathe out & release hands! 呼氣時鬆開雙手 5 秒！',
+          secs: 5,
+          mode: 'release',
           meter: '15%'
         }
       ];
@@ -2181,14 +2145,20 @@
       function applyLemonStep() {
         const st = steps[sIdx];
         cueBadge.textContent = st.badge;
+        if (phaseShortEl) phaseShortEl.textContent = st.shortLabel;
         countEl.textContent = sec;
         meterEl.style.width = st.meter;
 
-        if (st.squeeze) {
+        if (st.mode === 'squeeze') {
           leftL.classList.add('lemon-squeezed');
           rightL.classList.add('lemon-squeezed');
           if (splashEl) splashEl.style.display = 'none';
           playLemonSqueezeSqueak();
+        } else if (st.mode === 'hold') {
+          leftL.classList.add('lemon-squeezed');
+          rightL.classList.add('lemon-squeezed');
+          if (splashEl) splashEl.style.display = 'none';
+          playHarmonicBreathTone('hold');
         } else {
           leftL.classList.remove('lemon-squeezed');
           rightL.classList.remove('lemon-squeezed');
@@ -2223,6 +2193,8 @@
               lemonRound++;
               document.getElementById('ch3RoundPill').textContent = `Round ${lemonRound} of 3 第 ${lemonRound} 回合（共 3 回合）`;
               cueBadge.textContent = `✨ Ready for Round ${lemonRound}! 準備第 ${lemonRound} 回合！`;
+              if (phaseShortEl) phaseShortEl.textContent = '5-5-5';
+              countEl.textContent = '5';
               const btn = document.getElementById('lemonStartRoundBtn');
               btn.style.display = 'inline-flex';
               btn.textContent = `🍋 Squeeze Lemons (Round ${lemonRound} / 3) 開始第 ${lemonRound} 回合擠檸檬`;
