@@ -3,178 +3,156 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>I Can Speak Bravely - Mindfulness Game</title>
+  <title>I Can Speak Bravely! 我可以勇敢說話！</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --font-main: 'Fredoka', 'Noto Sans TC', sans-serif;
+    }
+
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
 
     body {
+      font-family: var(--font-main);
       margin: 0;
-      font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
-      background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 38%, #fefce8 78%, #fdf2f8 100%);
       min-height: 100vh;
+      background: linear-gradient(180deg, #e0f2fe 0%, #fefce8 48%, #dcfce7 100%);
       color: #1e293b;
       overflow-x: hidden;
       position: relative;
     }
 
-    /* Decorative Sun, Clouds & Rainbow matching the original canvas */
-    .bg-decor-sun {
-      position: fixed;
-      top: -14px;
-      left: -14px;
-      width: 132px;
-      height: 132px;
-      pointer-events: none;
-      z-index: 0;
+    /* Gentle Floating Animations */
+    @keyframes cloudDrift {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(10px); }
     }
 
-    .bg-decor-rainbow {
-      position: fixed;
-      top: 18px;
-      right: -18px;
-      width: 195px;
-      height: 120px;
-      pointer-events: none;
-      z-index: 0;
+    @keyframes sunSpin {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(6deg) scale(1.04); }
     }
 
-    .bg-decor-cloud {
-      position: fixed;
-      top: 170px;
-      left: -20px;
-      width: 110px;
-      height: 60px;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.9;
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
     }
 
-    .game-shell {
-      position: relative;
-      z-index: 1;
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 16px 18px 44px;
+    /* Gentle Floating Animations */
+    @keyframes cloudDrift {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(14px); }
     }
 
-    /* Top Bar matching screenshot */
-    .top-nav-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-      padding: 0 12px;
+    @keyframes sunSpin {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(8deg) scale(1.05); }
     }
 
+    @keyframes shakeRock {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      20% { transform: translate(-7px, 2px) rotate(-5deg); }
+      40% { transform: translate(7px, -2px) rotate(5deg); }
+      60% { transform: translate(-6px, -2px) rotate(-3deg); }
+      80% { transform: translate(6px, 2px) rotate(3deg); }
+    }
+
+    @keyframes wiggleBody {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-9deg) scale(1.07); }
+      75% { transform: rotate(9deg) scale(1.07); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.45); }
+      50% { box-shadow: 0 0 0 14px rgba(124, 58, 237, 0); }
+    }
+
+    .sun-badge {
+      animation: sunSpin 7s ease-in-out infinite;
+    }
+
+    .cloud-float {
+      animation: cloudDrift 6s ease-in-out infinite;
+    }
+
+    .float-soft {
+      animation: floatSoft 3.8s ease-in-out infinite;
+    }
+
+    .rock-shaking {
+      animation: shakeRock 0.36s ease-in-out infinite;
+    }
+
+    .wiggle-active {
+      animation: wiggleBody 0.35s ease-in-out infinite;
+    }
+
+    .lemon-squeezed {
+      transform: scale(0.75, 1.24) !important;
+      filter: drop-shadow(0 0 16px rgba(234, 179, 8, 0.9));
+    }
+
+    /* Top Pill Controls */
     .nav-pill-btn {
+      background: rgba(255, 255, 255, 0.95);
+      border-width: 2px;
+      border-style: solid;
+      border-radius: 9999px;
+      padding: 7px 14px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: #ffffff;
-      border-radius: 999px;
-      padding: 8px 16px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07);
-      border: 2px solid #e2e8f0;
-      cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
     .nav-pill-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.11);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
     }
 
     .nav-pill-btn:active {
       transform: translateY(1px);
     }
 
-    .brave-stars-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #fffbeb;
-      border: 2px solid #fde68a;
-      border-radius: 999px;
-      padding: 8px 16px;
+    .guide-lang-pill {
+      border-radius: 9999px;
+      padding: 6px 12px;
       font-weight: 700;
-      font-size: 0.9rem;
-      color: #92400e;
-      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.1);
+      font-size: 0.8rem;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.15s ease;
     }
 
-    .star-icon-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      font-size: 0.95rem;
-      filter: grayscale(1) opacity(0.38);
-      transition: all 0.3s ease;
+    .guide-lang-pill.active {
+      background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      border-color: #047857;
+      box-shadow: 0 3px 8px rgba(5, 150, 105, 0.3);
+      transform: scale(1.03);
     }
 
-    .star-icon-badge.earned {
-      filter: grayscale(0) opacity(1);
-      transform: scale(1.18);
-      background: #fef08a;
-      box-shadow: 0 2px 8px rgba(250, 204, 21, 0.45);
+    .guide-lang-pill.off-active {
+      background: #64748b;
+      color: #ffffff;
+      border-color: #475569;
     }
 
-    /* Main White Frame Container */
-    .main-white-frame {
-      background: rgba(255, 255, 255, 0.96);
-      border-radius: 32px;
-      padding: 22px;
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
-      border: 3px solid #ffffff;
-    }
-
-    /* Dashed Gradient Hero Card matching screenshot */
-    .hero-dashed-card {
-      background: linear-gradient(135deg, #fefce8 0%, #f0f9ff 52%, #fdf2f8 100%);
-      border: 2.5px dashed #bae6fd;
-      border-radius: 26px;
-      padding: 24px 20px;
-      text-align: center;
-      margin-bottom: 20px;
-    }
-
-    .rainbow-gradient-title {
-      background: linear-gradient(90deg, #ea580c 0%, #eab308 32%, #16a34a 64%, #7c3aed 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      font-weight: 900;
-      letter-spacing: -0.01em;
-    }
-
-    .story-quote-pill {
-      background: #fff1f2;
-      border: 2px solid #fecdd3;
-      border-radius: 18px;
-      padding: 12px 18px;
-      max-width: 720px;
-      margin: 12px auto 14px;
-      color: #9f1239;
-      font-weight: 700;
-      font-style: italic;
-      line-height: 1.55;
-    }
-
+    /* Screens */
     .screen {
       display: none;
-      animation: fadeSlideIn 0.3s ease;
+      animation: fadeSlideIn 0.3s ease-out;
     }
 
     .screen.active {
@@ -182,99 +160,87 @@
     }
 
     @keyframes fadeSlideIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .chapter-card {
-      background: #ffffff;
-      border-radius: 24px;
-      padding: 18px;
-      border: 2.5px solid #e2e8f0;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+    .game-card {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 28px;
+      border: 3px solid #e2e8f0;
+      box-shadow: 0 14px 32px rgba(30, 41, 59, 0.09);
+      padding: 20px;
+    }
+
+    .hero-dashed-card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 3px dashed #c084fc;
+      border-radius: 30px;
+      padding: 22px 18px;
       text-align: center;
+      box-shadow: 0 12px 30px rgba(147, 51, 234, 0.1);
     }
 
-    .chapter-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.09);
+    .rainbow-gradient-title {
+      font-weight: 800;
+      background: linear-gradient(90deg, #ec4899, #8b5cf6, #0284c7, #16a34a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
-    .icon-square-badge {
-      width: 68px;
-      height: 68px;
-      border-radius: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 12px;
-      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.06);
-    }
-
+    /* 3D Tactile Buttons */
     .btn {
+      border-radius: 9999px;
+      font-weight: 700;
+      padding: 13px 22px;
+      font-size: 1rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
-      font-weight: 700;
-      border-radius: 999px;
-      padding: 12px 22px;
-      border: none;
       cursor: pointer;
-      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+      border: none;
+      transition: transform 0.14s ease, filter 0.14s ease;
       user-select: none;
-      text-align: center;
-      line-height: 1.35;
     }
 
     .btn:hover {
+      filter: brightness(1.04);
       transform: translateY(-2px);
-      filter: brightness(1.03);
     }
 
     .btn:active {
-      transform: translateY(2px) scale(0.98);
-    }
-
-    .btn-lg {
-      padding: 14px 28px;
-      font-size: 1.05rem;
+      transform: translateY(2px);
     }
 
     .btn-purple {
-      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
-      color: #fff;
-      box-shadow: 0 5px 0 #4c1d95, 0 8px 18px rgba(109, 40, 217, 0.22);
-    }
-
-    .btn-blue {
-      background: linear-gradient(135deg, #38bdf8, #0284c7);
-      color: #fff;
-      box-shadow: 0 5px 0 #0369a1, 0 8px 18px rgba(2, 132, 199, 0.22);
+      background: linear-gradient(180deg, #8b5cf6 0%, #6d28d9 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 0 #4c1d95, 0 10px 18px rgba(109, 40, 217, 0.28);
     }
 
     .btn-green {
-      background: linear-gradient(135deg, #4ade80, #16a34a);
-      color: #fff;
-      box-shadow: 0 5px 0 #15803d, 0 8px 18px rgba(22, 163, 74, 0.22);
+      background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 0 #14532d, 0 10px 18px rgba(22, 163, 74, 0.28);
     }
 
     .btn-amber {
-      background: linear-gradient(135deg, #fbbf24, #d97706);
-      color: #fff;
-      box-shadow: 0 5px 0 #b45309, 0 8px 18px rgba(217, 119, 6, 0.22);
+      background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 0 #78350f, 0 10px 18px rgba(217, 119, 6, 0.28);
+    }
+
+    .btn-blue {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 0 #0c4a6e, 0 10px 18px rgba(2, 132, 199, 0.28);
     }
 
     .btn-pink {
-      background: linear-gradient(135deg, #f472b6, #db2777);
-      color: #fff;
-      box-shadow: 0 5px 0 #9d174d, 0 8px 18px rgba(219, 39, 119, 0.22);
+      background: linear-gradient(180deg, #f472b6 0%, #db2777 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 0 #831843, 0 10px 18px rgba(219, 39, 119, 0.28);
     }
 
     .btn-soft {
@@ -284,684 +250,1138 @@
       box-shadow: 0 4px 0 #cbd5e1;
     }
 
-    .parent-tip-box {
-      background: linear-gradient(135deg, #fdf4ff, #fae8ff);
-      border: 2px dashed #d946ef;
-      border-radius: 20px;
-      padding: 12px 16px;
-      color: #701a75;
-      font-size: 0.95rem;
+    .mic-listening-pulse {
+      animation: pulseGlow 1.3s infinite;
+      background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%) !important;
+      box-shadow: 0 6px 0 #7f1d1d !important;
     }
 
-    .meter-track {
-      width: 100%;
-      max-width: 420px;
-      height: 22px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-      border: 3px solid #ffffff;
-      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.12);
-    }
-
-    .meter-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
-
-    @keyframes rockShake {
-      0%, 100% { transform: translate(0, 0) rotate(0deg); }
-      25% { transform: translate(-4px, 1px) rotate(-2deg); }
-      50% { transform: translate(4px, -1px) rotate(2deg); }
-      75% { transform: translate(-3px, -1px) rotate(-1deg); }
-    }
-
-    .rock-shaking {
-      animation: rockShake 0.28s infinite;
-    }
-
-    @keyframes lemonSquish {
-      0%, 100% { transform: scale(1, 1); }
-      50% { transform: scale(0.76, 1.18); }
-    }
-
-    .lemon-squeezing {
-      animation: lemonSquish 0.7s infinite ease-in-out;
-    }
-
-    @keyframes handShakeAnim {
-      0%, 100% { transform: rotate(0deg) translateX(0); }
-      25% { transform: rotate(-14deg) translateX(-8px); }
-      75% { transform: rotate(14deg) translateX(8px); }
-    }
-
-    .hands-shaking {
-      animation: handShakeAnim 0.22s infinite;
-    }
-
-    .breath-bubble {
-      width: 140px;
-      height: 140px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #ffffff, #7dd3fc 55%, #38bdf8 100%);
-      box-shadow: 0 10px 30px rgba(56, 189, 248, 0.45);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: #0c4a6e;
-      font-weight: 800;
-      transition: transform 0.8s ease-in-out, background 0.8s ease;
-    }
-
-    .speak-prompt-card {
-      background: #f8fafc;
-      border: 3px solid #e2e8f0;
-      border-radius: 20px;
-      padding: 14px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      text-align: left;
-    }
-
-    .speak-prompt-card:hover {
-      border-color: #a855f7;
-      background: #faf5ff;
-    }
-
-    .speak-prompt-card.active {
-      border-color: #7c3aed;
-      background: linear-gradient(135deg, #f3e8ff, #e0f2fe);
-      box-shadow: 0 6px 16px rgba(124, 58, 237, 0.16);
-    }
-
+    /* Confetti Canvas */
     #confettiCanvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 999;
+      z-index: 9999;
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #printableCertificate, #printableCertificate * { visibility: visible; }
+      #printableCertificate {
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        width: 92%;
+        box-shadow: none !important;
+      }
     }
   </style>
 </head>
 <body>
-  <!-- Decorative Sun, Cloud & Rainbow SVG Elements -->
-  <svg class="bg-decor-sun" viewBox="0 0 140 140" aria-hidden="true">
-    <g stroke="#facc15" stroke-width="5" stroke-linecap="round">
-      <line x1="65" y1="6" x2="65" y2="18" />
-      <line x1="106" y1="22" x2="98" y2="30" />
-      <line x1="124" y1="62" x2="112" y2="62" />
-      <line x1="108" y1="102" x2="100" y2="94" />
-      <line x1="65" y1="122" x2="65" y2="110" />
-      <line x1="22" y1="102" x2="30" y2="94" />
-    </g>
-    <circle cx="65" cy="62" r="36" fill="#fde047" stroke="#facc15" stroke-width="4" />
-    <path d="M51 56 Q55 51 59 56" stroke="#92400e" stroke-width="3" fill="none" stroke-linecap="round" />
-    <path d="M71 56 Q75 51 79 56" stroke="#92400e" stroke-width="3" fill="none" stroke-linecap="round" />
-    <path d="M58 68 Q65 75 72 68" stroke="#92400e" stroke-width="3" fill="none" stroke-linecap="round" />
-    <circle cx="48" cy="64" r="4" fill="#fca5a5" opacity="0.7" />
-    <circle cx="82" cy="64" r="4" fill="#fca5a5" opacity="0.7" />
-  </svg>
-
-  <svg class="bg-decor-cloud" viewBox="0 0 130 70" aria-hidden="true">
-    <path d="M20 55 Q8 55 8 43 Q8 32 20 31 Q25 16 42 16 Q58 16 64 29 Q78 28 82 40 Q86 55 70 55 Z" fill="#ffffff" />
-  </svg>
-
-  <svg class="bg-decor-rainbow" viewBox="0 0 220 130" aria-hidden="true">
-    <path d="M 20 120 A 95 95 0 0 1 210 120" fill="none" stroke="#fda4af" stroke-width="10" stroke-linecap="round" />
-    <path d="M 30 120 A 85 85 0 0 1 200 120" fill="none" stroke="#fdba74" stroke-width="10" stroke-linecap="round" />
-    <path d="M 40 120 A 75 75 0 0 1 190 120" fill="none" stroke="#fde047" stroke-width="10" stroke-linecap="round" />
-    <path d="M 50 120 A 65 65 0 0 1 180 120" fill="none" stroke="#86efac" stroke-width="10" stroke-linecap="round" />
-    <path d="M 60 120 A 55 55 0 0 1 170 120" fill="none" stroke="#93c5fd" stroke-width="10" stroke-linecap="round" />
-  </svg>
-
   <canvas id="confettiCanvas"></canvas>
 
-  <div class="game-shell">
-    <!-- Top Bar matching original screenshot -->
-    <header class="top-nav-row">
-      <div class="flex flex-col gap-2">
-        <div>
-          <button class="nav-pill-btn text-sky-800 border-sky-200" onclick="goHome()" data-i18n="homeBtn">
-            🏠 Story Hub 故事主頁
+  <!-- Subtle Floating Background Clouds -->
+  <div class="pointer-events-none fixed top-24 left-4 text-4xl sm:text-5xl opacity-60 cloud-float select-none" aria-hidden="true">☁️</div>
+  <div class="pointer-events-none fixed top-36 right-6 text-4xl sm:text-5xl opacity-55 cloud-float select-none" style="animation-delay: 2s;" aria-hidden="true">☁️</div>
+
+  <div class="max-w-4xl mx-auto px-3 sm:px-6 py-4 sm:py-6 relative z-10">
+    <!-- ===================================================================== -->
+    <!-- TOP HEADER: SMILING SUN, 7-BAND RAINBOW BANNER, TITLE & CONTROLS      -->
+    <!-- ===================================================================== -->
+    <header class="mb-5">
+      <div class="bg-white/90 rounded-3xl p-3.5 sm:p-4 border-2 border-sky-200 shadow-md mb-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <!-- Smiling Golden Sun + Title -->
+          <div class="flex items-center gap-3">
+            <div class="sun-badge w-14 h-14 sm:w-16 sm:h-16 flex-shrink-0">
+              <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md">
+                <g stroke="#f59e0b" stroke-width="6" stroke-linecap="round">
+                  <line x1="50" y1="6" x2="50" y2="18" />
+                  <line x1="50" y1="82" x2="50" y2="94" />
+                  <line x1="6" y1="50" x2="18" y2="50" />
+                  <line x1="82" y1="50" x2="94" y2="50" />
+                  <line x1="19" y1="19" x2="28" y2="28" />
+                  <line x1="72" y1="72" x2="81" y2="81" />
+                  <line x1="81" y1="19" x2="72" y2="28" />
+                  <line x1="28" y1="72" x2="19" y2="81" />
+                </g>
+                <circle cx="50" cy="50" r="28" fill="#facc15" stroke="#f59e0b" stroke-width="4" />
+                <circle cx="41" cy="45" r="3.2" fill="#78350f" />
+                <circle cx="59" cy="45" r="3.2" fill="#78350f" />
+                <circle cx="35" cy="53" r="3.5" fill="#fb7185" opacity="0.65" />
+                <circle cx="65" cy="53" r="3.5" fill="#fb7185" opacity="0.65" />
+                <path d="M 40 55 Q 50 65 60 55" fill="none" stroke="#78350f" stroke-width="3.5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div>
+              <div class="text-lg sm:text-2xl font-extrabold text-slate-800 leading-tight">
+                I Can Speak Bravely!
+              </div>
+              <div class="text-sm sm:text-base font-bold text-purple-700">
+                我可以勇敢說話！
+              </div>
+            </div>
+          </div>
+
+          <!-- Decorative Header 7-Band Rainbow Arc -->
+          <div class="hidden md:block w-36 flex-shrink-0" aria-hidden="true">
+            <svg viewBox="0 0 180 85" class="w-full h-auto">
+              <path d="M 14 78 A 76 76 0 0 1 166 78" fill="none" stroke="#FF4D4D" stroke-width="5" stroke-linecap="round" />
+              <path d="M 20 78 A 70 70 0 0 1 160 78" fill="none" stroke="#FF9F1C" stroke-width="5" stroke-linecap="round" />
+              <path d="M 26 78 A 64 64 0 0 1 154 78" fill="none" stroke="#FFD166" stroke-width="5" stroke-linecap="round" />
+              <path d="M 32 78 A 58 58 0 0 1 148 78" fill="none" stroke="#06D6A0" stroke-width="5" stroke-linecap="round" />
+              <path d="M 38 78 A 52 52 0 0 1 142 78" fill="none" stroke="#118AB2" stroke-width="5" stroke-linecap="round" />
+              <path d="M 44 78 A 46 46 0 0 1 136 78" fill="none" stroke="#5E60CE" stroke-width="5" stroke-linecap="round" />
+              <path d="M 50 78 A 40 40 0 0 1 130 78" fill="none" stroke="#9B5DE5" stroke-width="5" stroke-linecap="round" />
+              <circle cx="16" cy="76" r="9" fill="#ffffff" stroke="#bae6fd" stroke-width="2" />
+              <circle cx="26" cy="75" r="10" fill="#ffffff" stroke="#bae6fd" stroke-width="2" />
+              <circle cx="154" cy="75" r="10" fill="#ffffff" stroke="#bae6fd" stroke-width="2" />
+              <circle cx="164" cy="76" r="9" fill="#ffffff" stroke="#bae6fd" stroke-width="2" />
+            </svg>
+          </div>
+
+          <!-- Top Pill Navigation Controls -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" class="nav-pill-btn text-indigo-800 border-indigo-200" onclick="goHome()">
+              🏠 Story Hub 故事主頁
+            </button>
+            <span id="starCountBadge" class="nav-pill-btn text-amber-800 border-amber-300 bg-amber-50 cursor-default">
+              ⭐ 0 / 4 Stars
+            </span>
+            <button id="soundToggleBtn" type="button" class="nav-pill-btn text-sky-700 border-sky-200" onclick="toggleSound()">
+              🔊 Sound FX On 音效開
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROMINENT VOICE GUIDE LANGUAGE SELECTOR BAR -->
+      <div class="bg-white/95 rounded-2xl px-3.5 py-2.5 border-2 border-emerald-200 shadow-sm mb-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <button id="cycleGuideBtn" type="button" class="nav-pill-btn border-emerald-400 text-emerald-900 bg-emerald-50 text-xs sm:text-sm" onclick="cycleVoiceGuideLanguage()">
+            🗣️ Guide: Cantonese 粵語
           </button>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="langToggleBtn" class="nav-pill-btn text-purple-800 border-purple-200" onclick="cycleLanguage()">
-            🌐 雙語 EN+繁中
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Voice Guide Language Selector">
+          <button id="guideBtn-zh-HK" type="button" class="guide-lang-pill active" onclick="setVoiceGuideLanguage('zh-HK')">
+            🗣️ Cantonese 粵語
           </button>
-          <button id="soundToggleBtn" class="nav-pill-btn text-sky-700 border-sky-200" onclick="toggleSound()">
-            🔊 Sound On 音效開
+          <button id="guideBtn-zh-CN" type="button" class="guide-lang-pill" onclick="setVoiceGuideLanguage('zh-CN')">
+            🗣️ Putonghua 普通話
+          </button>
+          <button id="guideBtn-en-US" type="button" class="guide-lang-pill" onclick="setVoiceGuideLanguage('en-US')">
+            🗣️ English 英語
+          </button>
+          <button id="guideBtn-off" type="button" class="guide-lang-pill" onclick="setVoiceGuideLanguage('off')">
+            🔇 Off 靜音
           </button>
         </div>
       </div>
 
-      <div class="brave-stars-box" aria-label="Brave Stars">
-        <span data-i18n="braveStarsLabel">Brave Stars 勇敢星星:</span>
-        <span id="star-rock" class="star-icon-badge" title="Break the Rock 打破大石頭">🪨</span>
-        <span id="star-rainbow" class="star-icon-badge" title="Rainbow Breathing 彩虹呼吸">🌈</span>
-        <span id="star-lemon" class="star-icon-badge" title="Lemon Squeezing 擠檸檬">🍋</span>
-        <span id="star-brave" class="star-icon-badge" title="Speak Bravely 勇敢說話">⭐</span>
+      <!-- 4-Star Progress Tracker -->
+      <div class="bg-white/90 rounded-full px-4 py-2 border-2 border-amber-200 shadow-sm flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs sm:text-sm font-extrabold text-amber-900">
+          ⭐ Brave Star Tracker 勇敢星星收集進度：
+        </span>
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2.5" id="starTrackerRow">
+          <span id="star-rock" class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-400 border border-slate-200 transition-all">
+            ☆ 1. Rock 石頭
+          </span>
+          <span id="star-rainbow" class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-400 border border-slate-200 transition-all">
+            ☆ 2. Rainbow 彩虹
+          </span>
+          <span id="star-lemon" class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-400 border border-slate-200 transition-all">
+            ☆ 3. Lemon 檸檬
+          </span>
+          <span id="star-brave" class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-400 border border-slate-200 transition-all">
+            ☆ 4. Speak 說話
+          </span>
+        </div>
       </div>
     </header>
 
-    <!-- Main White Canvas Frame -->
-    <div class="main-white-frame">
-      <!-- SCREEN 0: STORY HUB -->
-      <main id="screen-hub" class="screen active">
-        <div class="hero-dashed-card">
-          <div class="inline-block px-5 py-1.5 rounded-full bg-purple-600 text-white font-bold text-xs sm:text-sm shadow-sm mb-3" data-i18n="hubBadge">
+    <!-- ===================================================================== -->
+    <!-- SCREEN 0: STORY HUB                                                   -->
+    <!-- ===================================================================== -->
+    <main id="screen-hub" class="screen active">
+      <div class="hero-dashed-card mb-5">
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-purple-600 text-white font-bold text-xs sm:text-sm shadow-sm">
             Parent & Child Mindfulness Adventure 親子靜觀小冒險
-          </div>
-
-          <h1 class="text-2xl sm:text-4xl rainbow-gradient-title mb-2" data-i18n="hubTitle">
-            I Can Speak Bravely! 我可以勇敢說話！
-          </h1>
-
-          <p class="text-slate-700 font-bold text-sm sm:text-base" data-i18n="sometimesShy">
-            Sometimes when we feel shy, 害羞的時候，
-          </p>
-
-          <div class="story-quote-pill text-sm sm:text-base" data-i18n="storyQuote">
-            “My body becomes stiff like a rock, I want to hide behind Mom and Dad, and I feel afraid to talk.” 「我的身體變得像石頭一樣僵硬，想躲在爸爸媽媽身後，害怕說話。」
-          </div>
-
-          <p class="text-slate-700 font-bold text-sm sm:text-base max-w-2xl mx-auto" data-i18n="hubSubtitle">
-            Let's play together to notice our feelings, relax our tight muscles, and let our brave voice shine!
-            <br>讓我們一起玩遊戲，覺察情緒、放鬆緊繃肌肉，勇敢說出心聲！
-          </p>
-        </div>
-
-        <!-- 3 Activity Cards + Finale Card -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
-          <!-- Card 1: Break the Rock -->
-          <div class="chapter-card border-amber-300" onclick="startChapter1()">
-            <div>
-              <div class="icon-square-badge bg-slate-100 border border-slate-200">
-                <svg width="46" height="46" viewBox="0 0 60 60">
-                  <path d="M12 48 Q10 24 24 16 Q38 10 48 24 Q52 38 48 48 Z" fill="#94a3b8" stroke="#475569" stroke-width="3" />
-                  <circle cx="25" cy="33" r="2.2" fill="#1e293b" />
-                  <circle cx="35" cy="33" r="2.2" fill="#1e293b" />
-                  <path d="M27 40 Q30 37 33 40" stroke="#1e293b" stroke-width="2.2" fill="none" stroke-linecap="round" />
-                </svg>
-              </div>
-              <span class="inline-block px-3 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold text-xs mb-1" data-i18n="ch1Tag">Activity 1 活動一</span>
-              <h2 class="text-lg font-extrabold text-slate-800 mb-1" data-i18n="ch1Title">Break the Rock 打破大石頭</h2>
-              <p class="text-slate-600 text-xs sm:text-sm mb-3" data-i18n="ch1Desc">
-                Pretend to be a stiff rock, notice body tension, and use Rainbow Breathing to break free!
-                <br>扮演僵硬石頭，覺察身體緊繃，用彩虹呼吸打破石頭！
-              </p>
-            </div>
-            <button class="btn btn-amber w-full text-sm" data-i18n="ch1Btn">▶ Start 開始</button>
-          </div>
-
-          <!-- Card 2: Rainbow Breathing -->
-          <div class="chapter-card border-sky-300" onclick="startChapter2()">
-            <div>
-              <div class="icon-square-badge bg-sky-50 border border-sky-200">
-                <svg width="48" height="48" viewBox="0 0 60 60">
-                  <path d="M 10 44 A 20 20 0 0 1 50 44" fill="none" stroke="#ef4444" stroke-width="4" stroke-linecap="round" />
-                  <path d="M 15 44 A 15 15 0 0 1 45 44" fill="none" stroke="#facc15" stroke-width="4" stroke-linecap="round" />
-                  <path d="M 20 44 A 10 10 0 0 1 40 44" fill="none" stroke="#22c55e" stroke-width="4" stroke-linecap="round" />
-                  <path d="M 25 44 A 5 5 0 0 1 35 44" fill="none" stroke="#3b82f6" stroke-width="4" stroke-linecap="round" />
-                </svg>
-              </div>
-              <span class="inline-block px-3 py-0.5 rounded-full bg-sky-100 text-sky-800 font-bold text-xs mb-1" data-i18n="ch2Tag">Activity 2 活動二</span>
-              <h2 class="text-lg font-extrabold text-slate-800 mb-1" data-i18n="ch2Title">Rainbow Breathing 彩虹呼吸法</h2>
-              <p class="text-slate-600 text-xs sm:text-sm mb-3" data-i18n="ch2Desc">
-                Trace a rainbow in the air: 5s Inhale up, 5s Hold across, and 5s Exhale down!
-                <br>空中畫彩虹：吸氣5秒向上、屏氣5秒橫過、呼氣5秒向下！
-              </p>
-            </div>
-            <button class="btn btn-blue w-full text-sm" data-i18n="ch2Btn">▶ Practice 練習</button>
-          </div>
-
-          <!-- Card 3: Lemon Squeezing -->
-          <div class="chapter-card border-yellow-300" onclick="startChapter3()">
-            <div>
-              <div class="icon-square-badge bg-yellow-50 border border-yellow-200">
-                <svg width="48" height="48" viewBox="0 0 60 60">
-                  <ellipse cx="30" cy="30" rx="20" ry="15" transform="rotate(-20 30 30)" fill="#facc15" stroke="#ca8a04" stroke-width="3" />
-                  <circle cx="11" cy="37" r="4" fill="#facc15" stroke="#ca8a04" stroke-width="2.5" />
-                  <circle cx="49" cy="23" r="4" fill="#facc15" stroke="#ca8a04" stroke-width="2.5" />
-                  <circle cx="26" cy="30" r="2" fill="#713f12" />
-                  <circle cx="34" cy="30" r="2" fill="#713f12" />
-                  <path d="M27 35 Q30 38 33 35" stroke="#713f12" stroke-width="2" fill="none" stroke-linecap="round" />
-                </svg>
-              </div>
-              <span class="inline-block px-3 py-0.5 rounded-full bg-yellow-100 text-yellow-800 font-bold text-xs mb-1" data-i18n="ch3Tag">Activity 3 活動三</span>
-              <h2 class="text-lg font-extrabold text-slate-800 mb-1" data-i18n="ch3Title">Lemon Squeezing 擠檸檬放鬆法</h2>
-              <p class="text-slate-600 text-xs sm:text-sm mb-3" data-i18n="ch3Desc">
-                Tighten your fists to squeeze lemons for 3 rounds, then shake your hands to relax!
-                <br>握緊拳頭擠檸檬 3 個回合，再甩甩手釋放害羞僵硬感！
-              </p>
-            </div>
-            <button class="btn btn-green w-full text-sm" data-i18n="ch3Btn">▶ Start 開始</button>
-          </div>
-        </div>
-
-        <!-- Finale Card: Speak Bravely -->
-        <div class="chapter-card border-purple-300 bg-gradient-to-r from-purple-50 via-pink-50 to-sky-50" onclick="startFinale()">
-          <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-            <div class="flex flex-col sm:flex-row items-center gap-4">
-              <div class="icon-square-badge bg-white border border-purple-200 mb-0 shrink-0 text-3xl">
-                🎤
-              </div>
-              <div>
-                <span class="inline-block px-3 py-0.5 rounded-full bg-purple-100 text-purple-800 font-bold text-xs mb-1" data-i18n="ch4Tag">Finale 終極挑戰</span>
-                <h2 class="text-xl font-extrabold text-purple-900 mb-1" data-i18n="ch4Title">I Can Speak Bravely! 我可以勇敢說話！</h2>
-                <p class="text-slate-600 text-xs sm:text-sm" data-i18n="ch4Desc">
-                  Tap 🔊 to hear Cantonese, Putonghua, or English pronunciation, then speak into the microphone to earn your certificate!
-                  <br>點擊 🔊 聆聽粵語、普通話或英語讀音，再用麥克風讀出句子獲得獎狀！
-                </p>
-              </div>
-            </div>
-            <button class="btn btn-purple btn-lg shrink-0" data-i18n="ch4Btn">🎤 Speak Bravely 勇敢說話</button>
-          </div>
-        </div>
-      </main>
-
-      <!-- SCREEN 1: CHAPTER 1 - BREAK THE ROCK -->
-      <section id="screen-ch1" class="screen">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <span class="px-4 py-1.5 rounded-full bg-amber-100 text-amber-900 font-extrabold text-sm" id="ch1StepPill">
-            Step 1 of 4 第 1 步（共 4 步）
           </span>
-          <button class="btn btn-soft" style="padding: 8px 16px; font-size: 0.88rem;" onclick="goHome()" data-i18n="backHub">
-            ← Back to Hub 返回主頁
+          <button type="button" class="nav-pill-btn text-purple-800 border-purple-300 text-xs sm:text-sm" onclick="replayCurrentGuide()">
+            🔊 Replay Step Instructions 重聽步驟指示
           </button>
         </div>
 
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-amber-900 text-center mb-2" data-i18n="ch1Header">
-          🪨 Break the Rock 打破大石頭
-        </h2>
-
-        <div class="parent-tip-box mb-4 text-center" id="ch1ParentTip">
-          👨‍👩‍👧 Parent Tip 家長提示：Invite your child to squat down, hug both legs tight, and hide their head between their knees!
+        <!-- Trilingual Quick-Listen Guide Strip -->
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
+          <button type="button" class="nav-pill-btn border-amber-300 text-amber-900 text-xs py-1 px-3" onclick="playGuideInSpecificLang('zh-HK')">
+            🔊 粵語指示
+          </button>
+          <button type="button" class="nav-pill-btn border-pink-300 text-pink-900 text-xs py-1 px-3" onclick="playGuideInSpecificLang('zh-CN')">
+            🔊 普通話指示
+          </button>
+          <button type="button" class="nav-pill-btn border-sky-300 text-sky-900 text-xs py-1 px-3" onclick="playGuideInSpecificLang('en-US')">
+            🔊 English Guide
+          </button>
         </div>
 
-        <div class="flex flex-col items-center justify-center bg-amber-50/80 rounded-3xl p-5 border-2 border-amber-200 mb-4">
-          <div id="rockGraphicWrap" class="mb-3 transition-transform duration-300">
-            <svg id="rockSvg" width="190" height="150" viewBox="0 0 200 160">
-              <g id="rockIntactGroup">
-                <ellipse cx="100" cy="142" rx="70" ry="12" fill="rgba(100,116,139,0.22)" />
-                <path d="M35 130 Q25 80 58 52 Q95 26 142 52 Q175 80 165 130 Z" fill="#94a3b8" stroke="#475569" stroke-width="4" />
-                <path d="M55 75 Q85 55 115 70" stroke="#cbd5e1" stroke-width="4" fill="none" stroke-linecap="round" />
-                <circle cx="100" cy="95" r="20" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5" />
-                <path d="M82 90 Q100 72 118 90" fill="#78350f" />
-                <circle cx="93" cy="96" r="2.5" fill="#1e293b" />
-                <circle cx="107" cy="96" r="2.5" fill="#1e293b" />
-                <path d="M95 104 Q100 101 105 104" stroke="#9a3412" stroke-width="2.5" fill="none" stroke-linecap="round" />
+        <!-- Panoramic Pastel Storybook Hero Scene (Sun, Rainbow, Smiling Clouds, Child & Puppy, Glowing Rock, Lemon Tree & Lemon Character) -->
+        <div class="w-full max-w-3xl mx-auto my-2 rounded-3xl overflow-hidden border-2 border-amber-200 shadow-md bg-sky-50">
+          <svg viewBox="0 0 800 390" class="w-full h-auto block select-none" role="img" aria-label="Storybook Mindfulness Landscape Illustration">
+            <defs>
+              <linearGradient id="hubSkyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#dbeafe" />
+                <stop offset="55%" stop-color="#fef9c3" />
+                <stop offset="100%" stop-color="#dcfce7" />
+              </linearGradient>
+              <linearGradient id="hubBackHill" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#d8b4fe" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#bbf7d0" stop-opacity="0.7" />
+              </linearGradient>
+              <linearGradient id="hubMidHill" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#bef264" />
+                <stop offset="100%" stop-color="#86efac" />
+              </linearGradient>
+              <linearGradient id="hubFrontMeadow" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#a3e635" />
+                <stop offset="100%" stop-color="#4ade80" />
+              </linearGradient>
+              <radialGradient id="rockGoldenBurst" cx="50%" cy="55%" r="50%">
+                <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95" />
+                <stop offset="65%" stop-color="#fde047" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#fef08a" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <!-- Sky Background -->
+            <rect width="800" height="390" fill="url(#hubSkyGrad)" />
+
+            <!-- Soft Distant Hills -->
+            <path d="M 0 265 Q 160 210 340 255 T 680 235 L 800 250 L 800 390 L 0 390 Z" fill="url(#hubBackHill)" />
+
+            <!-- Pastel 7-Band Rainbow Arc across Sky -->
+            <g opacity="0.88">
+              <path d="M 115 285 A 285 245 0 0 1 685 285" fill="none" stroke="#fca5a5" stroke-width="11" stroke-linecap="round" />
+              <path d="M 126 285 A 274 234 0 0 1 674 285" fill="none" stroke="#fdba74" stroke-width="11" stroke-linecap="round" />
+              <path d="M 137 285 A 263 223 0 0 1 663 285" fill="none" stroke="#fde047" stroke-width="11" stroke-linecap="round" />
+              <path d="M 148 285 A 252 212 0 0 1 652 285" fill="none" stroke="#86efac" stroke-width="11" stroke-linecap="round" />
+              <path d="M 159 285 A 241 201 0 0 1 641 285" fill="none" stroke="#7dd3fc" stroke-width="11" stroke-linecap="round" />
+              <path d="M 170 285 A 230 190 0 0 1 630 285" fill="none" stroke="#a5b4fc" stroke-width="11" stroke-linecap="round" />
+              <path d="M 181 285 A 219 179 0 0 1 619 285" fill="none" stroke="#d8b4fe" stroke-width="11" stroke-linecap="round" />
+            </g>
+
+            <!-- Sparkling Stars around Rainbow -->
+            <g fill="#fef08a" stroke="#eab308" stroke-width="1">
+              <polygon points="395,55 398,63 406,66 398,69 395,77 392,69 384,66 392,63" />
+              <polygon points="465,78 467,84 473,86 467,88 465,94 463,88 457,86 463,84" />
+              <polygon points="325,84 327,89 332,91 327,93 325,98 323,93 318,91 323,89" />
+            </g>
+
+            <!-- Smiling Golden Sun (Top Left) -->
+            <g transform="translate(105, 68)">
+              <circle cx="0" cy="0" r="42" fill="#fef08a" opacity="0.55" />
+              <g stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round">
+                <line x1="0" y1="-44" x2="0" y2="-34" />
+                <line x1="0" y1="34" x2="0" y2="44" />
+                <line x1="-44" y1="0" x2="-34" y2="0" />
+                <line x1="34" y1="0" x2="44" y2="0" />
+                <line x1="-31" y1="-31" x2="-24" y2="-24" />
+                <line x1="24" y1="24" x2="31" y2="31" />
+                <line x1="31" y1="-31" x2="24" y2="-24" />
+                <line x1="-24" y1="24" x2="-31" y2="31" />
               </g>
-              <g id="rockBrokenGroup" style="display:none;">
-                <ellipse cx="100" cy="144" rx="78" ry="12" fill="rgba(250,204,21,0.28)" />
-                <path d="M22 135 L48 92 L65 135 Z" fill="#94a3b8" stroke="#475569" stroke-width="3" />
-                <path d="M135 135 L155 90 L178 135 Z" fill="#94a3b8" stroke="#475569" stroke-width="3" />
-                <circle cx="100" cy="62" r="24" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5" />
-                <path d="M78 56 Q100 32 122 56" fill="#78350f" />
-                <path d="M89 60 Q93 55 97 60" stroke="#1e293b" stroke-width="2.5" fill="none" stroke-linecap="round" />
-                <path d="M103 60 Q107 55 111 60" stroke="#1e293b" stroke-width="2.5" fill="none" stroke-linecap="round" />
-                <path d="M91 70 Q100 80 109 70" stroke="#9a3412" stroke-width="3" fill="none" stroke-linecap="round" />
-                <path d="M76 92 L52 72 M124 92 L148 72" stroke="#22c55e" stroke-width="8" stroke-linecap="round" />
-                <rect x="82" y="84" width="36" height="44" rx="12" fill="#4ade80" stroke="#15803d" stroke-width="2.5" />
-                <text x="34" y="48" font-size="20">✨</text>
-                <text x="148" y="48" font-size="20">🌟</text>
+              <circle cx="0" cy="0" r="26" fill="#fde047" stroke="#eab308" stroke-width="3" />
+              <path d="M -11 -3 Q -8 -7 -5 -3" fill="none" stroke="#78350f" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M 5 -3 Q 8 -7 11 -3" fill="none" stroke="#78350f" stroke-width="2.5" stroke-linecap="round" />
+              <circle cx="-13" cy="3" r="3" fill="#fda4af" opacity="0.7" />
+              <circle cx="13" cy="3" r="3" fill="#fda4af" opacity="0.7" />
+              <path d="M -6 5 Q 0 11 6 5" fill="none" stroke="#78350f" stroke-width="2.5" stroke-linecap="round" />
+            </g>
+
+            <!-- Paper Airplane (Left Sky) -->
+            <g transform="translate(72, 185) rotate(-14)">
+              <path d="M -36 18 Q -15 28 0 10" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4 4" />
+              <polygon points="0,0 34,-8 12,12" fill="#ffffff" stroke="#64748b" stroke-width="2" stroke-linejoin="round" />
+              <polygon points="12,12 34,-8 18,18" fill="#bae6fd" stroke="#64748b" stroke-width="2" stroke-linejoin="round" />
+            </g>
+
+            <!-- Kite Flying (Top Right Sky) -->
+            <g transform="translate(705, 55)">
+              <path d="M 0 36 Q -18 95 -48 165" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 3" />
+              <polygon points="0,-24 18,0 0,28 -18,0" fill="#fde047" stroke="#d97706" stroke-width="2" />
+              <polygon points="0,-24 18,0 0,0" fill="#fca5a5" />
+              <polygon points="0,0 18,0 0,28" fill="#86efac" />
+              <path d="M 0 28 Q 8 42 2 54 Q -5 64 4 74" fill="none" stroke="#f43f5e" stroke-width="2" />
+            </g>
+
+            <!-- Left Cute Smiling Cloud -->
+            <g class="cloud-float" transform="translate(215, 138)">
+              <path d="M -48 16 C -64 16 -72 2 -64 -10 C -60 -26 -40 -30 -28 -20 C -18 -38 14 -38 24 -20 C 38 -28 58 -20 60 -4 C 70 4 64 18 48 18 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5" stroke-linejoin="round" />
+              <circle cx="-14" cy="-3" r="3" fill="#475569" />
+              <circle cx="14" cy="-3" r="3" fill="#475569" />
+              <ellipse cx="-21" cy="3" rx="5" ry="3" fill="#fda4af" opacity="0.65" />
+              <ellipse cx="21" cy="3" rx="5" ry="3" fill="#fda4af" opacity="0.65" />
+              <path d="M -6 2 Q 0 9 6 2" fill="none" stroke="#475569" stroke-width="2.5" stroke-linecap="round" />
+            </g>
+
+            <!-- Right Cute Smiling Cloud -->
+            <g class="cloud-float" style="animation-delay: 1.8s;" transform="translate(595, 118)">
+              <path d="M -46 16 C -62 16 -70 2 -62 -10 C -58 -26 -38 -30 -26 -20 C -16 -38 14 -38 24 -20 C 38 -28 56 -20 58 -4 C 68 4 62 18 46 18 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5" stroke-linejoin="round" />
+              <path d="M -17 -3 Q -13 -8 -9 -3" fill="none" stroke="#475569" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M 9 -3 Q 13 -8 17 -3" fill="none" stroke="#475569" stroke-width="2.5" stroke-linecap="round" />
+              <ellipse cx="-20" cy="3" rx="5" ry="3" fill="#fda4af" opacity="0.65" />
+              <ellipse cx="20" cy="3" rx="5" ry="3" fill="#fda4af" opacity="0.65" />
+              <path d="M -6 2 Q 0 10 6 2 Z" fill="#fb7185" stroke="#475569" stroke-width="2" />
+            </g>
+
+            <!-- Midground Rolling Green Hills -->
+            <path d="M 0 285 Q 210 245 430 275 T 800 250 L 800 390 L 0 390 Z" fill="url(#hubMidHill)" />
+            <!-- Winding Sunny Meadow Path -->
+            <path d="M 320 390 Q 375 335 450 315 Q 520 295 585 310 Q 520 322 470 342 Q 415 365 385 390 Z" fill="#fef08a" opacity="0.75" />
+            <!-- Foreground Meadow -->
+            <path d="M 0 325 Q 250 295 520 330 T 800 315 L 800 390 L 0 390 Z" fill="url(#hubFrontMeadow)" />
+
+            <!-- Left Decorative Tree -->
+            <g transform="translate(55, 225)">
+              <rect x="-6" y="25" width="12" height="42" rx="4" fill="#92400e" />
+              <circle cx="0" cy="12" r="28" fill="#86efac" stroke="#16a34a" stroke-width="2" />
+              <circle cx="-18" cy="22" r="20" fill="#4ade80" stroke="#16a34a" stroke-width="2" />
+              <circle cx="18" cy="22" r="20" fill="#4ade80" stroke="#16a34a" stroke-width="2" />
+            </g>
+
+            <!-- Right Lush Lemon Tree -->
+            <g transform="translate(725, 195)">
+              <path d="M -10 105 L -6 45 L -22 25 M 6 45 L 22 22 M 10 105 L 7 45" fill="none" stroke="#78350f" stroke-width="10" stroke-linecap="round" />
+              <circle cx="0" cy="5" r="54" fill="#86efac" stroke="#15803d" stroke-width="2.5" />
+              <circle cx="-34" cy="22" r="36" fill="#4ade80" stroke="#15803d" stroke-width="2.5" />
+              <circle cx="34" cy="20" r="36" fill="#4ade80" stroke="#15803d" stroke-width="2.5" />
+              <!-- Hanging Lemons -->
+              <ellipse cx="-26" cy="-6" rx="8" ry="11" transform="rotate(15 -26 -6)" fill="#facc15" stroke="#a16207" stroke-width="2" />
+              <ellipse cx="18" cy="-12" rx="8" ry="11" transform="rotate(-12 18 -12)" fill="#facc15" stroke="#a16207" stroke-width="2" />
+              <ellipse cx="32" cy="24" rx="8" ry="11" transform="rotate(10 32 24)" fill="#facc15" stroke="#a16207" stroke-width="2" />
+              <ellipse cx="-38" cy="36" rx="8" ry="11" transform="rotate(-15 -38 36)" fill="#facc15" stroke="#a16207" stroke-width="2" />
+            </g>
+
+            <!-- Center-Right Peaceful Glowing Cracked Rock with Cute Birds -->
+            <g transform="translate(475, 232)">
+              <circle cx="0" cy="10" r="78" fill="url(#rockGoldenBurst)" />
+              <!-- Rock Body -->
+              <polygon points="-58,56 -66,18 -42,-32 0,-54 44,-30 64,18 54,56" fill="#d6d3d1" stroke="#57534e" stroke-width="3" stroke-linejoin="round" />
+              <polygon points="-42,-32 0,-54 14,-8 -28,6" fill="#e7e5e4" opacity="0.75" />
+              <!-- Golden Glowing Cracks -->
+              <polyline points="-44,24 -24,14 -8,28 16,12 46,28" fill="none" stroke="#facc15" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+              <polyline points="-18,-10 -8,28 -14,54" fill="none" stroke="#fef08a" stroke-width="3.5" stroke-linecap="round" />
+              <!-- Peaceful Closed Smiling Eyes -->
+              <path d="M -20 -6 Q -14 0 -8 -6" fill="none" stroke="#44403c" stroke-width="2.8" stroke-linecap="round" />
+              <path d="M 8 -6 Q 14 0 20 -6" fill="none" stroke="#44403c" stroke-width="2.8" stroke-linecap="round" />
+              <path d="M -7 5 Q 0 11 7 5" fill="none" stroke="#44403c" stroke-width="2.5" stroke-linecap="round" />
+              <!-- Little Birds Perched on Top & Beside Rock -->
+              <g transform="translate(-26, -44)">
+                <ellipse cx="0" cy="0" rx="9" ry="7" fill="#fb923c" stroke="#7c2d12" stroke-width="1.8" />
+                <polygon points="8,-2 13,0 8,2" fill="#facc15" />
+                <circle cx="4" cy="-2" r="1.5" fill="#1c1917" />
+              </g>
+              <g transform="translate(26, -42)">
+                <ellipse cx="0" cy="0" rx="9" ry="7" fill="#38bdf8" stroke="#0c4a6e" stroke-width="1.8" />
+                <polygon points="-8,-2 -13,0 -8,2" fill="#facc15" />
+                <circle cx="-4" cy="-2" r="1.5" fill="#1c1917" />
+              </g>
+              <g transform="translate(56, 48)">
+                <ellipse cx="0" cy="0" rx="8" ry="10" fill="#fb7185" stroke="#881337" stroke-width="1.8" />
+                <circle cx="-2" cy="-4" r="1.5" fill="#1c1917" />
+              </g>
+            </g>
+
+            <!-- Happy Lemon Character Squeezing Lemon Slice (Bottom Right) -->
+            <g class="float-soft" transform="translate(650, 315)">
+              <!-- Little Legs & Arms -->
+              <path d="M -10 26 L -12 40 M 10 26 L 12 40" stroke="#713f12" stroke-width="3" stroke-linecap="round" />
+              <!-- Lemon Body -->
+              <ellipse cx="0" cy="0" rx="26" ry="32" fill="#fde047" stroke="#ca8a04" stroke-width="2.8" />
+              <circle cx="0" cy="-34" r="5" fill="#fde047" stroke="#ca8a04" stroke-width="2.5" />
+              <path d="M 2 -36 Q 16 -46 24 -36 Q 14 -28 2 -36" fill="#4ade80" stroke="#15803d" stroke-width="2" />
+              <!-- Happy Face -->
+              <path d="M -11 -10 Q -7 -15 -3 -10" fill="none" stroke="#713f12" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M 3 -10 Q 7 -15 11 -10" fill="none" stroke="#713f12" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M -5 -2 Q 0 5 5 -2 Z" fill="#fb7185" stroke="#713f12" stroke-width="1.8" />
+              <!-- Lemon Slice & Juice Droplets -->
+              <path d="M -16 8 Q 0 22 16 8 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="2" />
+              <ellipse cx="-28" cy="0" rx="4" ry="2.5" fill="#fde047" />
+              <ellipse cx="-32" cy="12" rx="4.5" ry="2.5" fill="#fde047" />
+              <ellipse cx="28" cy="2" rx="4" ry="2.5" fill="#fde047" />
+            </g>
+
+            <!-- Smiling Child Sitting Cross-Legged with Cute Puppy, Speech Bubbles & Musical Notes (Bottom Left) -->
+            <g transform="translate(245, 295)">
+              <!-- Floating Speech Bubbles & Musical Notes -->
+              <g class="float-soft">
+                <ellipse cx="48" cy="-82" rx="24" ry="16" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+                <polygon points="34,-69 28,-60 42,-67" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+                <ellipse cx="95" cy="-54" rx="28" ry="18" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+                <polygon points="74,-42 66,-34 82,-39" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+                <text x="86" y="-85" font-size="18" fill="#f43f5e">♪</text>
+                <text x="115" y="-76" font-size="16" fill="#3b82f6">♫</text>
+                <text x="58" y="-32" font-size="17" fill="#a855f7">♪</text>
+              </g>
+
+              <!-- Cute Fluffy Puppy Beside Child -->
+              <g transform="translate(-72, 24)">
+                <ellipse cx="0" cy="14" rx="18" ry="14" fill="#fde68a" stroke="#92400e" stroke-width="2.2" />
+                <circle cx="4" cy="-6" r="16" fill="#fde68a" stroke="#92400e" stroke-width="2.2" />
+                <ellipse cx="-12" cy="-4" rx="6" ry="11" transform="rotate(15 -12 -4)" fill="#d97706" stroke="#92400e" stroke-width="2" />
+                <ellipse cx="19" cy="-4" rx="6" ry="11" transform="rotate(-15 19 -4)" fill="#d97706" stroke="#92400e" stroke-width="2" />
+                <circle cx="0" cy="-8" r="2.2" fill="#1c1917" />
+                <circle cx="11" cy="-8" r="2.2" fill="#1c1917" />
+                <circle cx="6" cy="-3" r="2.8" fill="#451a03" />
+                <path d="M 2 2 Q 6 7 10 2" fill="none" stroke="#451a03" stroke-width="2" stroke-linecap="round" />
+                <path d="M -18 10 Q -26 2 -22 -4" fill="none" stroke="#92400e" stroke-width="3" stroke-linecap="round" />
+              </g>
+
+              <!-- Child Cross-Legged Pants & Shoes -->
+              <ellipse cx="0" cy="46" rx="36" ry="14" fill="#3b82f6" stroke="#1d4ed8" stroke-width="2.5" />
+              <ellipse cx="-26" cy="52" rx="11" ry="7" fill="#fb923c" stroke="#9a3412" stroke-width="2" />
+              <ellipse cx="26" cy="52" rx="11" ry="7" fill="#fb923c" stroke="#9a3412" stroke-width="2" />
+              <!-- Child Warm Coral T-Shirt Torso -->
+              <path d="M -22 38 L -18 4 Q 0 -2 18 4 L 22 38 Z" fill="#fb7185" stroke="#be123c" stroke-width="2.5" stroke-linejoin="round" />
+              <!-- Child Head & Hair -->
+              <circle cx="0" cy="-24" r="24" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5" />
+              <path d="M -24 -26 C -26 -52 26 -52 24 -26 C 18 -36 8 -38 0 -32 C -8 -38 -18 -36 -24 -26 Z" fill="#78350f" stroke="#451a03" stroke-width="2" />
+              <!-- Smiling Face -->
+              <circle cx="-8" cy="-24" r="2.8" fill="#451a03" />
+              <circle cx="9" cy="-24" r="2.8" fill="#451a03" />
+              <circle cx="-14" cy="-18" r="3.5" fill="#fda4af" opacity="0.7" />
+              <circle cx="14" cy="-18" r="3.5" fill="#fda4af" opacity="0.7" />
+              <path d="M -6 -16 Q 1 -8 8 -16 Z" fill="#f43f5e" stroke="#451a03" stroke-width="1.8" />
+            </g>
+
+            <!-- Scattered Meadow Wildflowers -->
+            <g>
+              <circle cx="48" cy="356" r="6" fill="#fda4af" /><circle cx="48" cy="356" r="2.5" fill="#facc15" />
+              <circle cx="92" cy="368" r="6" fill="#ffffff" /><circle cx="92" cy="368" r="2.5" fill="#facc15" />
+              <circle cx="135" cy="350" r="5" fill="#fde047" /><circle cx="135" cy="350" r="2" fill="#ea580c" />
+              <circle cx="345" cy="364" r="5" fill="#f9a8d4" /><circle cx="345" cy="364" r="2" fill="#facc15" />
+              <circle cx="545" cy="366" r="6" fill="#ffffff" /><circle cx="545" cy="366" r="2.5" fill="#facc15" />
+              <circle cx="748" cy="362" r="6" fill="#fdba74" /><circle cx="748" cy="362" r="2.5" fill="#fef08a" />
+            </g>
+          </svg>
+        </div>
+
+        <h1 class="text-2xl sm:text-4xl rainbow-gradient-title mb-2">
+          Let’s Calm Our Body & Speak Bravely!
+        </h1>
+        <p class="text-base sm:text-lg font-bold text-slate-700 max-w-2xl mx-auto">
+          一起放鬆身體、深呼吸，然後用清晰又勇敢的聲音說出心裡的話！<br>
+          <span class="text-sm font-medium text-slate-500">
+            Complete all 4 playful chapters together to unlock your Brave Speaker Certificate.
+          </span>
+        </p>
+      </div>
+
+      <!-- 4 Interactive Chapter Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Chapter 1 -->
+        <div class="game-card border-amber-300 hover:border-amber-400 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs">
+                Chapter 1 第一章
+              </span>
+              <span id="hubBadge-rock" class="text-2xl">🪨 ☆</span>
+            </div>
+            <h2 class="text-xl font-extrabold text-amber-900 mb-1">
+              1. Break the Rock 打破大石頭
+            </h2>
+            <p class="text-sm text-slate-600 mb-4">
+              Notice how nervousness makes our body tight like a heavy rock, check body tension, and tap 3 times to crack it open!<br>
+              覺察緊張時身體像重重的大石頭般緊繃，點選緊繃部位並點擊 3 下打破大石頭！
+            </p>
+          </div>
+          <button type="button" class="btn btn-amber w-full" onclick="startChapter1()">
+            ▶ Start Chapter 1 開始第一章
+          </button>
+        </div>
+
+        <!-- Chapter 2 -->
+        <div class="game-card border-sky-300 hover:border-sky-400 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-900 font-extrabold text-xs">
+                Chapter 2 第二章
+              </span>
+              <span id="hubBadge-rainbow" class="text-2xl">🌈 ☆</span>
+            </div>
+            <h2 class="text-xl font-extrabold text-sky-900 mb-1">
+              2. Rainbow Breathing 彩虹呼吸法
+            </h2>
+            <p class="text-sm text-slate-600 mb-4">
+              Follow the glowing star along the 7-color rainbow arc across 3 peaceful cycles (Inhale 5s, Hold 5s, Exhale 5s)!<br>
+              跟著發光小星星沿著七色彩虹橋進行 3 次平靜呼吸（吸氣5秒、屏氣5秒、呼氣5秒）！
+            </p>
+          </div>
+          <button type="button" class="btn btn-blue w-full" onclick="startChapter2()">
+            ▶ Start Chapter 2 開始第二章
+          </button>
+        </div>
+
+        <!-- Chapter 3 -->
+        <div class="game-card border-yellow-300 hover:border-yellow-400 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-3 py-1 rounded-full bg-yellow-100 text-yellow-900 font-extrabold text-xs">
+                Chapter 3 第三章
+              </span>
+              <span id="hubBadge-lemon" class="text-2xl">🍋 ☆</span>
+            </div>
+            <h2 class="text-xl font-extrabold text-yellow-900 mb-1">
+              3. Lemon Squeezing 擠檸檬放鬆法
+            </h2>
+            <p class="text-sm text-slate-600 mb-4">
+              Tighten your fist hard like squeezing lemons across 3 rounds (4s squeeze, 3s release), then shake out shyness for 5s!<br>
+              用力握緊拳頭擠檸檬 3 回合（握緊4秒、放鬆3秒），再甩甩身體 5 秒！
+            </p>
+          </div>
+          <button type="button" class="btn btn-green w-full" onclick="startChapter3()">
+            ▶ Start Chapter 3 開始第三章
+          </button>
+        </div>
+
+        <!-- Chapter 4 / Finale -->
+        <div class="game-card border-purple-300 hover:border-purple-400 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-900 font-extrabold text-xs">
+                Chapter 4 終極挑戰
+              </span>
+              <span id="hubBadge-brave" class="text-2xl">🎤 ☆</span>
+            </div>
+            <h2 class="text-xl font-extrabold text-purple-900 mb-1">
+              4. Speak Bravely 勇敢說話大挑戰
+            </h2>
+            <p class="text-sm text-slate-600 mb-4">
+              Listen in Cantonese, Putonghua, or English, say the whole phrase bravely, and claim your certificate!<br>
+              聆聽三語讀音，大聲讀出整句勇敢句子，領取小勇士獎狀！
+            </p>
+          </div>
+          <button type="button" class="btn btn-purple w-full" onclick="startFinale()">
+            ▶ Start Finale 開始勇敢說話
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- SCREEN 1: CHAPTER 1 - BREAK THE ROCK (NO RAINBOW BREATHING)           -->
+    <!-- ===================================================================== -->
+    <section id="screen-ch1" class="screen">
+      <div class="game-card border-amber-300">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span id="ch1StepPill" class="px-4 py-1.5 rounded-full bg-amber-100 text-amber-900 font-extrabold text-sm">
+            Step 1 of 3 第 1 步（共 3 步）
+          </span>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" class="btn btn-amber" style="padding: 8px 14px; font-size: 0.85rem;" onclick="replayCurrentGuide()">
+              🔊 Replay Step Instructions 重聽步驟指示
+            </button>
+            <button type="button" class="btn btn-soft" style="padding: 8px 14px; font-size: 0.85rem;" onclick="goHome()">
+              ← Back to Hub 返回主頁
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick 3-Language Step Guide Strip -->
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
+          <button type="button" class="nav-pill-btn border-amber-300 text-amber-900 text-xs py-1 px-3" onclick="playGuideInSpecificLang('zh-HK')">🔊 粵語指示</button>
+          <button type="button" class="nav-pill-btn border-pink-300 text-pink-900 text-xs py-1 px-3" onclick="playGuideInSpecificLang('zh-CN')">🔊 普通話指示</button>
+          <button type="button" class="nav-pill-btn border-sky-300 text-sky-900 text-xs py-1 px-3" onclick="playGuideInSpecificLang('en-US')">🔊 English Guide</button>
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-amber-900 text-center mb-2">
+          🪨 Chapter 1: Break the Rock 打破大石頭
+        </h2>
+
+        <div id="ch1ParentTip" class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3 text-sm font-semibold text-amber-950 mb-4 text-center">
+          👨‍👩‍👧 Parent & Child Cue 親子提示：Squat down tight like a heavy rock, tap where your body feels tense, then tap the rock 3 times to break it open!
+        </div>
+
+        <!-- Body Tension Check Pills -->
+        <div class="mb-4 text-center">
+          <div class="text-xs sm:text-sm font-extrabold text-slate-600 mb-2">
+            1. Tap where your body feels tight like a rock 點擊身體感到緊繃的部位：
+          </div>
+          <div class="flex flex-wrap justify-center gap-2">
+            <button type="button" class="nav-pill-btn border-amber-300 text-amber-900" onclick="toggleTensionPill(this)">
+              💓 Tight Chest 胸口緊緊
+            </button>
+            <button type="button" class="nav-pill-btn border-amber-300 text-amber-900" onclick="toggleTensionPill(this)">
+              🥁 Fast Heartbeat 心跳很快
+            </button>
+            <button type="button" class="nav-pill-btn border-amber-300 text-amber-900" onclick="toggleTensionPill(this)">
+              👐 Shaky Hands 小手發抖
+            </button>
+            <button type="button" class="nav-pill-btn border-amber-300 text-amber-900" onclick="toggleTensionPill(this)">
+              🗣️ Tight Throat 喉嚨緊緊
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Rock SVG with Progressive Cracks & Debris -->
+        <div class="text-center my-3">
+          <div class="text-xs sm:text-sm font-extrabold text-slate-600 mb-2">
+            2. Tap the heavy rock 3 times to crack it open!<br>
+            點擊大石頭 3 下把它打破！
+          </div>
+
+          <button id="rockTapTarget" type="button" onclick="tapCrackRock()" class="mx-auto block bg-transparent border-0 cursor-pointer focus:outline-none transition-transform duration-200 hover:scale-105" aria-label="Tap Rock to Crack">
+            <svg viewBox="0 0 320 225" class="w-64 h-48 sm:w-76 sm:h-56 mx-auto drop-shadow-lg overflow-visible">
+              <defs>
+                <radialGradient id="ch1GoldenLight" cx="50%" cy="55%" r="50%">
+                  <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95" />
+                  <stop offset="65%" stop-color="#fde047" stop-opacity="0.4" />
+                  <stop offset="100%" stop-color="#fef08a" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <!-- Soft Meadow Hill Base -->
+              <ellipse cx="160" cy="184" rx="125" ry="26" fill="#bbf7d0" stroke="#86efac" stroke-width="2" />
+              <!-- Outer Golden Glow when cracked -->
+              <circle id="rockInnerGlow" cx="160" cy="120" r="102" fill="url(#ch1GoldenLight)" opacity="0" class="transition-opacity duration-500" />
+              <!-- Storybook Boulder Body -->
+              <polygon id="rockPolygon" points="72,178 52,124 86,62 160,36 232,58 266,118 244,178" fill="#d6d3d1" stroke="#57534e" stroke-width="5" stroke-linejoin="round" />
+              <!-- Pastel Highlight Shading -->
+              <polygon points="86,62 160,36 184,96 112,114" fill="#f5f5f4" opacity="0.65" />
+              <!-- Cute Rock Face -->
+              <circle cx="132" cy="116" r="5.5" fill="#44403c" />
+              <circle cx="188" cy="116" r="5.5" fill="#44403c" />
+              <ellipse cx="118" cy="124" rx="6" ry="3.5" fill="#fda4af" opacity="0.65" />
+              <ellipse cx="202" cy="124" rx="6" ry="3.5" fill="#fda4af" opacity="0.65" />
+              <path id="rockMouth" d="M 145 138 Q 160 128 175 138" fill="none" stroke="#44403c" stroke-width="4.5" stroke-linecap="round" />
+              <!-- Crack 1 -->
+              <polyline id="rockCrack1" points="160,36 148,76 168,98 152,126" fill="none" stroke="#facc15" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" style="display: none;" />
+              <!-- Crack 2 -->
+              <polyline id="rockCrack2" points="86,62 122,92 106,124 132,158" fill="none" stroke="#facc15" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" style="display: none;" />
+              <!-- Crack 3 -->
+              <polyline id="rockCrack3" points="232,58 196,90 214,124 184,166" fill="none" stroke="#fef08a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" style="display: none;" />
+              <!-- Storybook Little Birds & Sparkles when Cracked -->
+              <g id="rockDebrisGroup" style="display: none;">
+                <!-- Top Left Orange Bird -->
+                <g transform="translate(116, 42)">
+                  <ellipse cx="0" cy="0" rx="11" ry="8" fill="#fb923c" stroke="#7c2d12" stroke-width="2" />
+                  <polygon points="10,-2 16,0 10,2" fill="#facc15" />
+                  <circle cx="5" cy="-2" r="1.8" fill="#1c1917" />
+                </g>
+                <!-- Top Right Blue Bird -->
+                <g transform="translate(202, 42)">
+                  <ellipse cx="0" cy="0" rx="11" ry="8" fill="#38bdf8" stroke="#0c4a6e" stroke-width="2" />
+                  <polygon points="-10,-2 -16,0 -10,2" fill="#facc15" />
+                  <circle cx="-5" cy="-2" r="1.8" fill="#1c1917" />
+                </g>
+                <text x="160" y="22" text-anchor="middle" font-size="22">✨💛✨</text>
+              </g>
+              <!-- Meadow Wildflowers along Base -->
+              <circle cx="62" cy="182" r="5" fill="#fda4af" /><circle cx="62" cy="182" r="2" fill="#facc15" />
+              <circle cx="258" cy="182" r="5" fill="#fde047" /><circle cx="258" cy="182" r="2" fill="#ea580c" />
+            </svg>
+          </button>
+
+          <div class="max-w-md mx-auto bg-slate-200 rounded-full h-5 overflow-hidden my-3 border border-slate-300">
+            <div id="rockCrackFill" class="bg-gradient-to-r from-amber-500 via-yellow-400 to-emerald-500 h-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+
+          <button id="rockTapBtn" type="button" class="btn btn-amber text-lg px-8 py-4" onclick="tapCrackRock()">
+            🪨 Tap to Crack the Rock! (0 / 3) 點擊打破大石頭！
+          </button>
+        </div>
+
+        <!-- Rock Broken Celebration Box -->
+        <div id="ch1BrokenBox" style="display: none;" class="text-center mt-5 bg-emerald-50 border-2 border-emerald-300 rounded-3xl p-5">
+          <div class="text-5xl mb-2">✨💎✨</div>
+          <h3 class="text-2xl font-extrabold text-emerald-800 mb-1">
+            Crack! The Worry Rock Broke Open! 大石頭打破啦！
+          </h3>
+          <p class="text-sm sm:text-base font-bold text-slate-600 mb-4">
+            You noticed your body tension and broke the heavy rock open! 你察覺了身體緊繃並成功打破了大石頭！
+          </p>
+          <div class="flex flex-wrap justify-center gap-3">
+            <button type="button" class="btn btn-green text-lg px-8 py-4" onclick="startChapter2()">
+              ▶ Next Step: Chapter 2 Rainbow Breathing 下一步：第二章彩虹呼吸法
+            </button>
+            <button type="button" class="btn btn-soft text-base px-6 py-4" onclick="goHome()">
+              🏠 Back to Hub 返回故事主頁
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SCREEN 2: CHAPTER 2 - RAINBOW BREATHING (3 CYCLES: 5s-5s-5s)          -->
+    <!-- ===================================================================== -->
+    <section id="screen-ch2" class="screen">
+      <div class="game-card border-sky-300">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span id="ch2CyclePill" class="px-4 py-1.5 rounded-full bg-sky-100 text-sky-900 font-extrabold text-sm">
+            Cycle 1 of 3 第 1 次呼吸（共 3 次）
+          </span>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" class="btn btn-blue" style="padding: 8px 14px; font-size: 0.85rem;" onclick="replayCurrentGuide()">
+              🔊 Replay Step Instructions 重聽步驟指示
+            </button>
+            <button type="button" class="btn btn-soft" style="padding: 8px 14px; font-size: 0.85rem;" onclick="goHome()">
+              ← Back to Hub 返回主頁
+            </button>
+          </div>
+        </div>
+
+        <!-- Large Vivid 7-Band SVG Rainbow Arc Guide with Cute Smiling Clouds & Green Meadow -->
+        <div class="relative max-w-xl mx-auto my-3 bg-gradient-to-b from-sky-100 via-amber-50 to-emerald-100 rounded-3xl border-2 border-sky-200 p-4 sm:p-5 shadow-inner overflow-hidden">
+          <svg id="rainbowGuideSvg" viewBox="0 0 380 250" class="w-full h-auto overflow-visible select-none">
+            <defs>
+              <filter id="tracerGlow" x="-45%" y="-45%" width="190%" height="190%">
+                <feGaussianBlur stdDeviation="5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Soft Green Meadow Ground -->
+            <path d="M 0 212 Q 190 188 380 212 L 380 250 L 0 250 Z" fill="#bbf7d0" />
+
+            <!-- Soft Sky Halo Track behind Rainbow -->
+            <path d="M 46 196 A 144 144 0 0 1 334 196" fill="none" stroke="#e0f2fe" stroke-width="68" stroke-linecap="round" />
+
+            <!-- 7 Pastel-Vivid Storybook Rainbow Bands -->
+            <path id="rbBand0" d="M 22 196 A 168 168 0 0 1 358 196" fill="none" stroke="#fb7185" stroke-width="9.5" stroke-linecap="round" opacity="0.95" />
+            <path id="rbBand1" d="M 31.5 196 A 158.5 158.5 0 0 1 348.5 196" fill="none" stroke="#fb923c" stroke-width="9.5" stroke-linecap="round" opacity="0.95" />
+            <path id="rbBand2" d="M 41 196 A 149 149 0 0 1 339 196" fill="none" stroke="#facc15" stroke-width="9.5" stroke-linecap="round" opacity="0.95" />
+            <path id="rbBand3" d="M 50.5 196 A 139.5 139.5 0 0 1 329.5 196" fill="none" stroke="#4ade80" stroke-width="9.5" stroke-linecap="round" opacity="0.95" />
+            <path id="rbBand4" d="M 60 196 A 130 130 0 0 1 320 196" fill="none" stroke="#38bdf8" stroke-width="9.5" stroke-linecap="round" opacity="0.95" />
+            <path id="rbBand5" d="M 69.5 196 A 120.5 120.5 0 0 1 310.5 196" fill="none" stroke="#818cf8" stroke-width="9.5" stroke-linecap="round" opacity="0.95" />
+            <path id="rbBand6" d="M 79 196 A 111 111 0 0 1 301 196" fill="none" stroke="#c084fc" stroke-width="9.5" stroke-linecap="round" opacity="0.95" />
+
+            <!-- White Dotted Guide Path along Middle Green Band (R = 139.5, Center = 190, 196) -->
+            <path d="M 50.5 196 A 139.5 139.5 0 0 1 329.5 196" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.95" />
+
+            <!-- Left Cute Smiling Cloud Anchor -->
+            <g transform="translate(52, 194)">
+              <path d="M -32 10 C -44 10 -48 0 -42 -8 C -38 -20 -24 -22 -16 -14 C -8 -26 12 -26 20 -14 C 30 -20 42 -14 44 -2 C 50 4 46 12 34 12 Z" fill="#ffffff" stroke="#bae6fd" stroke-width="2.5" />
+              <circle cx="-8" cy="-2" r="2.2" fill="#475569" />
+              <circle cx="8" cy="-2" r="2.2" fill="#475569" />
+              <circle cx="-13" cy="2" r="2.8" fill="#fda4af" opacity="0.7" />
+              <circle cx="13" cy="2" r="2.8" fill="#fda4af" opacity="0.7" />
+              <path d="M -4 2 Q 0 6 4 2" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" />
+            </g>
+
+            <!-- Right Cute Smiling Cloud Anchor -->
+            <g transform="translate(328, 194)">
+              <path d="M -32 10 C -44 10 -48 0 -42 -8 C -38 -20 -24 -22 -16 -14 C -8 -26 12 -26 20 -14 C 30 -20 42 -14 44 -2 C 50 4 46 12 34 12 Z" fill="#ffffff" stroke="#bae6fd" stroke-width="2.5" />
+              <path d="M -10 -2 Q -7 -5 -4 -2" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" />
+              <path d="M 4 -2 Q 7 -5 10 -2" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" />
+              <circle cx="-13" cy="2" r="2.8" fill="#fda4af" opacity="0.7" />
+              <circle cx="13" cy="2" r="2.8" fill="#fda4af" opacity="0.7" />
+              <path d="M -4 2 Q 0 7 4 2" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" />
+            </g>
+
+            <!-- Right Fluffy White Cloud Anchor -->
+            <g transform="translate(290, 178)">
+              <circle cx="20" cy="20" r="15" fill="#ffffff" stroke="#bae6fd" stroke-width="2.5" />
+              <circle cx="38" cy="15" r="19" fill="#ffffff" stroke="#bae6fd" stroke-width="2.5" />
+              <circle cx="56" cy="20" r="15" fill="#ffffff" stroke="#bae6fd" stroke-width="2.5" />
+              <rect x="18" y="18" width="40" height="18" rx="9" fill="#ffffff" />
+            </g>
+
+            <!-- Directional Phase Labels -->
+            <text x="16" y="106" font-size="11.5" font-weight="800" fill="#0369a1">↗ 5s Inhale 吸氣</text>
+            <text x="190" y="15" text-anchor="middle" font-size="12" font-weight="800" fill="#7e22ce">✨ 5s Hold 屏氣 ✨</text>
+            <text x="364" y="106" text-anchor="end" font-size="11.5" font-weight="800" fill="#047857">5s Exhale 呼氣 ↘</text>
+
+            <!-- Center Live Phase & Countdown Readout Inside Rainbow Arch -->
+            <g transform="translate(190, 156)">
+              <rect x="-92" y="-48" width="184" height="84" rx="24" fill="#ffffff" stroke="#bae6fd" stroke-width="3" />
+              <text id="ch2PhaseLabel" x="0" y="-17" text-anchor="middle" font-size="14" font-weight="800" fill="#0c4a6e">
+                Ready 準備 (5-5-5)
+              </text>
+              <text id="ch2TimerLabel" x="0" y="22" text-anchor="middle" font-size="34" font-weight="900" fill="#7e22ce">
+                5
+              </text>
+            </g>
+
+            <!-- Animated Glowing Star & Cloud Breath Tracer -->
+            <g id="rainbowBreathTracer" transform="translate(50.5, 196)" filter="url(#tracerGlow)">
+              <circle id="tracerHalo" cx="0" cy="0" r="22" fill="#fde047" opacity="0.5" />
+              <circle cx="0" cy="0" r="15" fill="#ffffff" stroke="#f59e0b" stroke-width="3" />
+              <text x="0" y="5.5" text-anchor="middle" font-size="17">⭐</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3 mt-4">
+          <button id="ch2StartBtn" type="button" class="btn btn-blue text-lg px-8 py-4" onclick="startRainbowBreathingCycles()">
+            🌬️ Start 3 Rainbow Breaths (5s-5s-5s) 開始 3 次彩虹呼吸
+          </button>
+          <button id="ch2NextBtn" type="button" style="display: none;" class="btn btn-green text-lg px-8 py-4" onclick="startChapter3()">
+            🍋 Next Step: Chapter 3 Lemon Squeezing 下一步：第三章擠檸檬
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SCREEN 3: CHAPTER 3 - LEMON SQUEEZING (3 ROUNDS: 4s-3s + 5s SHAKE)    -->
+    <!-- ===================================================================== -->
+    <section id="screen-ch3" class="screen">
+      <div class="game-card border-yellow-300">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span id="ch3RoundPill" class="px-4 py-1.5 rounded-full bg-yellow-100 text-yellow-900 font-extrabold text-sm">
+            Round 1 of 3 第 1 回合（共 3 回合）
+          </span>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" class="btn btn-amber" style="padding: 8px 14px; font-size: 0.85rem;" onclick="replayCurrentGuide()">
+              🔊 Replay Step Instructions 重聽步驟指示
+            </button>
+            <button type="button" class="btn btn-soft" style="padding: 8px 14px; font-size: 0.85rem;" onclick="goHome()">
+              ← Back to Hub 返回主頁
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick 3-Language Step Guide Strip -->
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
+          <button type="button" class="nav-pill-btn border-amber-300 text-amber-900 text-xs py-1 px-3" onclick="playGuideInSpecificLang('zh-HK')">🔊 粵語指示</button>
+          <!-- Interactive Storybook Lemon Character SVGs + Countdown -->
+          <div class="flex items-center justify-center gap-5 sm:gap-10 my-3">
+            <div id="leftLemonSvg" class="w-28 h-28 sm:w-32 sm:h-32 transition-transform duration-300">
+              <svg viewBox="0 0 130 130" class="w-full h-full drop-shadow-md">
+                <!-- Cute Little Legs -->
+                <path d="M 52 100 L 50 116 M 78 100 L 80 116" stroke="#713f12" stroke-width="4" stroke-linecap="round" />
+                <!-- Upright Happy Lemon Character -->
+                <ellipse cx="65" cy="66" rx="36" ry="42" fill="#fde047" stroke="#ca8a04" stroke-width="4" />
+                <circle cx="65" cy="21" r="7" fill="#fde047" stroke="#ca8a04" stroke-width="3.5" />
+                <path d="M 67 19 Q 86 6 98 18 Q 84 28 67 19" fill="#4ade80" stroke="#15803d" stroke-width="3" />
+                <!-- Happy Eyes & Cheeks -->
+                <path d="M 50 56 Q 55 50 60 56" fill="none" stroke="#713f12" stroke-width="3.2" stroke-linecap="round" />
+                <path d="M 70 56 Q 75 50 80 56" fill="none" stroke="#713f12" stroke-width="3.2" stroke-linecap="round" />
+                <circle cx="46" cy="64" r="4" fill="#fda4af" opacity="0.7" />
+                <circle cx="84" cy="64" r="4" fill="#fda4af" opacity="0.7" />
+                <path d="M 58 66 Q 65 74 72 66 Z" fill="#fb7185" stroke="#713f12" stroke-width="2.2" />
+                <!-- Lemon Slice & Juice Drops -->
+                <path d="M 46 78 Q 65 94 84 78 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5" />
+                <ellipse cx="22" cy="64" rx="5" ry="3" fill="#facc15" />
+                <ellipse cx="18" cy="78" rx="5" ry="3" fill="#facc15" />
+              </svg>
+            </div>
+
+            <div class="w-24 h-24 rounded-full bg-yellow-100 border-4 border-yellow-400 flex flex-col items-center justify-center font-extrabold text-yellow-900 shadow-sm">
+              <span class="text-xs">Timer 秒數</span>
+              <span id="lemonCountdown" class="text-3xl">4</span>
+            </div>
+
+            <div id="rightLemonSvg" class="w-28 h-28 sm:w-32 sm:h-32 transition-transform duration-300">
+              <svg viewBox="0 0 130 130" class="w-full h-full drop-shadow-md">
+                <!-- Cute Little Legs -->
+                <path d="M 52 100 L 50 116 M 78 100 L 80 116" stroke="#713f12" stroke-width="4" stroke-linecap="round" />
+                <!-- Upright Happy Lemon Character -->
+                <ellipse cx="65" cy="66" rx="36" ry="42" fill="#fde047" stroke="#ca8a04" stroke-width="4" />
+                <circle cx="65" cy="21" r="7" fill="#fde047" stroke="#ca8a04" stroke-width="3.5" />
+                <path d="M 63 19 Q 44 6 32 18 Q 46 28 63 19" fill="#4ade80" stroke="#15803d" stroke-width="3" />
+                <!-- Happy Eyes & Cheeks -->
+                <path d="M 50 56 Q 55 50 60 56" fill="none" stroke="#713f12" stroke-width="3.2" stroke-linecap="round" />
+                <path d="M 70 56 Q 75 50 80 56" fill="none" stroke="#713f12" stroke-width="3.2" stroke-linecap="round" />
+                <circle cx="46" cy="64" r="4" fill="#fda4af" opacity="0.7" />
+                <circle cx="84" cy="64" r="4" fill="#fda4af" opacity="0.7" />
+                <path d="M 58 66 Q 65 74 72 66 Z" fill="#fb7185" stroke="#713f12" stroke-width="2.2" />
+                <!-- Lemon Slice & Juice Drops -->
+                <path d="M 46 78 Q 65 94 84 78 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5" />
+                <ellipse cx="108" cy="64" rx="5" ry="3" fill="#facc15" />
+                <ellipse cx="112" cy="78" rx="5" ry="3" fill="#facc15" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Juice Splash Visual Indicator -->
+          <div id="lemonJuiceSplash" style="display: none;" class="text-2xl font-extrabold text-amber-600 mb-2">
+            💦🍋 Splash! Sweet Relaxing Lemonade! 鬆開放鬆啦！🍋💦
+          </div>
+
+          <!-- Fist-Tightening Juice Meter -->
+          <div class="max-w-md mx-auto mb-4">
+            <div class="text-xs font-extrabold text-amber-800 mb-1">
+              💪 Fist-Tightening Power Meter 握拳力度計：
+            </div>
+            <div class="bg-slate-200 rounded-full h-5 overflow-hidden border border-slate-300">
+              <div id="fistMeterFill" class="bg-gradient-to-r from-yellow-400 to-amber-500 h-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <button id="lemonStartRoundBtn" type="button" class="btn btn-amber text-lg px-8 py-4" onclick="startLemonRound()">
+            🍋 Squeeze Lemons (Round 1 / 3) 開始第 1 回合擠檸檬
+          </button>
+        </div>
+
+        <!-- Stage B: Shake It Off Wiggle Countdown (5s) -->
+        <div id="shakeItOffStage" style="display: none;" class="text-center py-4">
+          <div id="wiggleEmoji" class="text-7xl mb-2 inline-block">🙌✨</div>
+          <h3 class="text-2xl font-extrabold text-emerald-700 mb-2">
+            Shake It Off! 甩甩身體放鬆全身！
+          </h3>
+          <p class="text-sm sm:text-base font-bold text-slate-600 mb-4">
+            Wiggle your hands, shoulders, and whole body during the 5-second shake countdown!<br>
+            在 5 秒倒數內一起甩動雙手、肩膀同全身，把害羞全部甩走！
+          </p>
+          <div class="w-24 h-24 mx-auto rounded-full bg-emerald-100 border-4 border-emerald-400 flex flex-col items-center justify-center font-extrabold text-emerald-900 mb-4">
+            <span class="text-xs">Wiggle 甩甩</span>
+            <span id="wiggleTimerLabel" class="text-3xl">5</span>
+          </div>
+          <button id="startWiggleBtn" type="button" class="btn btn-green text-lg px-8 py-4" onclick="startWiggleCountdown()">
+            🙌 Start 5s Shake It Off! 開始 5 秒甩甩身體！
+          </button>
+          <button id="ch3NextBtn" type="button" style="display: none;" class="btn btn-purple text-lg px-8 py-4" onclick="startFinale()">
+            🎤 Next Step: Finale Speak Bravely 下一步：終極挑戰勇敢說話
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SCREEN 4: FINALE - SPEAK BRAVELY & CERTIFICATE                        -->
+    <!-- ===================================================================== -->
+    <section id="screen-ch4" class="screen">
+      <div class="game-card border-purple-300">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="px-4 py-1.5 rounded-full bg-purple-100 text-purple-900 font-extrabold text-sm">
+            🎤 Trilingual Brave Voice Practice 三語勇敢說話練習
+          </span>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" class="btn btn-purple" style="padding: 8px 14px; font-size: 0.85rem;" onclick="replayCurrentGuide()">
+              🔊 Replay Step Instructions 重聽步驟指示
+            </button>
+            <button type="button" class="btn btn-soft" style="padding: 8px 14px; font-size: 0.85rem;" onclick="goHome()">
+              ← Back to Hub 返回主頁
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick 3-Language Step Guide Strip -->
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
+          <button type="button" class="nav-pill-btn border-amber-300 text-amber-900 text-xs py-1 px-3" onclick="playGuideInSpecificLang('zh-HK')">🔊 粵語指示</button>
+          <button type="button" class="nav-pill-btn border-pink-300 text-pink-900 text-xs py-1 px-3" onclick="playGuideInSpecificLang('zh-CN')">🔊 普通話指示</button>
+          <button type="button" class="nav-pill-btn border-sky-300 text-sky-900 text-xs py-1 px-3" onclick="playGuideInSpecificLang('en-US')">🔊 English Guide</button>
+        </div>
+
+        <!-- PRACTICE STAGE -->
+        <div id="bravePracticeStage">
+          <!-- Storybook Child & Puppy Speaking Illustration -->
+          <div class="w-44 sm:w-52 mx-auto mb-2">
+            <svg viewBox="0 0 220 135" class="w-full h-auto overflow-visible select-none">
+              <ellipse cx="110" cy="120" rx="95" ry="14" fill="#dcfce7" />
+              <!-- Speech Bubbles & Musical Notes -->
+              <g class="float-soft">
+                <ellipse cx="142" cy="24" rx="22" ry="14" fill="#ffffff" stroke="#c084fc" stroke-width="2" />
+                <polygon points="128,35 122,43 136,37" fill="#ffffff" stroke="#c084fc" stroke-width="2" />
+                <ellipse cx="182" cy="48" rx="24" ry="15" fill="#ffffff" stroke="#c084fc" stroke-width="2" />
+                <polygon points="164,58 156,65 171,61" fill="#ffffff" stroke="#c084fc" stroke-width="2" />
+                <text x="174" y="22" font-size="16" fill="#f43f5e">♪</text>
+                <text x="196" y="30" font-size="14" fill="#3b82f6">♫</text>
+                <text x="144" y="64" font-size="15" fill="#a855f7">♪</text>
+              </g>
+              <!-- Cute Puppy -->
+              <g transform="translate(46, 92)">
+                <ellipse cx="0" cy="12" rx="15" ry="12" fill="#fde68a" stroke="#92400e" stroke-width="2" />
+                <circle cx="3" cy="-5" r="14" fill="#fde68a" stroke="#92400e" stroke-width="2" />
+                <ellipse cx="-10" cy="-3" rx="5" ry="9" transform="rotate(15 -10 -3)" fill="#d97706" stroke="#92400e" stroke-width="1.8" />
+                <ellipse cx="16" cy="-3" rx="5" ry="9" transform="rotate(-15 16 -3)" fill="#d97706" stroke="#92400e" stroke-width="1.8" />
+                <circle cx="0" cy="-7" r="2" fill="#1c1917" />
+                <circle cx="9" cy="-7" r="2" fill="#1c1917" />
+                <circle cx="5" cy="-2" r="2.4" fill="#451a03" />
+                <path d="M 1 2 Q 5 6 9 2" fill="none" stroke="#451a03" stroke-width="1.8" stroke-linecap="round" />
+              </g>
+              <!-- Smiling Child -->
+              <g transform="translate(104, 72)">
+                <ellipse cx="0" cy="40" rx="30" ry="12" fill="#3b82f6" stroke="#1d4ed8" stroke-width="2.2" />
+                <path d="M -18 33 L -15 4 Q 0 -2 15 4 L 18 33 Z" fill="#fb7185" stroke="#be123c" stroke-width="2.2" />
+                <circle cx="0" cy="-20" r="20" fill="#fed7aa" stroke="#9a3412" stroke-width="2.2" />
+                <path d="M -20 -22 C -22 -44 22 -44 20 -22 C 15 -30 7 -32 0 -27 C -7 -32 -15 -30 -20 -22 Z" fill="#78350f" stroke="#451a03" stroke-width="1.8" />
+                <circle cx="-7" cy="-20" r="2.4" fill="#451a03" />
+                <circle cx="8" cy="-20" r="2.4" fill="#451a03" />
+                <circle cx="-12" cy="-15" r="3" fill="#fda4af" opacity="0.7" />
+                <circle cx="12" cy="-15" r="3" fill="#fda4af" opacity="0.7" />
+                <path d="M -5 -13 Q 1 -6 7 -13 Z" fill="#f43f5e" stroke="#451a03" stroke-width="1.6" />
               </g>
             </svg>
           </div>
 
-          <p id="ch1Instruction" class="text-center font-bold text-slate-800 text-lg max-w-xl mb-3">
-            Step 1: Squat down, hug your legs tight, and tap below to hold your rock strong!
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-purple-900 text-center mb-2">
+            🎤 Finale: Speak Bravely! 終極挑戰：勇敢說出來！
+          </h2>
+          <p class="text-center font-bold text-slate-600 mb-4">
+            1. Choose or type a brave phrase · 2. Tap a speaker to listen · 3. Say the whole phrase into the microphone!<br>
+            1. 選擇或輸入勇敢句子 · 2. 點擊喇叭聆聽讀音 · 3. 用麥克風大聲讀出整句句子！
           </p>
 
-          <!-- Sub-stage 1 & 2: Rock Strength Meter -->
-          <div id="ch1HoldControls" class="w-full flex flex-col items-center gap-3">
-            <div class="meter-track">
-              <div id="rockStrengthFill" class="meter-fill" style="background: linear-gradient(90deg, #f59e0b, #ef4444);"></div>
-            </div>
-            <div id="rockStrengthLabel" class="font-bold text-amber-800 text-sm">Rock Tightness 石頭緊繃度: 0%</div>
-            <button id="rockHoldBtn" class="btn btn-amber btn-lg" onclick="pumpRockStrength()">
-              🪨 Hold Tight Like a Rock! 像石頭一樣緊緊抱住！
+          <!-- Phrase Selector Pills -->
+          <div class="flex flex-wrap justify-center gap-2 mb-3">
+            <button type="button" class="nav-pill-btn border-purple-300 text-purple-900 text-xs sm:text-sm" onclick="selectPresetPhrase(0)">
+              👋 Hello, nice to meet you! 你好，很高興認識你！
+            </button>
+            <button type="button" class="nav-pill-btn border-purple-300 text-purple-900 text-xs sm:text-sm" onclick="selectPresetPhrase(1)">
+              🧸 Can I play with you? 我可以跟你一起玩嗎？
+            </button>
+            <button type="button" class="nav-pill-btn border-purple-300 text-purple-900 text-xs sm:text-sm" onclick="selectPresetPhrase(2)">
+              💛 Thank you for helping me! 謝謝你的幫忙！
             </button>
           </div>
 
-          <!-- Sub-stage 3: Feeling Check-in (Before) -->
-          <div id="ch1FeelingBefore" style="display:none;" class="w-full max-w-lg text-center">
-            <p class="font-bold text-purple-900 mb-3" data-i18n="feelBeforeQ">
-              How did your body feel when pretending to be a rock? 扮演石頭時，你的身體有什麼感覺？
-            </p>
-            <div class="flex flex-wrap justify-center gap-3">
-              <button class="btn btn-amber" onclick="answerRockFeeling('tight')" data-i18n="feelTightBtn">
-                🪨 Tight & Stiff 緊繃又僵硬
-              </button>
-              <button class="btn btn-soft" onclick="answerRockFeeling('relaxed')" data-i18n="feelSoftBtn">
-                ☁️ Soft & Relaxed 柔軟又放鬆
-              </button>
-            </div>
-            <p id="ch1FeelingFeedback" class="mt-3 font-bold text-emerald-700 text-base"></p>
-          </div>
-
-          <!-- Sub-stage 4: Rainbow Breathing inside Break the Rock -->
-          <div id="ch1RainbowStage" style="display:none;" class="w-full flex flex-col items-center gap-3">
-            <div id="ch1BreathBubble" class="breath-bubble">
-              <span id="ch1BreathPhase" class="text-sm text-center px-2">Ready 準備</span>
-              <span id="ch1BreathTimer" class="text-3xl">5</span>
-            </div>
-            <button id="ch1StartRainbowBtn" class="btn btn-blue btn-lg" onclick="runRockRainbowBreathing()" data-i18n="ch1BreathBtn">
-              🌈 Draw Rainbow & Breathe to Break the Rock! 畫彩虹呼吸打破石頭！
+          <!-- Optional Custom Phrase Input -->
+          <div class="max-w-xl mx-auto mb-4 flex flex-col sm:flex-row gap-2">
+            <input id="customPhraseInput" type="text" onkeydown="if(event.key==='Enter'){event.preventDefault();applyCustomPhrase();}" placeholder="Or type your own brave phrase 自訂勇敢句子..." class="flex-1 px-4 py-2 rounded-full border-2 border-purple-200 text-sm font-bold focus:outline-none focus:border-purple-500" />
+            <button id="applyCustomBtn" type="button" class="btn btn-soft text-xs sm:text-sm py-2 px-4" onclick="applyCustomPhrase()">
+              ✏️ Use Custom Phrase 使用自訂句子
             </button>
           </div>
 
-          <!-- Sub-stage 5: Feeling Check-in (After) -->
-          <div id="ch1FeelingAfter" style="display:none;" class="w-full max-w-lg text-center">
-            <p class="font-extrabold text-emerald-800 text-lg mb-2" data-i18n="rockBrokenBanner">
-              🎉 CRACK! The rock broke open! 咔嚓！大石頭打開了！
-            </p>
-            <p class="font-bold text-slate-700 mb-3" data-i18n="feelAfterQ">
-              Now that you exhaled, how does your body feel? 呼氣之後，現在你的身體感覺怎樣？
-            </p>
-            <div class="flex flex-wrap justify-center gap-3">
-              <button class="btn btn-green btn-lg" onclick="finishChapter1()" data-i18n="feelAfterRelaxedBtn">
-                🌈 Relaxed & Calm! 放鬆又平靜！
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SCREEN 2: CHAPTER 2 - RAINBOW BREATHING STUDIO -->
-      <section id="screen-ch2" class="screen">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <span class="px-4 py-1.5 rounded-full bg-sky-100 text-sky-900 font-extrabold text-sm" data-i18n="ch2Pill">
-            5-5-5 Calming Technique 5-5-5 靜心呼吸法
-          </span>
-          <button class="btn btn-soft" style="padding: 8px 16px; font-size: 0.88rem;" onclick="goHome()" data-i18n="backHub">
-            ← Back to Hub 返回主頁
-          </button>
-        </div>
-
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-sky-900 text-center mb-2" data-i18n="ch2Header">
-          🌈 Rainbow Breathing Practice 彩虹呼吸練習室
-        </h2>
-
-        <div class="parent-tip-box mb-4 text-center" data-i18n="ch2ParentTip">
-          ☝️ Lift your index finger and trace a big rainbow in the air: 5s Inhale Up → 5s Hold Across → 5s Exhale Down!
-          <br>舉起食指在空中畫大彩虹：吸氣5秒向上 → 屏氣5秒橫過 → 呼氣5秒向下！
-        </div>
-
-        <div class="flex flex-col items-center bg-sky-50/80 rounded-3xl p-5 border-2 border-sky-200">
-          <svg width="100%" height="190" viewBox="0 0 360 190" class="max-w-md mb-2">
-            <path d="M 40 160 A 140 140 0 0 1 320 160" fill="none" stroke="#f87171" stroke-width="12" stroke-linecap="round" />
-            <path d="M 54 160 A 126 126 0 0 1 306 160" fill="none" stroke="#fb923c" stroke-width="12" stroke-linecap="round" />
-            <path d="M 68 160 A 112 112 0 0 1 292 160" fill="none" stroke="#facc15" stroke-width="12" stroke-linecap="round" />
-            <path d="M 82 160 A 98 98 0 0 1 278 160" fill="none" stroke="#4ade80" stroke-width="12" stroke-linecap="round" />
-            <path d="M 96 160 A 84 84 0 0 1 264 160" fill="none" stroke="#38bdf8" stroke-width="12" stroke-linecap="round" />
-            <path d="M 110 160 A 70 70 0 0 1 250 160" fill="none" stroke="#a855f7" stroke-width="12" stroke-linecap="round" />
-
-            <text x="48" y="88" font-size="12" font-weight="800" fill="#0369a1">1. Inhale 吸氣 (5s)</text>
-            <text x="142" y="18" font-size="12" font-weight="800" fill="#7c3aed">2. Hold 屏氣 (5s)</text>
-            <text x="242" y="88" font-size="12" font-weight="800" fill="#15803d">3. Exhale 呼氣 (5s)</text>
-
-            <g id="rainbowGuideStar" transform="translate(40, 160)">
-              <circle cx="0" cy="0" r="16" fill="#ffffff" stroke="#f59e0b" stroke-width="3" />
-              <text x="-10" y="6" font-size="18">☝️</text>
-            </g>
-          </svg>
-
-          <div id="ch2BreathBubble" class="breath-bubble mb-4">
-            <span id="ch2PhaseLabel" class="text-sm text-center px-2" data-i18n="readyLabel">Ready 準備</span>
-            <span id="ch2TimerLabel" class="text-3xl">5</span>
-          </div>
-
-          <div class="flex flex-wrap justify-center gap-3">
-            <button id="ch2StartBtn" class="btn btn-blue btn-lg" onclick="startRainbowPractice()" data-i18n="ch2StartBtn">
-              🌈 Start 5-5-5 Rainbow Breath 開始 5-5-5 彩虹呼吸
-            </button>
-            <button id="ch2NextBtn" style="display:none;" class="btn btn-green btn-lg" onclick="startChapter3()" data-i18n="ch2NextBtn">
-              🍋 Next: Lemon Squeezing 下一步：擠檸檬放鬆 →
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- SCREEN 3: CHAPTER 3 - LEMON SQUEEZING EXERCISE -->
-      <section id="screen-ch3" class="screen">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <span id="ch3RoundPill" class="px-4 py-1.5 rounded-full bg-yellow-100 text-yellow-900 font-extrabold text-sm">
-            Round 1 of 3 第 1 回合（共 3 回合）
-          </span>
-          <button class="btn btn-soft" style="padding: 8px 16px; font-size: 0.88rem;" onclick="goHome()" data-i18n="backHub">
-            ← Back to Hub 返回主頁
-          </button>
-        </div>
-
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-yellow-800 text-center mb-2" data-i18n="ch3Header">
-          🍋 Lemon Squeezing Exercise 擠檸檬放鬆練習
-        </h2>
-
-        <div class="parent-tip-box mb-4 text-center" id="ch3PromptBox" data-i18n="ch3ParentTip">
-          ✊ Pretend you have a lemon in each hand! Tighten your fists hard as you inhale (5s), hold tight (5s), then open your fists & relax as you exhale (5s)!
-          <br>想像雙手各握著一顆檸檬！吸氣時用力「握緊拳頭」（5秒），保持緊握（5秒），呼氣時鬆開拳頭放鬆（5秒）！
-        </div>
-
-        <!-- Squeeze Stage -->
-        <div id="lemonSqueezeStage" class="flex flex-col items-center bg-yellow-50/90 rounded-3xl p-5 border-2 border-yellow-300">
-          <div class="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-white border-2 border-yellow-400 shadow-sm mb-4">
-            <span id="lemonLiveStatus" class="font-extrabold text-amber-900 text-base sm:text-lg">
-              Ready: Tighten your fists to squeeze! 準備：握緊拳頭擠檸檬！
-            </span>
-            <span id="lemonTimerBadge" class="w-9 h-9 rounded-full bg-amber-400 text-white font-extrabold flex items-center justify-center text-lg">
-              5
-            </span>
-          </div>
-
-          <div class="flex items-center justify-center gap-8 my-2">
-            <div id="lemonLeft" class="cursor-pointer select-none transition-transform" onclick="squishLemonTap(this)" title="Tap to squeeze! 點擊擠檸檬！">
-              <svg width="96" height="96" viewBox="0 0 100 100">
-                <ellipse cx="50" cy="50" rx="34" ry="26" transform="rotate(-20 50 50)" fill="#facc15" stroke="#ca8a04" stroke-width="4" />
-                <circle cx="18" cy="62" r="7" fill="#facc15" stroke="#ca8a04" stroke-width="3.5" />
-                <circle cx="82" cy="38" r="7" fill="#facc15" stroke="#ca8a04" stroke-width="3.5" />
-                <path d="M34 38 Q50 30 66 36" stroke="#fef9c3" stroke-width="4" fill="none" stroke-linecap="round" />
-                <circle cx="43" cy="50" r="3" fill="#713f12" />
-                <circle cx="57" cy="50" r="3" fill="#713f12" />
-                <path d="M45 58 Q50 63 55 58" stroke="#713f12" stroke-width="3" fill="none" stroke-linecap="round" />
-              </svg>
-            </div>
-
-            <div id="lemonRight" class="cursor-pointer select-none transition-transform" onclick="squishLemonTap(this)" title="Tap to squeeze! 點擊擠檸檬！">
-              <svg width="96" height="96" viewBox="0 0 100 100">
-                <ellipse cx="50" cy="50" rx="34" ry="26" transform="rotate(20 50 50)" fill="#facc15" stroke="#ca8a04" stroke-width="4" />
-                <circle cx="18" cy="38" r="7" fill="#facc15" stroke="#ca8a04" stroke-width="3.5" />
-                <circle cx="82" cy="62" r="7" fill="#facc15" stroke="#ca8a04" stroke-width="3.5" />
-                <path d="M34 36 Q50 30 66 38" stroke="#fef9c3" stroke-width="4" fill="none" stroke-linecap="round" />
-                <circle cx="43" cy="50" r="3" fill="#713f12" />
-                <circle cx="57" cy="50" r="3" fill="#713f12" />
-                <path d="M45 58 Q50 63 55 58" stroke="#713f12" stroke-width="3" fill="none" stroke-linecap="round" />
-              </svg>
-            </div>
-          </div>
-
-          <div id="fistCueBadge" class="px-4 py-2 rounded-2xl bg-amber-100 text-amber-900 font-extrabold text-base mb-4">
-            ✊✊ Tighten your fists! 用力握緊拳頭！
-          </div>
-
-          <button id="lemonStartRoundBtn" class="btn btn-amber btn-lg" onclick="runLemonRound()">
-            🍋 Grab Lemons & Tighten Fists (Round 1) 握緊拳頭開始第 1 回合
-          </button>
-        </div>
-
-        <!-- Step 6: Shake It Off Mini-Game (Shown after 3 rounds) -->
-        <div id="shakeItOffBox" style="display:none;" class="flex flex-col items-center bg-emerald-50 rounded-3xl p-6 border-2 border-emerald-300 text-center">
-          <span class="px-4 py-1 rounded-full bg-emerald-200 text-emerald-900 font-extrabold text-xs mb-2" data-i18n="step6Tag">
-            STEP 6: SHAKE IT OFF 第 6 步：甩甩手放鬆
-          </span>
-          <h3 class="text-2xl font-extrabold text-emerald-900 mb-2" data-i18n="shakeHeader">
-            🙌 Shake, Shake, Shake Your Hands! 甩甩手、放輕鬆！
-          </h3>
-          <p class="text-slate-700 font-semibold mb-3" data-i18n="shakeDesc">
-            You squeezed 3 times! Now tap the button or shake your hands fast to shake off all shyness!
-            <br>你已經擠了 3 次檸檬！現在快點按鈕並一起甩甩手，把害羞全部甩掉！
-          </p>
-          <div id="shakeHandsGraphic" class="text-6xl my-3 select-none">🙌</div>
-          <div class="meter-track mb-3">
-            <div id="shakeMeterFill" class="meter-fill" style="background: linear-gradient(90deg, #34d399, #10b981);"></div>
-          </div>
-          <button id="shakeTapBtn" class="btn btn-green btn-lg" onclick="shakeHandsAction()" data-i18n="shakeBtn">
-            🙌 Shake Hands! 甩甩手！
-          </button>
-        </div>
-      </section>
-
-      <!-- SCREEN 4: CHAPTER 4 / FINALE - SPEAK BRAVELY -->
-      <section id="screen-ch4" class="screen">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <span class="px-4 py-1.5 rounded-full bg-purple-100 text-purple-900 font-extrabold text-sm" data-i18n="ch4Pill">
-            🎤 Cantonese, Putonghua & English Voice Sensor 粵語、普通話及英語語音感應
-          </span>
-          <button class="btn btn-soft" style="padding: 8px 16px; font-size: 0.88rem;" onclick="goHome()" data-i18n="backHub">
-            ← Back to Hub 返回主頁
-          </button>
-        </div>
-
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-purple-900 text-center mb-2" data-i18n="ch4Header">
-          ⭐ I Can Speak Bravely! 我可以勇敢說話！
-        </h2>
-
-        <!-- Practice Stage -->
-        <div id="bravePracticeStage" class="flex flex-col gap-4">
-          <div class="parent-tip-box text-center" data-i18n="ch4ParentTip">
-            🌟 Pick a brave phrase below, tap a speaker 🔊 to hear it, then tap the microphone and say it in Cantonese, Putonghua, or English!
-            <br>選擇下方一句勇敢的話，點擊喇叭 🔊 聆聽讀音，再按麥克風用廣東話、普通話或英語大聲讀出來！
-          </div>
-
-          <!-- 4 Phrase Options -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="phraseGrid">
-            <div class="speak-prompt-card active" onclick="selectSpeakPrompt(this, 0)">
-              <div class="text-xs font-bold text-purple-600 mb-1" data-i18n="p0Cat">👋 Greeting 打招呼</div>
-              <div class="font-extrabold text-slate-800 text-base" data-i18n="p0Text">“Hello, nice to meet you!”<br>「你好，很高興認識你！」</div>
-            </div>
-            <div class="speak-prompt-card" onclick="selectSpeakPrompt(this, 1)">
-              <div class="text-xs font-bold text-sky-600 mb-1" data-i18n="p1Cat">🙋 Asking Politely 禮貌發問</div>
-              <div class="font-extrabold text-slate-800 text-base" data-i18n="p1Text">“Excuse me, may I have a turn?”<br>「唔好意思，請問可以輪到我嗎？」</div>
-            </div>
-            <div class="speak-prompt-card" onclick="selectSpeakPrompt(this, 2)">
-              <div class="text-xs font-bold text-emerald-600 mb-1" data-i18n="p2Cat">💖 Saying Thanks 表達感謝</div>
-              <div class="font-extrabold text-slate-800 text-base" data-i18n="p2Text">“Thank you very much!”<br>「非常多謝你！」</div>
-            </div>
-            <div class="speak-prompt-card" onclick="selectSpeakPrompt(this, 3)">
-              <div class="text-xs font-bold text-pink-600 mb-1" data-i18n="p3Cat">🌈 Sharing About Me 分享自己</div>
-              <div class="font-extrabold text-slate-800 text-base" data-i18n="p3Text">“My favorite color is rainbow!”<br>「我最喜歡的顏色是彩虹色！」</div>
-            </div>
-          </div>
-
-          <!-- Active Target & Microphone Box -->
-          <div class="bg-purple-50/90 rounded-3xl p-5 border-2 border-purple-200 text-center">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-purple-700 mb-1" data-i18n="yourBravePhraseLabel">
+          <!-- Main Phrase & Speaker Card -->
+          <div class="bg-purple-50/90 border-2 border-purple-200 rounded-3xl p-4 sm:p-6 text-center">
+            <div class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-purple-700 mb-1">
               YOUR BRAVE PHRASE 你的勇敢句子：
             </div>
-            <div id="selectedPhraseDisplay" class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-3">
+            <div id="selectedPhraseDisplay" class="text-xl sm:text-3xl font-extrabold text-slate-900 mb-4">
               “Hello, nice to meet you!” 「你好，很高興認識你！」
             </div>
 
-            <!-- Three Speaker Pronunciation Buttons (Cantonese, Putonghua, English) -->
-            <div class="flex flex-wrap items-center justify-center gap-2 mb-3" aria-label="Listen to Pronunciation">
-              <button type="button" id="ttsBtn-zh-HK" class="btn btn-amber" style="padding: 8px 14px; font-size: 0.9rem;" onclick="speakBravePhrase('zh-HK')">
+            <!-- 3 Pronunciation Speaker Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 mb-2">
+              <button type="button" class="btn btn-amber" style="padding: 10px 18px; font-size: 0.95rem;" onclick="speakTargetPhrase('zh-HK')">
                 🔊 Cantonese 粵語
               </button>
-              <button type="button" id="ttsBtn-zh-CN" class="btn btn-pink" style="padding: 8px 14px; font-size: 0.9rem;" onclick="speakBravePhrase('zh-CN')">
+              <button type="button" class="btn btn-pink" style="padding: 10px 18px; font-size: 0.95rem;" onclick="speakTargetPhrase('zh-CN')">
                 🔊 Putonghua 普通話
               </button>
-              <button type="button" id="ttsBtn-en-US" class="btn btn-blue" style="padding: 8px 14px; font-size: 0.9rem;" onclick="speakBravePhrase('en-US')">
+              <button type="button" class="btn btn-blue" style="padding: 10px 18px; font-size: 0.95rem;" onclick="speakTargetPhrase('en-US')">
                 🔊 English 英語
               </button>
             </div>
-            <div id="speakerStatusBanner" style="display:none; font-size:0.86rem; font-weight:700; color:#6d28d9; margin-bottom:10px;"></div>
 
-            <!-- Voice Energy Meter -->
-            <div class="meter-track mx-auto mb-4">
-              <div id="braveVoiceMeter" class="meter-fill" style="background: linear-gradient(90deg, #a855f7, #ec4899, #f59e0b);"></div>
+            <!-- Speaker Status Banner -->
+            <div id="speakerStatusBanner" style="display: none;" class="inline-block px-4 py-1.5 rounded-full bg-amber-100 border border-amber-300 text-amber-950 font-bold text-xs sm:text-sm mb-3">
+              🔊 Playing...
             </div>
 
-            <!-- Primary Microphone Button & Parent Confirm Button -->
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-2">
-              <button type="button" id="micListenBtn" class="btn btn-purple btn-lg" onclick="toggleMicListener()" data-i18n="useMicBtn">
+            <!-- Voice Level Meter -->
+            <div class="w-full max-w-md mx-auto bg-slate-200 rounded-full h-4 overflow-hidden my-3 border border-slate-300">
+              <div id="braveVoiceMeter" class="bg-gradient-to-r from-purple-500 via-pink-500 to-emerald-500 h-full transition-all duration-200" style="width: 0%;"></div>
+            </div>
+
+            <!-- Microphone Button (NO Parent Confirm button) -->
+            <div class="flex flex-wrap items-center justify-center gap-3 my-4">
+              <button id="micListenBtn" type="button" class="btn btn-purple text-base sm:text-lg px-8 py-4" onclick="openMicPermissionModal()">
                 🎤 Speak into Microphone (粵語 / 普通話 / EN) 開咪說話
               </button>
-              <button type="button" id="fallbackCompleteBtn" class="btn btn-green btn-lg" onclick="boostBraveVoice(100)" data-i18n="fallbackCompleteBtn">
-                ✓ Parent Confirm: Child Said It Bravely 家長確認已勇敢讀出
-              </button>
             </div>
 
-            <div id="speechTranscriptBox" style="display:none; margin-top:12px; padding:14px 18px; border-radius:18px; background:#f8fafc; border:2px solid #cbd5e1; font-size:0.98rem; font-weight:700; color:#334155;">
-              <div style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.04em; color:#475569; margin-bottom:6px;" data-i18n="liveSttTitle">
-                🎙️ Live Speech-to-Text (Cantonese / Putonghua / English) 即時語音轉文字：
+            <!-- Single Unified Speech-to-Text Box (NO 3 columns, NO language label announced upon match) -->
+            <div id="speechTranscriptBox" class="mt-3 bg-white border-2 border-slate-200 rounded-2xl p-4 transition-all">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">
+                🎙️ LIVE SPEECH-TO-TEXT 即時語音轉文字：
               </div>
-              <div id="liveSttWholeText" class="text-lg sm:text-xl font-extrabold text-slate-800 py-2 px-3 rounded-xl bg-white border border-slate-200 min-h-[2.75rem] flex items-center justify-center">
+              <div id="liveTranscriptText" class="min-h-[48px] flex items-center justify-center text-lg sm:text-xl font-extrabold text-slate-800 bg-slate-50 rounded-xl px-4 py-2.5 border border-slate-200">
                 —
               </div>
-              <div id="speechHeardLabel" class="text-center mt-2 text-sm"></div>
+              <div id="micStatusNote" class="text-xs sm:text-sm font-bold text-slate-600 mt-2">
+                Tap a speaker 🔊 to listen, then speak the whole phrase into the microphone! 點擊喇叭 🔊 聆聽讀音，再按麥克風大聲讀出整句句子！
+              </div>
             </div>
 
-            <div id="nextStepBraveWrap" style="display:none; margin-top:14px;">
-              <button type="button" id="nextStepBraveBtn" class="btn btn-amber btn-lg" onclick="goToBraveCertificate()" data-i18n="nextStepCertBtn">
-                🏆 Next Step: Claim Brave Speaker Certificate! 下一步：領取勇敢說話獎狀！ →
+            <!-- Embedded Iframe / HTTP Diagnostic Notice -->
+            <div id="micDiagnosticBanner" style="display: none;" class="mt-4 bg-amber-50 border-2 border-dashed border-amber-400 rounded-2xl p-4 text-left text-xs sm:text-sm text-amber-950">
+              <div class="font-extrabold text-amber-900 mb-1">
+                🔒 Microphone / Speech-to-Text Notice 麥克風及語音辨識提示
+              </div>
+              <p id="micDiagnosticDetail" class="font-medium leading-relaxed">
+                This frame or browser context restricts Speech-to-Text. Please allow microphone permissions and open this HTML file on an <strong>HTTPS</strong> page (such as GitHub Pages) to use live Speech-to-Text.
+              </p>
+            </div>
+
+            <!-- Next Step Button (Appears when whole phrase is spoken correctly) -->
+            <div id="nextStepCertRow" style="display: none;" class="mt-5">
+              <button type="button" class="btn btn-amber text-lg sm:text-xl px-8 py-4 shadow-lg" onclick="goToBraveCertificate()">
+                🏆 Next Step: Claim Brave Speaker Certificate! 下一步：領取勇敢說話獎狀！
               </button>
             </div>
+          </div>
+        </div>
 
-            <div id="micStatusNote" style="font-size:0.88rem; color:#64748b; margin-top:8px;" data-i18n="micNoteDefault">
-              Tap a speaker 🔊 to listen, then speak into the microphone or tap Parent Confirm! 點擊喇叭 🔊 聆聽讀音，再使用麥克風或按家長確認！
+        <!-- CERTIFICATE STAGE -->
+        <div id="braveCertificateStage" style="display: none;" class="text-center py-3">
+          <div class="mb-4 max-w-md mx-auto">
+            <label for="childNameInput" class="block text-sm font-extrabold text-purple-900 mb-1">
+              ✏️ Enter Child’s Name 輸入小朋友名字：
+            </label>
+            <input id="childNameInput" type="text" placeholder="Brave Star 勇敢小勇士" oninput="updateCertificateName(this.value)" class="w-full text-center font-extrabold text-lg px-4 py-2.5 rounded-2xl border-2 border-purple-300 focus:outline-none focus:border-purple-600" />
+          </div>
+
+          <div id="printableCertificate" class="bg-gradient-to-br from-amber-50 via-white to-purple-50 border-8 border-double border-amber-400 rounded-3xl p-6 sm:p-10 shadow-xl max-w-2xl mx-auto">
+            <div class="text-5xl sm:text-6xl mb-2">🏆⭐🌈</div>
+            <div class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-amber-700 mb-1">
+              Certificate of Mindfulness & Courage 靜觀與勇氣嘉許狀
             </div>
-            <div id="micDiagnosticBanner" style="display:none; margin-top:10px; padding:10px 14px; border-radius:14px; background:#fef2f2; border:1.5px solid #fecaca; color:#991b1b; font-size:0.84rem; font-weight:600; line-height:1.45;"></div>
+            <h3 class="text-2xl sm:text-4xl font-extrabold text-purple-900 mb-2">
+              Brave Speaker Award 勇敢說話小勇士獎
+            </h3>
+            <p class="text-sm sm:text-base font-bold text-slate-600 mb-2">
+              This proud certificate is awarded to 茲頒發予：
+            </p>
+            <div id="certChildNameDisplay" class="text-2xl sm:text-4xl font-extrabold text-pink-600 border-b-4 border-amber-300 inline-block px-8 pb-1 mb-4">
+              Brave Star 勇敢小勇士
+            </div>
+            <p class="text-sm sm:text-base font-bold text-slate-700 max-w-lg mx-auto leading-relaxed mb-4">
+              For calming the body like breaking a rock, breathing through the rainbow, squeezing away shyness, and speaking with a clear, confident voice!<br>
+              表揚你學會打破緊張大石頭、進行彩虹深呼吸、擠走害羞檸檬，並用清晰自信的聲音勇敢表達自己！
+            </p>
+            <div class="flex justify-center gap-3 text-2xl mb-3">
+              <span>🪨⭐</span>
+              <span>🌈⭐</span>
+              <span>🍋⭐</span>
+              <span>🎤⭐</span>
+            </div>
+            <div id="certDateDisplay" class="text-xs font-extrabold text-slate-500"></div>
           </div>
-        </div>
 
-        <!-- Certificate Stage -->
-        <div id="braveCertificateStage" style="display:none;" class="text-center bg-gradient-to-br from-amber-50 via-yellow-50 to-purple-50 rounded-3xl p-6 border-4 border-amber-300 shadow-lg">
-          <div class="text-5xl mb-2">🏆🌈⭐</div>
-          <h3 class="text-2xl sm:text-3xl font-extrabold text-amber-900 mb-2" data-i18n="certTitle">
-            Brave Speaker Certificate 勇敢說話小勇士獎狀
-          </h3>
-          <p class="text-slate-700 font-bold text-base sm:text-lg max-w-xl mx-auto mb-4" data-i18n="certBody">
-            You noticed your shy feelings, calmed your body like breaking a rock, practiced rainbow breathing & lemon squeezing, and spoke up bravely!
-            <br>你察覺了害羞的感覺，像打破石頭一樣放鬆身體，練習了彩虹呼吸與擠檸檬，並勇敢地開聲說話！
-          </p>
-          <div class="inline-block px-5 py-2 rounded-full bg-emerald-100 text-emerald-900 font-extrabold text-sm mb-5" data-i18n="certFooter">
-            💖 “You are strong. You can breathe. You can speak bravely. We’re proud of you!”
-            <br>「你很堅強，你會深呼吸，你可以勇敢說話。我們為你感到驕傲！」
-          </div>
-          <div class="flex flex-wrap justify-center gap-3">
-            <button class="btn btn-purple btn-lg" onclick="startFinale()" data-i18n="practiceAnotherBtn">
-              🎤 Practice Another Phrase 再練習另一句
+          <div class="flex flex-wrap justify-center gap-3 mt-6">
+            <button type="button" class="btn btn-amber" onclick="window.print()">
+              🖨️ Print / Save Certificate 列印或儲存獎狀
             </button>
-            <button class="btn btn-amber btn-lg" onclick="goHome()" data-i18n="backHub">
-              🏠 Back to Story Hub 返回主頁
+            <button type="button" class="btn btn-purple" onclick="goHome()">
+              🏠 Back to Story Hub 返回故事主頁
             </button>
           </div>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </div>
 
-  <!-- Microphone Permission Prompt Modal -->
-  <div id="micPermissionModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.55); z-index:1000; align-items:center; justify-content:center; padding:16px;">
-    <div style="background:#ffffff; border-radius:28px; max-width:440px; width:100%; padding:24px; text-align:center; border:3px solid #c084fc; box-shadow:0 20px 45px rgba(15,23,42,0.22);">
-      <div style="font-size:3rem; margin-bottom:8px;">🎤✨</div>
-      <h3 style="font-size:1.35rem; font-weight:800; color:#581c87; margin:0 0 8px;" data-i18n="micModalTitle">
-        Allow Microphone Access? 允許開啟麥克風嗎？
+  <!-- ======================================================================= -->
+  <!-- PARENT DECLARATION & MICROPHONE PERMISSION MODAL                        -->
+  <!-- ======================================================================= -->
+  <div id="micPermissionModal" style="display: none;" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border-4 border-purple-300 max-w-md w-full p-6 text-center shadow-2xl">
+      <div class="text-5xl mb-2">👨‍👩‍👧🎤</div>
+      <h3 class="text-xl sm:text-2xl font-extrabold text-purple-900 mb-2">
+        Parent Declaration & Mic Permission<br>家長同意及開啟麥克風確認
       </h3>
-      <p style="font-size:0.96rem; color:#475569; line-height:1.55; margin:0 0 18px;" data-i18n="micModalDesc">
-        We need your permission to turn on the microphone so we can listen to your brave voice in Cantonese, Putonghua, or English! Please click <strong>“Allow”</strong> in your browser pop-up.
-        <br>我們需要你的同意開啟麥克風，才能聆聽你用廣東話、普通話或英語勇敢說話！請在瀏覽器提示中按<strong>「允許 (Allow)」</strong>。
+      <p class="text-sm font-bold text-slate-600 leading-relaxed mb-5">
+        As a parent/guardian, I confirm we are practicing together and allow the browser microphone to listen to my child’s brave phrase (processed live on device, never stored).<br><br>
+        本人作為家長／監護人，確認正陪伴孩子進行練習，並同意開啟瀏覽器麥克風即時聆聽孩子的勇敢句子（語音僅作即時辨識，不會儲存）。
       </p>
-      <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
-        <button type="button" class="btn btn-purple" onclick="confirmAndRequestMicPermission()" data-i18n="micModalAllowBtn">
-          ✅ Allow & Open Mic 同意並開啟
+      <div class="flex flex-col sm:flex-row justify-center gap-3">
+        <button type="button" class="btn btn-green w-full" onclick="approveAndStartMicrophone()">
+          ✅ Allow & Open Mic 同意並開啟麥克風
         </button>
-        <button type="button" class="btn btn-soft" onclick="closeMicPermissionModal()" data-i18n="micModalCancelBtn">
-          Cancel 取消
+        <button type="button" class="btn btn-soft w-full" onclick="closeMicPermissionModal()">
+          ✕ Cancel 取消
         </button>
       </div>
     </div>
@@ -969,11 +1389,110 @@
 
   <script>
     // =========================================================================
-    // 1. GLOBAL STATE & DUAL-LANGUAGE DICTIONARY (BILINGUAL / ZH-HK / EN)
+    // 1. TRILINGUAL GUIDE SCRIPTS (CANTONESE zh-HK, PUTONGHUA zh-CN, ENGLISH en-US)
     // =========================================================================
-    let currentLang = 'bilingual'; // 'bilingual' | 'zh' | 'en'
-    let soundEnabled = true;
+    const GUIDE_SCRIPTS = {
+      lang_switched: {
+        'zh-HK': '已切換至粵語語音導航！',
+        'zh-CN': '已切换至普通话语音导航！',
+        'en-US': 'Switched to English voice guide!'
+      },
+      hub: {
+        'zh-HK': '歡迎來到「我可以勇敢說話」親子靜觀小冒險！請點擊第一個活動「打破大石頭」，開始我們的勇敢旅程！',
+        'zh-CN': '欢迎来到“我可以勇敢说话”亲子静观小冒险！请点击第一个活动“打破大石头”，开始我们的勇敢旅程！',
+        'en-US': 'Welcome to I Can Speak Bravely! Tap Chapter 1, Break the Rock, to begin your brave mindfulness journey!'
+      },
+      ch1_intro: {
+        'zh-HK': '第一章，打破大石頭！邀請小朋友像重重的大石頭一樣蹲下來緊抱雙腿，點選身體感到緊繃的地方，然後連按大石頭三下把它打破！',
+        'zh-CN': '第一章，打破大石头！邀请小朋友像重重的大石头一样蹲下来紧抱双腿，点选身体感到紧绷的地方，然后连按大石头三下把它打破！',
+        'en-US': 'Chapter 1: Break the Rock! Squat down tight like a heavy rock, notice where your body feels tense, then tap the rock 3 times to break it open!'
+      },
+      ch1_crack: {
+        'zh-HK': '好好呀！繼續點擊大石頭，一共按三下把緊張大石頭打破吧！',
+        'zh-CN': '太棒了！继续点击大石头，一共按三下把紧张大石头打破吧！',
+        'en-US': 'Great job! Keep tapping the rock 3 times to crack it wide open!'
+      },
+      ch1_done: {
+        'zh-HK': '咔嚓！大石頭打破啦！你獲得第一顆勇敢星星！請按按鈕前往第二章彩虹呼吸法或返回主頁！',
+        'zh-CN': '咔嚓！大石头打破啦！你获得第一颗勇敢星星！请按按钮前往第二章彩虹呼吸法或返回主页！',
+        'en-US': 'Crack! The rock broke open! You earned your first Brave Star! Tap below to continue to Chapter 2: Rainbow Breathing or return to the Hub!'
+      },
+      ch2_intro: {
+        'zh-HK': '第二章，彩虹呼吸法！請按藍色按鈕，跟著發光小星星沿著七色彩虹進行三次平靜呼吸：吸氣五秒、屏氣五秒、呼氣五秒！',
+        'zh-CN': '第二章，彩虹呼吸法！请按蓝色按钮，跟着发光小星星沿着七色彩虹进行三次平静呼吸：吸气五秒、屏气五秒、呼气五秒！',
+        'en-US': 'Chapter 2: Rainbow Breathing! Tap the blue button and follow the glowing star along the rainbow for 3 peaceful cycles: inhale 5 seconds, hold 5 seconds, exhale 5 seconds!'
+      },
+      ch2_inhale: {
+        'zh-HK': '慢慢吸氣五秒',
+        'zh-CN': '慢慢吸气五秒',
+        'en-US': 'Breathe in slowly for 5 seconds'
+      },
+      ch2_hold: {
+        'zh-HK': '屏住呼吸五秒',
+        'zh-CN': '屏住呼吸五秒',
+        'en-US': 'Hold gently for 5 seconds'
+      },
+      ch2_exhale: {
+        'zh-HK': '輕輕呼氣五秒',
+        'zh-CN': '轻轻呼气五秒',
+        'en-US': 'Breathe out softly for 5 seconds'
+      },
+      ch2_done: {
+        'zh-HK': '彩虹呼吸完成啦！你嘅身體好平靜！按綠色按鈕前往第三章擠檸檬放鬆法！',
+        'zh-CN': '彩虹呼吸完成啦！你的身体好平静！按绿色按钮前往第三章挤柠檬放松法！',
+        'en-US': 'Rainbow Breathing complete! You earned your Rainbow Star! Tap the green button for Chapter 3: Lemon Squeezing!'
+      },
+      ch3_intro: {
+        'zh-HK': '第三章，擠檸檬放鬆法！想像雙手各握著一顆檸檬，按黃色按鈕開始三個回合：用力握緊拳頭四秒榨檸檬汁，再鬆開雙手放鬆三秒！',
+        'zh-CN': '第三章，挤柠檬放松法！想象双手各握着一颗柠檬，按黄色按钮开始三个回合：用力握紧拳头四秒榨柠檬汁，再松开双手放松三秒！',
+        'en-US': 'Chapter 3: Lemon Squeezing! Pretend you are holding two lemons. Tap the yellow button for 3 rounds: tighten your fist hard for 4 seconds, then let go and relax for 3 seconds!'
+      },
+      ch3_squeeze: {
+        'zh-HK': '用力握緊拳頭！榨檸檬汁！',
+        'zh-CN': '用力握紧拳头！榨柠檬汁！',
+        'en-US': 'Tighten your fist! Squeeze the lemon!'
+      },
+      ch3_release: {
+        'zh-HK': '放鬆雙手！',
+        'zh-CN': '放松双手！',
+        'en-US': 'Let go and relax your hands!'
+      },
+      ch3_shake: {
+        'zh-HK': '甩甩手放鬆全身！按綠色按鈕一齊倒數五秒，把害羞同緊張全部甩走！',
+        'zh-CN': '甩甩手放松全身！按绿色按钮一起倒数五秒，把害羞和紧张全部甩走！',
+        'en-US': 'Shake out the wiggly energy! Tap the green button for a 5-second shake countdown!'
+      },
+      ch3_done: {
+        'zh-HK': '擠檸檬放鬆法完成啦！你已經準備好勇敢說話，按紫色按鈕進入終極挑戰！',
+        'zh-CN': '挤柠檬放松法完成啦！你已经准备好勇敢说话，按紫色按钮进入终极挑战！',
+        'en-US': 'Lemon Squeezing complete! You are ready to speak bravely! Tap the purple button for the Finale!'
+      },
+      finale_intro: {
+        'zh-HK': '終極挑戰，勇敢說出來！先點擊粵語、普通話或英語喇叭聆聽讀音，再按麥克風大聲讀出整句句子！',
+        'zh-CN': '终极挑战，勇敢说出来！先点击粤语、普通话或英语喇叭聆听读音，再按麦克风大声读出整句话！',
+        'en-US': 'Finale: Speak Bravely! Tap a speaker button to listen, then speak the whole phrase bravely into the microphone!'
+      },
+      finale_correct: {
+        'zh-HK': '好叻呀！你講得好勇敢、好清楚！請按下方「下一步」按鈕領取勇敢說話獎狀！',
+        'zh-CN': '太棒了！你说得好勇敢、好清楚！请按下方“下一步”按钮领取勇敢说话奖状！',
+        'en-US': 'Wonderful! You spoke bravely! Tap Next Step below for your Brave Speaker Certificate!'
+      },
+      cert_done: {
+        'zh-HK': '恭喜你獲得勇敢說話小勇士獎狀！你可以輸入小朋友名字並按列印儲存獎狀！',
+        'zh-CN': '恭喜你获得勇敢说话小勇士奖状！你可以输入小朋友名字并按打印保存奖状！',
+        'en-US': 'Congratulations! Here is your Brave Speaker Certificate! Type your name and print or save it to celebrate!'
+      }
+    };
+
+    // =========================================================================
+    // 2. GLOBAL STATE & PRESET PHRASES
+    // =========================================================================
+    let voiceGuideLang = 'zh-HK'; // Default to Cantonese zh-HK
+    let currentGuideKey = 'hub';
+    let soundFxEnabled = true;
     let audioCtx = null;
+    let activeGuideAudio = null;
+    let activePronounceAudio = null;
 
     const earnedStars = {
       rock: false,
@@ -982,371 +1501,269 @@
       brave: false
     };
 
-    let rockStrength = 0;
-    let ch1Step = 1;
-    let ch1Timer = null;
-    let ch2Timer = null;
-    let lemonRound = 1;
-    let lemonTimer = null;
-    let shakeCount = 0;
-
-    let selectedPhraseIdx = 0;
-    let braveVoiceScore = 0;
-    let isListeningSpeech = false;
-    let activeSpeechRec = null;
-    let activeRecLangIdx = 0;
-    let micPermissionGranted = false;
-    let micInterval = null;
-    let activeTtsAudio = null;
-
-    const I18N = {
-      bilingual: {
-        langBtn: '🌐 雙語 EN+繁中',
-        soundOn: '🔊 Sound On 音效開',
-        soundOff: '🔇 Muted 靜音',
-        homeBtn: '🏠 Story Hub 故事主頁',
-        backHub: '← Back to Hub 返回主頁',
-        braveStarsLabel: 'Brave Stars 勇敢星星:',
-        hubBadge: 'Parent & Child Mindfulness Adventure 親子靜觀小冒險',
-        hubTitle: 'I Can Speak Bravely! 我可以勇敢說話！',
-        sometimesShy: 'Sometimes when we feel shy, 害羞的時候，',
-        storyQuote: '“My body becomes stiff like a rock, I want to hide behind Mom and Dad, and I feel afraid to talk.” 「我的身體變得像石頭一樣僵硬，想躲在爸爸媽媽身後，害怕說話。」',
-        hubSubtitle: 'Let\'s play together to notice our feelings, relax our tight muscles, and let our brave voice shine!<br>讓我們一起玩遊戲，覺察情緒、放鬆緊繃肌肉，勇敢說出心聲！',
-        ch1Tag: 'Activity 1 活動一',
-        ch1Title: 'Break the Rock 打破大石頭',
-        ch1Desc: 'Pretend to be a stiff rock, notice body tension, and use Rainbow Breathing to break free!<br>扮演僵硬石頭，覺察身體緊繃，用彩虹呼吸打破石頭！',
-        ch1Btn: '▶ Start 開始',
-        ch2Tag: 'Activity 2 活動二',
-        ch2Title: 'Rainbow Breathing 彩虹呼吸法',
-        ch2Desc: 'Trace a rainbow in the air: 5s Inhale up, 5s Hold across, and 5s Exhale down!<br>空中畫彩虹：吸氣5秒向上、屏氣5秒橫過、呼氣5秒向下！',
-        ch2Btn: '▶ Practice 練習',
-        ch3Tag: 'Activity 3 活動三',
-        ch3Title: 'Lemon Squeezing 擠檸檬放鬆法',
-        ch3Desc: 'Tighten your fists to squeeze lemons for 3 rounds, then shake your hands to relax!<br>握緊拳頭擠檸檬 3 個回合，再甩甩手釋放害羞僵硬感！',
-        ch3Btn: '▶ Start 開始',
-        ch4Tag: 'Finale 終極挑戰',
-        ch4Title: 'I Can Speak Bravely! 我可以勇敢說話！',
-        ch4Desc: 'Tap 🔊 to hear Cantonese, Putonghua, or English pronunciation, then speak into the microphone to earn your certificate!<br>點擊 🔊 聆聽粵語、普通話或英語讀音，再用麥克風讀出句子獲得獎狀！',
-        ch4Btn: '🎤 Speak Bravely 勇敢說話',
-        ch1Header: '🪨 Break the Rock 打破大石頭',
-        feelBeforeQ: 'How did your body feel when pretending to be a rock? 扮演石頭時，你的身體有什麼感覺？',
-        feelTightBtn: '🪨 Tight & Stiff 緊繃又僵硬',
-        feelSoftBtn: '☁️ Soft & Relaxed 柔軟又放鬆',
-        ch1BreathBtn: '🌈 Draw Rainbow & Breathe to Break the Rock! 畫彩虹呼吸打破石頭！',
-        rockBrokenBanner: '🎉 CRACK! The rock broke open! 咔嚓！大石頭打開了！',
-        feelAfterQ: 'Now that you exhaled, how does your body feel? 呼氣之後，現在你的身體感覺怎樣？',
-        feelAfterRelaxedBtn: '🌈 Relaxed & Calm! 放鬆又平靜！',
-        ch2Pill: '5-5-5 Calming Technique 5-5-5 靜心呼吸法',
-        ch2Header: '🌈 Rainbow Breathing Practice 彩虹呼吸練習室',
-        ch2ParentTip: '☝️ Lift your index finger and trace a big rainbow in the air: 5s Inhale Up → 5s Hold Across → 5s Exhale Down!<br>舉起食指在空中畫大彩虹：吸氣5秒向上 → 屏氣5秒橫過 → 呼氣5秒向下！',
-        readyLabel: 'Ready 準備',
-        ch2StartBtn: '🌈 Start 5-5-5 Rainbow Breath 開始 5-5-5 彩虹呼吸',
-        ch2NextBtn: '🍋 Next: Lemon Squeezing 下一步：擠檸檬放鬆 →',
-        ch3Header: '🍋 Lemon Squeezing Exercise 擠檸檬放鬆練習',
-        ch3ParentTip: '✊ Pretend you have a lemon in each hand! Tighten your fists hard as you inhale (5s), hold tight (5s), then open your fists & relax as you exhale (5s)!<br>想像雙手各握著一顆檸檬！吸氣時用力「握緊拳頭」（5秒），保持緊握（5秒），呼氣時鬆開拳頭放鬆（5秒）！',
-        step6Tag: 'STEP 6: SHAKE IT OFF 第 6 步：甩甩手放鬆',
-        shakeHeader: '🙌 Shake, Shake, Shake Your Hands! 甩甩手、放輕鬆！',
-        shakeDesc: 'You squeezed 3 times! Now tap the button or shake your hands fast to shake off all shyness!<br>你已經擠了 3 次檸檬！現在快點按鈕並一起甩甩手，把害羞全部甩掉！',
-        shakeBtn: '🙌 Shake Hands! 甩甩手！',
-        ch4Pill: '🎤 Cantonese, Putonghua & English Voice Sensor 粵語、普通話及英語語音感應',
-        ch4Header: '⭐ I Can Speak Bravely! 我可以勇敢說話！',
-        ch4ParentTip: '🌟 Pick a brave phrase below, tap a speaker 🔊 to hear it, then tap the microphone and say it in Cantonese, Putonghua, or English!<br>選擇下方一句勇敢的話，點擊喇叭 🔊 聆聽讀音，再按麥克風用廣東話、普通話或英語大聲讀出來！',
-        p0Cat: '👋 Greeting 打招呼',
-        p0Text: '“Hello, nice to meet you!”<br>「你好，很高興認識你！」',
-        p1Cat: '🙋 Asking Politely 禮貌發問',
-        p1Text: '“Excuse me, may I have a turn?”<br>「唔好意思，請問可以輪到我嗎？」',
-        p2Cat: '💖 Saying Thanks 表達感謝',
-        p2Text: '“Thank you very much!”<br>「非常多謝你！」',
-        p3Cat: '🌈 Sharing About Me 分享自己',
-        p3Text: '“My favorite color is rainbow!”<br>「我最喜歡的顏色是彩虹色！」',
-        yourBravePhraseLabel: 'YOUR BRAVE PHRASE 你的勇敢句子：',
-        useMicBtn: '🎤 Speak into Microphone (粵語 / 普通話 / EN) 開咪說話',
-        micListeningBtn: '🎤 Listening (粵語 / 普通話 / EN)... Read the Phrase! 正在聆聽請讀出句子！',
-        micNoteDefault: 'Tap a speaker 🔊 to listen, then speak into the microphone or tap Parent Confirm! 點擊喇叭 🔊 聆聽讀音，再使用麥克風或按家長確認！',
-        micNoteActive: 'Listening now! Say the phrase in Cantonese, Putonghua, or English. 正在聆聽！請用廣東話、普通話或英語讀出上面的句子。',
-        micNoteError: 'Microphone permission was not granted. You can tap “Parent Confirm” above! 未獲得麥克風權限，你可以按上方的「家長確認已勇敢讀出」！',
-        micModalTitle: 'Parent Declaration & Mic Permission 家長同意及開啟麥克風',
-        micModalDesc: 'Parent/Guardian declares permission to turn on the microphone so the child can speak bravely in Cantonese, Putonghua, or English. Please click <strong>“Allow”</strong> in your browser pop-up.<br>家長／監護人確認同意開啟麥克風，讓孩子用廣東話、普通話或英語勇敢說話！請在瀏覽器提示中按<strong>「允許 (Allow)」</strong>。',
-        micModalAllowBtn: '✅ Parent Approves & Open Mic 家長同意並開啟麥克風',
-        micModalCancelBtn: 'Cancel 取消',
-        fallbackCompleteBtn: '✓ Parent Confirm: Child Said It Bravely 家長確認已勇敢讀出',
-        liveSttTitle: '🎙️ Live Speech-to-Text (Cantonese / Putonghua / English) 即時語音轉文字：',
-        nextStepCertBtn: '🏆 Next Step: Claim Brave Speaker Certificate! 下一步：領取勇敢說話獎狀！ →',
-        heardPrefix: '👂 Speech-to-Text 語音文字:',
-        heardMatched: 'Correct! Tap "Next Step" below! 正確！請按下方「下一步」！',
-        heardTryAgain: 'Listening... keep speaking or try saying the phrase clearly! 繼續讀出句子或再試一次！',
-        certTitle: 'Brave Speaker Certificate 勇敢說話小勇士獎狀',
-        certBody: 'You noticed your shy feelings, calmed your body like breaking a rock, practiced rainbow breathing & lemon squeezing, and spoke up bravely!<br>你察覺了害羞的感覺，像打破石頭一樣放鬆身體，練習了彩虹呼吸與擠檸檬，並勇敢地開聲說話！',
-        certFooter: '💖 “You are strong. You can breathe. You can speak bravely. We’re proud of you!”<br>「你很堅強，你會深呼吸，你可以勇敢說話。我們為你感到驕傲！」',
-        practiceAnotherBtn: '🎤 Practice Another Phrase 再練習另一句'
+    const PRESET_PHRASES = [
+      {
+        en: 'Hello, nice to meet you!',
+        zhHK: '你好，很高興認識你！',
+        zhCN: '你好，很高兴认识你！',
+        acceptEn: ['hello nice to meet you', 'nice to meet you'],
+        acceptZh: ['你好很高興認識你', '你好很高兴认识你', '很高興認識你', '很高兴认识你']
       },
-      zh: {
-        langBtn: '🌐 繁體中文',
-        soundOn: '🔊 音效開',
-        soundOff: '🔇 靜音',
-        homeBtn: '🏠 故事主頁',
-        backHub: '← 返回主頁',
-        braveStarsLabel: '勇敢星星:',
-        hubBadge: '親子靜觀小冒險',
-        hubTitle: '我可以勇敢說話！',
-        sometimesShy: '害羞的時候，',
-        storyQuote: '「我的身體變得像石頭一樣僵硬，想躲在爸爸媽媽身後，害怕說話。」',
-        hubSubtitle: '讓我們一起玩遊戲，覺察情緒、放鬆緊繃肌肉，勇敢說出心聲！',
-        ch1Tag: '活動一',
-        ch1Title: '打破大石頭',
-        ch1Desc: '扮演僵硬石頭，覺察身體緊繃，用彩虹呼吸打破石頭！',
-        ch1Btn: '▶ 開始',
-        ch2Tag: '活動二',
-        ch2Title: '彩虹呼吸法',
-        ch2Desc: '空中畫彩虹：吸氣5秒向上、屏氣5秒橫過、呼氣5秒向下！',
-        ch2Btn: '▶ 練習',
-        ch3Tag: '活動三',
-        ch3Title: '擠檸檬放鬆法',
-        ch3Desc: '握緊拳頭擠檸檬 3 個回合，再甩甩手釋放害羞僵硬感！',
-        ch3Btn: '▶ 開始',
-        ch4Tag: '終極挑戰',
-        ch4Title: '我可以勇敢說話！',
-        ch4Desc: '點擊 🔊 聆聽粵語、普通話或英語讀音，再用麥克風讀出句子獲得獎狀！',
-        ch4Btn: '🎤 勇敢說話',
-        ch1Header: '🪨 打破大石頭',
-        feelBeforeQ: '扮演石頭時，你的身體有什麼感覺？',
-        feelTightBtn: '🪨 緊繃又僵硬',
-        feelSoftBtn: '☁️ 柔軟又放鬆',
-        ch1BreathBtn: '🌈 畫彩虹呼吸打破石頭！',
-        rockBrokenBanner: '🎉 咔嚓！大石頭打開了！',
-        feelAfterQ: '呼氣之後，現在你的身體感覺怎樣？',
-        feelAfterRelaxedBtn: '🌈 放鬆又平靜！',
-        ch2Pill: '5-5-5 靜心呼吸法',
-        ch2Header: '🌈 彩虹呼吸練習室',
-        ch2ParentTip: '☝️ 舉起食指在空中畫大彩虹：吸氣5秒向上 → 屏氣5秒橫過 → 呼氣5秒向下！',
-        readyLabel: '準備',
-        ch2StartBtn: '🌈 開始 5-5-5 彩虹呼吸',
-        ch2NextBtn: '🍋 下一步：擠檸檬放鬆 →',
-        ch3Header: '🍋 擠檸檬放鬆練習',
-        ch3ParentTip: '✊ 想像雙手各握著一顆檸檬！吸氣時用力「握緊拳頭」（5秒），保持緊握（5秒），呼氣時鬆開拳頭放鬆（5秒）！',
-        step6Tag: '第 6 步：甩甩手放鬆',
-        shakeHeader: '🙌 甩甩手、放輕鬆！',
-        shakeDesc: '你已經擠了 3 次檸檬！現在快點按鈕並一起甩甩手，把害羞全部甩掉！',
-        shakeBtn: '🙌 甩甩手！',
-        ch4Pill: '🎤 粵語、普通話及英語語音感應',
-        ch4Header: '⭐ 我可以勇敢說話！',
-        ch4ParentTip: '🌟 選擇下方一句勇敢的話，點擊喇叭 🔊 聆聽讀音，再按麥克風用廣東話、普通話或英語大聲讀出來！',
-        p0Cat: '👋 打招呼',
-        p0Text: '「你好，很高興認識你！」',
-        p1Cat: '🙋 禮貌發問',
-        p1Text: '「唔好意思，請問可以輪到我嗎？」',
-        p2Cat: '💖 表達感謝',
-        p2Text: '「非常多謝你！」',
-        p3Cat: '🌈 分享自己',
-        p3Text: '「我最喜歡的顏色是彩虹色！」',
-        yourBravePhraseLabel: '你的勇敢句子：',
-        useMicBtn: '🎤 開咪讀出句子（粵語 / 普通話 / 英語）',
-        micListeningBtn: '🎤 正在聆聽（粵語 / 普通話 / 英語）...請讀出句子！',
-        micNoteDefault: '點擊喇叭 🔊 聆聽讀音，再使用麥克風或按家長確認！',
-        micNoteActive: '正在聆聽！請用廣東話、普通話或英語清楚讀出上面的句子。',
-        micNoteError: '未獲得麥克風權限，你可以按上方的「家長確認已勇敢讀出」！',
-        micModalTitle: '家長同意及開啟麥克風',
-        micModalDesc: '家長／監護人確認同意開啟麥克風，讓孩子用廣東話、普通話或英語勇敢說話！請在瀏覽器提示中按<strong>「允許 (Allow)」</strong>。',
-        micModalAllowBtn: '✅ 家長同意並開啟麥克風',
-        micModalCancelBtn: '取消',
-        fallbackCompleteBtn: '✓ 家長確認孩子已勇敢讀出',
-        liveSttTitle: '🎙️ 即時語音轉文字（廣東話 / 普通話 / 英語）：',
-        nextStepCertBtn: '🏆 下一步：領取勇敢說話獎狀！ →',
-        heardPrefix: '👂 語音文字:',
-        heardMatched: '讀對了！請按下方「下一步」！',
-        heardTryAgain: '正在辨識…請繼續清楚讀出句子！',
-        certTitle: '勇敢說話小勇士獎狀',
-        certBody: '你察覺了害羞的感覺，像打破石頭一樣放鬆身體，練習了彩虹呼吸與擠檸檬，並勇敢地開聲說話！',
-        certFooter: '💖「你很堅強，你會深呼吸，你可以勇敢說話。我們為你感到驕傲！」',
-        practiceAnotherBtn: '🎤 再練習另一句'
+      {
+        en: 'Can I play with you?',
+        zhHK: '我可以跟你一起玩嗎？',
+        zhCN: '我可以跟你一起玩吗？',
+        acceptEn: ['can i play with you', 'may i play with you'],
+        acceptZh: ['我可以跟你一起玩嗎', '我可以跟你一起玩吗', '我可以和你一起玩嗎', '我可以和你一起玩吗', '我可以同你一齊玩嗎', '我可以同你一齐玩吗']
       },
-      en: {
-        langBtn: '🌐 English',
-        soundOn: '🔊 Sound On',
-        soundOff: '🔇 Muted',
-        homeBtn: '🏠 Story Hub',
-        backHub: '← Back to Hub',
-        braveStarsLabel: 'Brave Stars:',
-        hubBadge: 'Parent & Child Mindfulness Adventure',
-        hubTitle: 'I Can Speak Bravely!',
-        sometimesShy: 'Sometimes when we feel shy,',
-        storyQuote: '“My body becomes stiff like a rock, I want to hide behind Mom and Dad, and I feel afraid to talk.”',
-        hubSubtitle: 'Let\'s play together to notice our feelings, relax our tight muscles, and let our brave voice shine!',
-        ch1Tag: 'Activity 1',
-        ch1Title: 'Break the Rock',
-        ch1Desc: 'Pretend to be a stiff rock, notice body tension, and use Rainbow Breathing to break free!',
-        ch1Btn: '▶ Start',
-        ch2Tag: 'Activity 2',
-        ch2Title: 'Rainbow Breathing',
-        ch2Desc: 'Trace a rainbow in the air: 5s Inhale up, 5s Hold across, and 5s Exhale down!',
-        ch2Btn: '▶ Practice',
-        ch3Tag: 'Activity 3',
-        ch3Title: 'Lemon Squeezing',
-        ch3Desc: 'Tighten your fists to squeeze lemons for 3 rounds, then shake your hands to relax!',
-        ch3Btn: '▶ Start',
-        ch4Tag: 'Finale',
-        ch4Title: 'I Can Speak Bravely!',
-        ch4Desc: 'Tap 🔊 to hear Cantonese, Putonghua, or English pronunciation, then speak into the microphone to earn your certificate!',
-        ch4Btn: '🎤 Speak Bravely',
-        ch1Header: '🪨 Break the Rock',
-        feelBeforeQ: 'How did your body feel when pretending to be a rock?',
-        feelTightBtn: '🪨 Tight & Stiff',
-        feelSoftBtn: '☁️ Soft & Relaxed',
-        ch1BreathBtn: '🌈 Draw Rainbow & Breathe to Break the Rock!',
-        rockBrokenBanner: '🎉 CRACK! The rock broke open!',
-        feelAfterQ: 'Now that you exhaled, how does your body feel?',
-        feelAfterRelaxedBtn: '🌈 Relaxed & Calm!',
-        ch2Pill: '5-5-5 Calming Technique',
-        ch2Header: '🌈 Rainbow Breathing Practice',
-        ch2ParentTip: '☝️ Lift your index finger and trace a big rainbow in the air: 5s Inhale Up → 5s Hold Across → 5s Exhale Down!',
-        readyLabel: 'Ready',
-        ch2StartBtn: '🌈 Start 5-5-5 Rainbow Breath',
-        ch2NextBtn: '🍋 Next: Lemon Squeezing →',
-        ch3Header: '🍋 Lemon Squeezing Exercise',
-        ch3ParentTip: '✊ Pretend you have a lemon in each hand! Tighten your fists hard as you inhale (5s), hold tight (5s), then open your fists & relax as you exhale (5s)!',
-        step6Tag: 'STEP 6: SHAKE IT OFF',
-        shakeHeader: '🙌 Shake, Shake, Shake Your Hands!',
-        shakeDesc: 'You squeezed 3 times! Now tap the button or shake your hands fast to shake off all shyness!',
-        shakeBtn: '🙌 Shake Hands!',
-        ch4Pill: '🎤 Cantonese, Putonghua & English Voice Sensor',
-        ch4Header: '⭐ I Can Speak Bravely!',
-        ch4ParentTip: '🌟 Pick a brave phrase below, tap a speaker 🔊 to hear it, then tap the microphone and say it in Cantonese, Putonghua, or English!',
-        p0Cat: '👋 Greeting',
-        p0Text: '“Hello, nice to meet you!”',
-        p1Cat: '🙋 Asking Politely',
-        p1Text: '“Excuse me, may I have a turn?”',
-        p2Cat: '💖 Saying Thanks',
-        p2Text: '“Thank you very much!”',
-        p3Cat: '🌈 Sharing About Me',
-        p3Text: '“My favorite color is rainbow!”',
-        yourBravePhraseLabel: 'YOUR BRAVE PHRASE:',
-        useMicBtn: '🎤 Speak into Microphone (Cantonese / Putonghua / EN)',
-        micListeningBtn: '🎤 Listening (Cantonese / Putonghua / EN)... Read the Phrase!',
-        micNoteDefault: 'Tap a speaker 🔊 to listen, then speak into the microphone or tap Parent Confirm!',
-        micNoteActive: 'Listening now! Say the exact phrase shown above in Cantonese, Putonghua, or English.',
-        micNoteError: 'Microphone permission was not granted. You can tap “Parent Confirm” above!',
-        micModalTitle: 'Parent Declaration & Mic Permission',
-        micModalDesc: 'Parent/Guardian declares permission to turn on the microphone so the child can speak bravely in Cantonese, Putonghua, or English. Please click <strong>“Allow”</strong> in your browser pop-up.',
-        micModalAllowBtn: '✅ Parent Approves & Open Mic',
-        micModalCancelBtn: 'Cancel',
-        fallbackCompleteBtn: '✓ Parent Confirm: Child Said It Bravely',
-        liveSttTitle: '🎙️ Live Speech-to-Text (Cantonese / Putonghua / English):',
-        nextStepCertBtn: '🏆 Next Step: Claim Brave Speaker Certificate! →',
-        heardPrefix: '👂 Speech-to-Text:',
-        heardMatched: 'Correct! Tap "Next Step" below!',
-        heardTryAgain: 'Listening... keep speaking or say the phrase clearly!',
-        certTitle: 'Brave Speaker Certificate',
-        certBody: 'You noticed your shy feelings, calmed your body like breaking a rock, practiced rainbow breathing & lemon squeezing, and spoke up bravely!',
-        certFooter: '💖 “You are strong. You can breathe. You can speak bravely. We’re proud of you!”',
-        practiceAnotherBtn: '🎤 Practice Another Phrase'
+      {
+        en: 'Thank you for helping me!',
+        zhHK: '謝謝你的幫忙！',
+        zhCN: '谢谢你的帮忙！',
+        acceptEn: ['thank you for helping me', 'thanks for helping me'],
+        acceptZh: ['謝謝你的幫忙', '谢谢你的帮忙', '謝謝你幫助我', '谢谢你帮助我', '多謝你幫我', '多谢你帮我']
       }
-    };
+    ];
 
-    function t(key) {
-      const dict = I18N[currentLang] || I18N.bilingual;
-      return dict[key] || I18N.bilingual[key] || key;
+    let activePhrase = { ...PRESET_PHRASES[0], isCustom: false };
+
+    // =========================================================================
+    // 3. DUAL-ENGINE TTS (EXACT zh-HK / zh-CN / en-US + CLOUD TTS FALLBACK)
+    // =========================================================================
+    function stopAllGuideAudio() {
+      if (activeGuideAudio) {
+        try {
+          activeGuideAudio.pause();
+          activeGuideAudio.currentTime = 0;
+        } catch (_) {}
+        activeGuideAudio = null;
+      }
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+      }
     }
 
-    function applyTranslations() {
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        const val = t(key);
-        if (val.includes('<br>') || val.includes('<strong>')) {
-          el.innerHTML = val;
-        } else {
-          el.textContent = val;
+    function stopAllPronounceAudio() {
+      if (activePronounceAudio) {
+        try {
+          activePronounceAudio.pause();
+          activePronounceAudio.currentTime = 0;
+        } catch (_) {}
+        activePronounceAudio = null;
+      }
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+      }
+    }
+
+    function findStrictVoice(langCode) {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+
+      const lower = langCode.toLowerCase();
+      if (lower === 'zh-hk') {
+        return (
+          voices.find(v => v.lang.toLowerCase() === 'zh-hk') ||
+          voices.find(v => /cantonese|hong\s*kong|zh-hk|yue/i.test(`${v.name} ${v.lang}`)) ||
+          null // Never fall back to zh-CN Mandarin!
+        );
+      }
+      if (lower === 'zh-cn') {
+        return (
+          voices.find(v => v.lang.toLowerCase() === 'zh-cn') ||
+          voices.find(v => /mandarin|putonghua|zh-cn|chinese.*mainland/i.test(`${v.name} ${v.lang}`)) ||
+          voices.find(v => v.lang.toLowerCase().startsWith('zh') && !/hk|cantonese|yue/i.test(`${v.name} ${v.lang}`)) ||
+          null
+        );
+      }
+      return (
+        voices.find(v => v.lang.toLowerCase() === 'en-us') ||
+        voices.find(v => v.lang.toLowerCase().startsWith('en-')) ||
+        null
+      );
+    }
+
+    function speakWithDualEngine(text, langCode, isPronunciation = false) {
+      if (!text) return;
+      ensureAudioCtx();
+      stopAllGuideAudio();
+      stopAllPronounceAudio();
+
+      const tlMap = { 'zh-HK': 'zh-HK', 'zh-CN': 'zh-CN', 'en-US': 'en' };
+      const tl = tlMap[langCode] || 'zh-HK';
+      const fallbackUrls = [
+        `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=${encodeURIComponent(tl)}&q=${encodeURIComponent(text)}`,
+        `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(text)}&le=${langCode === 'en-US' ? 'eng' : 'zh'}`
+      ];
+
+      function playCloudFallback(idx = 0) {
+        if (idx >= fallbackUrls.length) return;
+        try {
+          const audio = new Audio();
+          audio.crossOrigin = 'anonymous';
+          audio.src = fallbackUrls[idx];
+          if (isPronunciation) activePronounceAudio = audio;
+          else activeGuideAudio = audio;
+          audio.onerror = () => playCloudFallback(idx + 1);
+          const p = audio.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => playCloudFallback(idx + 1));
+          }
+        } catch (_) {
+          playCloudFallback(idx + 1);
+        }
+      }
+
+      if ('speechSynthesis' in window) {
+        try {
+          const strictVoice = findStrictVoice(langCode);
+          if (!strictVoice) {
+            playCloudFallback(0);
+            return;
+          }
+
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.voice = strictVoice;
+          utter.lang = langCode;
+          utter.rate = isPronunciation ? 0.92 : 0.98;
+          utter.pitch = 1.05;
+
+          let started = false;
+          utter.onstart = () => { started = true; };
+          utter.onerror = () => playCloudFallback(0);
+          window.speechSynthesis.speak(utter);
+
+          setTimeout(() => {
+            if (!started && !window.speechSynthesis.speaking) {
+              try { window.speechSynthesis.cancel(); } catch (_) {}
+              playCloudFallback(0);
+            }
+          }, 420);
+          return;
+        } catch (_) {
+          playCloudFallback(0);
+          return;
+        }
+      }
+
+      playCloudFallback(0);
+    }
+
+    function speakGuideStep(stepKey, overrideLang = null) {
+      currentGuideKey = stepKey;
+      const lang = overrideLang || voiceGuideLang;
+      if (lang === 'off') return;
+      const entry = GUIDE_SCRIPTS[stepKey];
+      if (!entry) return;
+      const text = entry[lang] || entry['zh-HK'];
+      speakWithDualEngine(text, lang, false);
+    }
+
+    function replayCurrentGuide() {
+      playPopSound(620);
+      const lang = voiceGuideLang === 'off' ? 'zh-HK' : voiceGuideLang;
+      speakGuideStep(currentGuideKey, lang);
+    }
+
+    function playGuideInSpecificLang(langCode) {
+      playPopSound(620);
+      const entry = GUIDE_SCRIPTS[currentGuideKey] || GUIDE_SCRIPTS.hub;
+      const text = entry[langCode] || entry['zh-HK'];
+      speakWithDualEngine(text, langCode, false);
+    }
+
+    function cycleVoiceGuideLanguage() {
+      const order = ['zh-HK', 'zh-CN', 'en-US', 'off'];
+      const next = order[(order.indexOf(voiceGuideLang) + 1) % order.length];
+      setVoiceGuideLanguage(next);
+    }
+
+    function setVoiceGuideLanguage(newLang) {
+      voiceGuideLang = newLang;
+      const cycleLabelMap = {
+        'zh-HK': '🗣️ Guide: Cantonese 粵語',
+        'zh-CN': '🗣️ Guide: Putonghua 普通話',
+        'en-US': '🗣️ Guide: English 英語',
+        'off': '🔇 Guide: Off 靜音'
+      };
+      const cycleBtn = document.getElementById('cycleGuideBtn');
+      if (cycleBtn) cycleBtn.textContent = cycleLabelMap[newLang];
+
+      ['zh-HK', 'zh-CN', 'en-US', 'off'].forEach(code => {
+        const btn = document.getElementById(`guideBtn-${code}`);
+        if (!btn) return;
+        btn.classList.remove('active', 'off-active');
+        if (code === newLang) {
+          btn.classList.add(code === 'off' ? 'off-active' : 'active');
         }
       });
 
-      const langBtn = document.getElementById('langToggleBtn');
-      if (langBtn) langBtn.textContent = t('langBtn');
-
-      const soundBtn = document.getElementById('soundToggleBtn');
-      if (soundBtn) soundBtn.textContent = soundEnabled ? t('soundOn') : t('soundOff');
-
-      updateSelectedPhraseDisplay();
-    }
-
-    function cycleLanguage() {
-      playPopSound(600);
-      if (currentLang === 'bilingual') {
-        currentLang = 'zh';
-      } else if (currentLang === 'zh') {
-        currentLang = 'en';
-      } else {
-        currentLang = 'bilingual';
+      playPopSound(640);
+      if (newLang === 'off') {
+        stopAllGuideAudio();
+        return;
       }
-      applyTranslations();
-    }
 
-    function toggleSound() {
-      soundEnabled = !soundEnabled;
-      const soundBtn = document.getElementById('soundToggleBtn');
-      if (soundBtn) soundBtn.textContent = soundEnabled ? t('soundOn') : t('soundOff');
-      if (soundEnabled) playPopSound(660);
+      const confirmText = GUIDE_SCRIPTS.lang_switched[newLang];
+      const stepText = (GUIDE_SCRIPTS[currentGuideKey] || GUIDE_SCRIPTS.hub)[newLang];
+      speakWithDualEngine(`${confirmText} ${stepText}`, newLang, false);
     }
 
     // =========================================================================
-    // 2. PLAYFUL WEB AUDIO SOUND EFFECTS
+    // 4. WEB AUDIO API SOUND EFFECTS
     // =========================================================================
     function ensureAudioCtx() {
-      if (!soundEnabled) return null;
+      if (!soundFxEnabled) return null;
       if (!audioCtx) {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (AudioContext) audioCtx = new AudioContext();
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
       }
       if (audioCtx && audioCtx.state === 'suspended') {
-        audioCtx.resume();
+        audioCtx.resume().catch(() => {});
       }
       return audioCtx;
     }
 
-    function playPopSound(freq = 520, duration = 0.12) {
+    function playPopSound(freq = 520, duration = 0.13) {
       const ctx = ensureAudioCtx();
       if (!ctx) return;
       try {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(freq * 1.35, ctx.currentTime + duration);
-        gain.gain.setValueAtTime(0.18, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        const now = ctx.currentTime;
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.25, now + duration);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
         osc.connect(gain);
         gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + duration);
+        osc.start(now);
+        osc.stop(now + duration);
       } catch (_) {}
     }
 
-    function playRockRumble() {
+    function playRockCrackSound() {
       const ctx = ensureAudioCtx();
       if (!ctx) return;
       try {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'triangle';
-        osc.frequency.setValueAtTime(110, ctx.currentTime);
-        osc.frequency.linearRampToValueAtTime(75, ctx.currentTime + 0.18);
-        gain.gain.setValueAtTime(0.22, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
+        const now = ctx.currentTime;
+        osc.frequency.setValueAtTime(175, now);
+        osc.frequency.exponentialRampToValueAtTime(52, now + 0.22);
+        gain.gain.setValueAtTime(0.24, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
         osc.connect(gain);
         gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.18);
+        osc.start(now);
+        osc.stop(now + 0.24);
       } catch (_) {}
     }
 
-    function playSparkleFanfare() {
-      const ctx = ensureAudioCtx();
-      if (!ctx) return;
-      const notes = [523.25, 659.25, 783.99, 1046.5];
-      notes.forEach((n, idx) => {
-        setTimeout(() => playPopSound(n, 0.2), idx * 95);
-      });
-    }
-
-    function playBreathTone(phase) {
+    function playHarmonicBreathTone(phase) {
       const ctx = ensureAudioCtx();
       if (!ctx) return;
       try {
@@ -1355,51 +1772,81 @@
         osc.type = 'sine';
         const now = ctx.currentTime;
         if (phase === 'inhale') {
-          osc.frequency.setValueAtTime(280, now);
-          osc.frequency.linearRampToValueAtTime(520, now + 0.7);
+          osc.frequency.setValueAtTime(293.66, now);
+          osc.frequency.linearRampToValueAtTime(440.0, now + 0.65);
         } else if (phase === 'hold') {
-          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.setValueAtTime(440.0, now);
         } else {
-          osc.frequency.setValueAtTime(520, now);
-          osc.frequency.linearRampToValueAtTime(260, now + 0.7);
+          osc.frequency.setValueAtTime(440.0, now);
+          osc.frequency.linearRampToValueAtTime(261.63, now + 0.65);
         }
-        gain.gain.setValueAtTime(0.14, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.75);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
         osc.connect(gain);
         gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(now + 0.75);
+        osc.start(now);
+        osc.stop(now + 0.7);
       } catch (_) {}
     }
 
-    // =========================================================================
-    // 3. SCREEN NAVIGATION & STAR TRACKER
-    // =========================================================================
-    function clearAllTimers() {
-      if (ch1Timer) { clearInterval(ch1Timer); ch1Timer = null; }
-      if (ch2Timer) { clearInterval(ch2Timer); ch2Timer = null; }
-      if (lemonTimer) { clearInterval(lemonTimer); lemonTimer = null; }
-      stopSpeechRecognition();
-      stopAllPronunciationAudio();
+    function playLemonSqueezeSqueak() {
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      try {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        const now = ctx.currentTime;
+        osc.frequency.setValueAtTime(240, now);
+        osc.frequency.exponentialRampToValueAtTime(660, now + 0.35);
+        gain.gain.setValueAtTime(0.1, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.38);
+      } catch (_) {}
     }
 
-    function stopAllPronunciationAudio() {
-      if (activeTtsAudio) {
-        try {
-          activeTtsAudio.pause();
-          activeTtsAudio.currentTime = 0;
-        } catch (_) {}
-        activeTtsAudio = null;
+    function playLemonSplashRelease() {
+      [659.25, 523.25, 392.0].forEach((f, idx) => {
+        setTimeout(() => playPopSound(f, 0.16), idx * 80);
+      });
+    }
+
+    function playCelebrationFanfare() {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+        setTimeout(() => playPopSound(f, 0.2), idx * 95);
+      });
+    }
+
+    function toggleSound() {
+      soundFxEnabled = !soundFxEnabled;
+      const btn = document.getElementById('soundToggleBtn');
+      if (btn) {
+        btn.textContent = soundFxEnabled ? '🔊 Sound FX On 音效開' : '🔇 Sound FX Off 音效關';
       }
-      if ('speechSynthesis' in window) {
-        try { window.speechSynthesis.cancel(); } catch (_) {}
-      }
-      const banner = document.getElementById('speakerStatusBanner');
-      if (banner) banner.style.display = 'none';
+      if (soundFxEnabled) playPopSound(660);
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION, STAR TRACKER & CONFETTI
+    // =========================================================================
+    let ch2AnimFrame = null;
+    let ch3Interval = null;
+    let wiggleInterval = null;
+
+    function clearRunningTimers() {
+      if (ch2AnimFrame) { cancelAnimationFrame(ch2AnimFrame); ch2AnimFrame = null; }
+      if (ch3Interval) { clearInterval(ch3Interval); ch3Interval = null; }
+      if (wiggleInterval) { clearInterval(wiggleInterval); wiggleInterval = null; }
+      stopSpeechRecognition(true);
+      stopAllGuideAudio();
+      stopAllPronounceAudio();
     }
 
     function showScreen(screenId) {
-      clearAllTimers();
+      clearRunningTimers();
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       const target = document.getElementById(screenId);
       if (target) target.classList.add('active');
@@ -1409,475 +1856,566 @@
     function goHome() {
       playPopSound(480);
       showScreen('screen-hub');
+      speakGuideStep('hub');
     }
 
     function awardStar(key) {
       earnedStars[key] = true;
-      const badge = document.getElementById(`star-${key}`);
-      if (badge) badge.classList.add('earned');
-      playSparkleFanfare();
+      const totalEarned = Object.values(earnedStars).filter(Boolean).length;
+      const countBadge = document.getElementById('starCountBadge');
+      if (countBadge) countBadge.textContent = `⭐ ${totalEarned} / 4 Stars`;
+
+      const map = {
+        rock: { id: 'star-rock', hubId: 'hubBadge-rock', emoji: '🪨', text: '⭐ 1. Rock 石頭' },
+        rainbow: { id: 'star-rainbow', hubId: 'hubBadge-rainbow', emoji: '🌈', text: '⭐ 2. Rainbow 彩虹' },
+        lemon: { id: 'star-lemon', hubId: 'hubBadge-lemon', emoji: '🍋', text: '⭐ 3. Lemon 檸檬' },
+        brave: { id: 'star-brave', hubId: 'hubBadge-brave', emoji: '🎤', text: '⭐ 4. Speak 說話' }
+      };
+      const item = map[key];
+      if (item) {
+        const el = document.getElementById(item.id);
+        if (el) {
+          el.textContent = item.text;
+          el.className = 'px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-300 text-amber-950 border-2 border-amber-500 shadow-xs transition-all';
+        }
+        const hubBadge = document.getElementById(item.hubId);
+        if (hubBadge) hubBadge.textContent = `${item.emoji} ⭐`;
+      }
       launchConfetti();
     }
 
+    function launchConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#f43f5e', '#f59e0b', '#eab308', '#22c55e', '#3b82f6', '#a855f7'];
+      const particles = Array.from({ length: 80 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 140,
+        r: 5 + Math.random() * 6,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        vx: -2.2 + Math.random() * 4.4,
+        vy: 3 + Math.random() * 4.2,
+        rot: Math.random() * 360
+      }));
+
+      let frame = 0;
+      function step() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += 6;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 110) requestAnimationFrame(step);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      step();
+    }
+
     // =========================================================================
-    // 4. CHAPTER 1: BREAK THE ROCK
+    // 6. CHAPTER 1: BREAK THE ROCK (3 TAPS + TENSION CHECK, NO RAINBOW)
     // =========================================================================
+    let rockTaps = 0;
+
     function startChapter1() {
       playPopSound(540);
       showScreen('screen-ch1');
-      rockStrength = 0;
-      ch1Step = 1;
-
-      document.getElementById('rockIntactGroup').style.display = 'block';
-      document.getElementById('rockBrokenGroup').style.display = 'none';
-      document.getElementById('rockGraphicWrap').classList.remove('rock-shaking');
-
-      document.getElementById('ch1HoldControls').style.display = 'flex';
-      document.getElementById('ch1FeelingBefore').style.display = 'none';
-      document.getElementById('ch1RainbowStage').style.display = 'none';
-      document.getElementById('ch1FeelingAfter').style.display = 'none';
-
-      document.getElementById('rockStrengthFill').style.width = '0%';
-      document.getElementById('rockStrengthLabel').textContent = 'Rock Tightness 石頭緊繃度: 0%';
-      document.getElementById('ch1StepPill').textContent = 'Step 1 & 2 of 4 第 1-2 步（共 4 步）';
-      document.getElementById('ch1ParentTip').innerHTML =
-        '👨‍👩‍👧 Parent Tip 家長提示：Invite your child to squat down, hug both legs tight, and hide their head between their knees! Gently test if the rock holds strong.<br>邀請孩子蹲下來，雙手緊抱雙腿、低頭藏在膝蓋間，家長輕輕測試石頭是否緊緊抱住！';
-      document.getElementById('ch1Instruction').innerHTML =
-        'Squat down, hug your legs tight, and tap the button to hold your rock strong against the wind!<br>蹲下來緊抱雙腿，點擊按鈕像大石頭一樣抵擋強風！';
+      rockTaps = 0;
+      document.getElementById('ch1StepPill').textContent = 'Step 1 of 3 第 1 步（共 3 步）';
+      document.getElementById('rockCrackFill').style.width = '0%';
+      document.getElementById('rockCrack1').style.display = 'none';
+      document.getElementById('rockCrack2').style.display = 'none';
+      document.getElementById('rockCrack3').style.display = 'none';
+      document.getElementById('rockDebrisGroup').style.display = 'none';
+      document.getElementById('rockInnerGlow').style.opacity = '0';
+      document.getElementById('rockMouth').setAttribute('d', 'M 115 136 Q 130 126 145 136');
+      document.getElementById('ch1BrokenBox').style.display = 'none';
+      const btn = document.getElementById('rockTapBtn');
+      btn.style.display = 'inline-flex';
+      btn.textContent = '🪨 Tap to Crack the Rock! (0 / 3) 點擊打破大石頭！';
+      speakGuideStep('ch1_intro');
     }
 
-    function pumpRockStrength() {
-      playRockRumble();
-      rockStrength = Math.min(100, rockStrength + 20);
-      document.getElementById('rockStrengthFill').style.width = `${rockStrength}%`;
-      document.getElementById('rockStrengthLabel').textContent = `Rock Tightness 石頭緊繃度: ${rockStrength}%`;
-
-      const wrap = document.getElementById('rockGraphicWrap');
-      wrap.classList.add('rock-shaking');
-      setTimeout(() => wrap.classList.remove('rock-shaking'), 350);
-
-      if (rockStrength >= 40 && rockStrength < 100) {
-        document.getElementById('ch1Instruction').innerHTML =
-          '💨 Whoosh! Strong wind is blowing! Keep holding tight like a rock!<br>呼呼！大風吹來了！繼續像石頭一樣緊緊抱住！';
-      } else if (rockStrength >= 100) {
-        setTimeout(() => {
-          ch1Step = 3;
-          document.getElementById('ch1StepPill').textContent = 'Step 3 of 4 第 3 步（共 4 步）';
-          document.getElementById('ch1HoldControls').style.display = 'none';
-          document.getElementById('ch1FeelingBefore').style.display = 'block';
-          document.getElementById('ch1FeelingFeedback').textContent = '';
-          document.getElementById('ch1ParentTip').innerHTML =
-            '💬 Parent Tip 家長提示：Explain: “When you feel nervous or shy, your body becomes tight like a rock.”<br>向孩子說明：「當你感到緊張或害羞時，身體就會變得像石頭一樣緊繃。」';
-          document.getElementById('ch1Instruction').innerHTML =
-            'Great job holding tight! Now notice how your body feels.<br>做得好！現在一起覺察身體的感覺。';
-        }, 400);
+    function toggleTensionPill(btn) {
+      playPopSound(580);
+      btn.classList.toggle('bg-amber-300');
+      btn.classList.toggle('border-amber-600');
+      if (rockTaps === 0) {
+        speakGuideStep('ch1_crack');
       }
     }
 
-    function answerRockFeeling(choice) {
-      playPopSound(600);
-      const fb = document.getElementById('ch1FeelingFeedback');
-      if (choice === 'tight') {
-        fb.innerHTML = '✅ Yes! When we feel shy or nervous, our muscles become tight like a rock. Let’s use Rainbow Breathing to break the rock!<br>沒錯！害羞或緊張時，肌肉會像石頭一樣緊繃。現在用彩虹呼吸打破石頭吧！';
-      } else {
-        fb.innerHTML = '🌟 Good noticing! Holding tight makes our muscles work hard. Let’s use Rainbow Breathing to soften and break the rock!<br>觀察得很好！緊抱時肌肉很用力，現在用彩虹呼吸讓身體放鬆並打破石頭！';
+    function tapCrackRock() {
+      if (rockTaps >= 3) return;
+      rockTaps++;
+      playRockCrackSound();
+
+      const rockSvg = document.getElementById('rockTapTarget');
+      rockSvg.classList.add('rock-shaking');
+      setTimeout(() => rockSvg.classList.remove('rock-shaking'), 380);
+
+      document.getElementById('rockCrackFill').style.width = `${Math.round((rockTaps / 3) * 100)}%`;
+      document.getElementById('rockTapBtn').textContent = `🪨 Tap to Crack the Rock! (${rockTaps} / 3) 點擊打破大石頭！`;
+
+      if (rockTaps === 1) {
+        document.getElementById('rockCrack1').style.display = 'block';
+        document.getElementById('ch1StepPill').textContent = 'Step 2 of 3 第 2 步（共 3 步）';
+        speakGuideStep('ch1_crack');
+      } else if (rockTaps === 2) {
+        document.getElementById('rockCrack2').style.display = 'block';
+        document.getElementById('rockInnerGlow').style.opacity = '0.45';
+      } else if (rockTaps >= 3) {
+        document.getElementById('rockCrack3').style.display = 'block';
+        document.getElementById('rockDebrisGroup').style.display = 'block';
+        document.getElementById('rockInnerGlow').style.opacity = '0.95';
+        document.getElementById('rockMouth').setAttribute('d', 'M 112 128 Q 130 146 148 128');
+        document.getElementById('ch1StepPill').textContent = 'Step 3 of 3 第 3 步（完成！）';
+        document.getElementById('rockTapBtn').style.display = 'none';
+        document.getElementById('ch1BrokenBox').style.display = 'block';
+        playCelebrationFanfare();
+        awardStar('rock');
+        speakGuideStep('ch1_done');
       }
-
-      setTimeout(() => {
-        ch1Step = 4;
-        document.getElementById('ch1StepPill').textContent = 'Step 4 of 4 第 4 步（共 4 步）';
-        document.getElementById('ch1FeelingBefore').style.display = 'none';
-        document.getElementById('ch1RainbowStage').style.display = 'flex';
-        document.getElementById('ch1StartRainbowBtn').style.display = 'inline-flex';
-        document.getElementById('ch1BreathPhase').textContent = 'Ready 準備';
-        document.getElementById('ch1BreathTimer').textContent = '5';
-        document.getElementById('ch1Instruction').innerHTML =
-          'Draw a rainbow in the air: Inhale up (5s), Hold across (5s), Exhale down (5s) to break the rock!<br>在空中畫彩虹：吸氣向上（5秒）、屏氣橫過（5秒）、呼氣向下（5秒）打破石頭！';
-      }, 1500);
-    }
-
-    function runRockRainbowBreathing() {
-      const btn = document.getElementById('ch1StartRainbowBtn');
-      const bubble = document.getElementById('ch1BreathBubble');
-      const phaseEl = document.getElementById('ch1BreathPhase');
-      const timerEl = document.getElementById('ch1BreathTimer');
-      btn.style.display = 'none';
-
-      const phases = [
-        { name: 'Inhale Up 吸氣向上', type: 'inhale', scale: 1.28, bg: 'radial-gradient(circle at 30% 30%, #ffffff, #7dd3fc 55%, #0284c7 100%)' },
-        { name: 'Hold Across 屏氣橫過', type: 'hold', scale: 1.28, bg: 'radial-gradient(circle at 30% 30%, #ffffff, #e9d5ff 55%, #9333ea 100%)' },
-        { name: 'Exhale Down 呼氣向下', type: 'exhale', scale: 0.92, bg: 'radial-gradient(circle at 30% 30%, #ffffff, #bbf7d0 55%, #16a34a 100%)' }
-      ];
-
-      let pIdx = 0;
-      let sec = 5;
-
-      function applyPhase() {
-        const p = phases[pIdx];
-        phaseEl.textContent = p.name;
-        timerEl.textContent = sec;
-        bubble.style.transform = `scale(${p.scale})`;
-        bubble.style.background = p.bg;
-        playBreathTone(p.type);
-      }
-
-      applyPhase();
-      ch1Timer = setInterval(() => {
-        sec--;
-        if (sec > 0) {
-          timerEl.textContent = sec;
-        } else {
-          pIdx++;
-          if (pIdx < phases.length) {
-            sec = 5;
-            applyPhase();
-          } else {
-            clearInterval(ch1Timer);
-            ch1Timer = null;
-            bubble.style.transform = 'scale(1)';
-            document.getElementById('rockIntactGroup').style.display = 'none';
-            document.getElementById('rockBrokenGroup').style.display = 'block';
-            document.getElementById('ch1RainbowStage').style.display = 'none';
-            document.getElementById('ch1FeelingAfter').style.display = 'block';
-            playSparkleFanfare();
-          }
-        }
-      }, 1000);
-    }
-
-    function finishChapter1() {
-      awardStar('rock');
-      setTimeout(() => startChapter2(), 1100);
     }
 
     // =========================================================================
-    // 5. CHAPTER 2: RAINBOW BREATHING STUDIO
+    // 7. CHAPTER 2: RAINBOW BREATHING (3 CYCLES: 5s INHALE, 5s HOLD, 5s EXHALE)
     // =========================================================================
+    function setRainbowTracerAngle(angleDeg, scale = 1, haloOpacity = 0.5) {
+      const tracer = document.getElementById('rainbowBreathTracer');
+      const halo = document.getElementById('tracerHalo');
+      if (!tracer) return;
+      // Arc center (190, 196), middle green band radius = 139.5;
+      // angleDeg: 180 = left base cloud, 90 = top rainbow peak, 0 = right base cloud
+      const rad = (angleDeg * Math.PI) / 180;
+      const x = 190 + 139.5 * Math.cos(rad);
+      const y = 196 - 139.5 * Math.sin(rad);
+      tracer.setAttribute('transform', `translate(${x.toFixed(2)}, ${y.toFixed(2)}) scale(${scale.toFixed(2)})`);
+      if (halo) {
+        halo.setAttribute('opacity', haloOpacity.toFixed(2));
+      }
+    }
+
     function startChapter2() {
       playPopSound(560);
       showScreen('screen-ch2');
+      document.getElementById('ch2CyclePill').textContent = 'Cycle 1 of 3 第 1 次呼吸（共 3 次）';
       document.getElementById('ch2StartBtn').style.display = 'inline-flex';
+      document.getElementById('ch2StartBtn').textContent = '🌬️ Start 3 Rainbow Breaths (5s-5s-5s) 開始 3 次彩虹呼吸';
       document.getElementById('ch2NextBtn').style.display = 'none';
-      document.getElementById('ch2PhaseLabel').textContent = t('readyLabel');
+      document.getElementById('ch2PhaseLabel').textContent = 'Ready 準備 (5-5-5)';
       document.getElementById('ch2TimerLabel').textContent = '5';
-      document.getElementById('ch2BreathBubble').style.transform = 'scale(1)';
-      document.getElementById('rainbowGuideStar').setAttribute('transform', 'translate(40, 160)');
+      setRainbowTracerAngle(180, 1, 0.5);
+      speakGuideStep('ch2_intro');
     }
 
-    function startRainbowPractice() {
-      const startBtn = document.getElementById('ch2StartBtn');
-      const nextBtn = document.getElementById('ch2NextBtn');
+    function startRainbowBreathingCycles() {
+      document.getElementById('ch2StartBtn').style.display = 'none';
       const phaseEl = document.getElementById('ch2PhaseLabel');
       const timerEl = document.getElementById('ch2TimerLabel');
-      const bubble = document.getElementById('ch2BreathBubble');
-      const star = document.getElementById('rainbowGuideStar');
+      const pillEl = document.getElementById('ch2CyclePill');
 
-      startBtn.style.display = 'none';
-      nextBtn.style.display = 'none';
+      const totalCycles = 3;
+      const cycleDurationMs = 15000; // 5s Inhale + 5s Hold + 5s Exhale = 15s per cycle
+      let cycle = 1;
+      let cycleStartTime = performance.now();
+      let lastCueKey = '';
+      let lastShownSec = -1;
 
-      const arcPoints = [
-        // 5 steps up (Inhale)
-        { x: 48, y: 120 }, { x: 64, y: 86 }, { x: 88, y: 58 }, { x: 118, y: 38 }, { x: 150, y: 26 },
-        // 5 steps across (Hold)
-        { x: 165, y: 22 }, { x: 180, y: 20 }, { x: 195, y: 22 }, { x: 210, y: 26 }, { x: 225, y: 32 },
-        // 5 steps down (Exhale)
-        { x: 252, y: 46 }, { x: 278, y: 68 }, { x: 298, y: 96 }, { x: 312, y: 128 }, { x: 320, y: 160 }
-      ];
+      function updateRainbowFrame(now) {
+        const elapsed = now - cycleStartTime;
 
-      let tick = 0;
-
-      function updateTick() {
-        const pt = arcPoints[tick];
-        star.setAttribute('transform', `translate(${pt.x}, ${pt.y})`);
-
-        if (tick < 5) {
-          phaseEl.textContent = 'Inhale Up 吸氣向上';
-          timerEl.textContent = 5 - tick;
-          bubble.style.transform = 'scale(1.26)';
-          bubble.style.background = 'radial-gradient(circle at 30% 30%, #ffffff, #7dd3fc 55%, #0284c7 100%)';
-          if (tick === 0) playBreathTone('inhale');
-        } else if (tick < 10) {
-          phaseEl.textContent = 'Hold Across 屏氣橫過';
-          timerEl.textContent = 10 - tick;
-          bubble.style.transform = 'scale(1.26)';
-          bubble.style.background = 'radial-gradient(circle at 30% 30%, #ffffff, #e9d5ff 55%, #9333ea 100%)';
-          if (tick === 5) playBreathTone('hold');
-        } else {
-          phaseEl.textContent = 'Exhale Down 呼氣向下';
-          timerEl.textContent = 15 - tick;
-          bubble.style.transform = 'scale(0.92)';
-          bubble.style.background = 'radial-gradient(circle at 30% 30%, #ffffff, #bbf7d0 55%, #16a34a 100%)';
-          if (tick === 10) playBreathTone('exhale');
+        if (elapsed >= cycleDurationMs) {
+          if (cycle < totalCycles) {
+            cycle++;
+            cycleStartTime = now;
+            lastCueKey = '';
+            lastShownSec = -1;
+            ch2AnimFrame = requestAnimationFrame(updateRainbowFrame);
+            return;
+          } else {
+            // All 3 cycles (5s-5s-5s) complete
+            ch2AnimFrame = null;
+            setRainbowTracerAngle(0, 1.12, 0.7);
+            phaseEl.textContent = 'Peaceful! 平靜完成';
+            timerEl.textContent = '⭐';
+            document.getElementById('ch2StartBtn').style.display = 'inline-flex';
+            document.getElementById('ch2StartBtn').textContent = '🔄 Practice Again 再練習一次';
+            document.getElementById('ch2NextBtn').style.display = 'inline-flex';
+            playCelebrationFanfare();
+            awardStar('rainbow');
+            speakGuideStep('ch2_done');
+            return;
+          }
         }
+
+        pillEl.textContent = `Cycle ${cycle} of ${totalCycles} 第 ${cycle} 次呼吸（共 ${totalCycles} 次）`;
+
+        let currentCueKey = '';
+        let phaseLabel = '';
+        let secRemaining = 1;
+        let angleDeg = 180;
+        let tracerScale = 1;
+        let haloOpacity = 0.5;
+        let toneType = 'inhale';
+
+        if (elapsed < 5000) {
+          // Phase 1: 5s Inhale — travel smoothly up left side of rainbow (180° -> 90°)
+          const t = elapsed / 5000;
+          const ease = 0.5 - 0.5 * Math.cos(Math.PI * t);
+          currentCueKey = 'ch2_inhale';
+          phaseLabel = 'Inhale Up 吸氣向上';
+          secRemaining = Math.ceil((5000 - elapsed) / 1000);
+          angleDeg = 180 - 90 * ease;
+          tracerScale = 1 + 0.25 * ease;
+          haloOpacity = 0.5 + 0.35 * ease;
+          toneType = 'inhale';
+        } else if (elapsed < 10000) {
+          // Phase 2: 5s Hold — pulse and glow brightly at top rainbow peak (90°)
+          const t = (elapsed - 5000) / 5000;
+          const pulse = Math.sin(t * Math.PI * 5);
+          currentCueKey = 'ch2_hold';
+          phaseLabel = 'Hold at Top 山頂屏氣';
+          secRemaining = Math.ceil((10000 - elapsed) / 1000);
+          angleDeg = 90;
+          tracerScale = 1.28 + 0.14 * pulse;
+          haloOpacity = 0.82 + 0.18 * pulse;
+          toneType = 'hold';
+        } else {
+          // Phase 3: 5s Exhale — glide smoothly down right side of rainbow (90° -> 0°)
+          const t = (elapsed - 10000) / 5000;
+          const ease = 0.5 - 0.5 * Math.cos(Math.PI * t);
+          currentCueKey = 'ch2_exhale';
+          phaseLabel = 'Exhale Down 呼氣向下';
+          secRemaining = Math.ceil((15000 - elapsed) / 1000);
+          angleDeg = 90 - 90 * ease;
+          tracerScale = 1.25 - 0.25 * ease;
+          haloOpacity = 0.85 - 0.35 * ease;
+          toneType = 'exhale';
+        }
+
+        setRainbowTracerAngle(angleDeg, tracerScale, haloOpacity);
+
+        if (currentCueKey !== lastCueKey) {
+          lastCueKey = currentCueKey;
+          phaseEl.textContent = phaseLabel;
+          playHarmonicBreathTone(toneType);
+          if (voiceGuideLang !== 'off') {
+            const cueText = GUIDE_SCRIPTS[currentCueKey][voiceGuideLang];
+            speakWithDualEngine(cueText, voiceGuideLang, false);
+          }
+        }
+
+        if (secRemaining !== lastShownSec) {
+          lastShownSec = secRemaining;
+          timerEl.textContent = secRemaining;
+        }
+
+        ch2AnimFrame = requestAnimationFrame(updateRainbowFrame);
       }
 
-      updateTick();
-      ch2Timer = setInterval(() => {
-        tick++;
-        if (tick < 15) {
-          updateTick();
-        } else {
-          clearInterval(ch2Timer);
-          ch2Timer = null;
-          phaseEl.textContent = 'Calm & Relaxed! 平靜放鬆！';
-          timerEl.textContent = '🌈';
-          bubble.style.transform = 'scale(1)';
-          startBtn.style.display = 'inline-flex';
-          nextBtn.style.display = 'inline-flex';
-          awardStar('rainbow');
-        }
-      }, 1000);
+      ch2AnimFrame = requestAnimationFrame(updateRainbowFrame);
     }
 
     // =========================================================================
-    // 6. CHAPTER 3: LEMON SQUEEZING EXERCISE
+    // 8. CHAPTER 3: LEMON SQUEEZING (3 ROUNDS: 4s SQUEEZE, 3s RELEASE + 5s SHAKE)
     // =========================================================================
+    let lemonRound = 1;
+
     function startChapter3() {
       playPopSound(580);
       showScreen('screen-ch3');
       lemonRound = 1;
-      shakeCount = 0;
-
-      document.getElementById('lemonSqueezeStage').style.display = 'flex';
-      document.getElementById('shakeItOffBox').style.display = 'none';
-      document.getElementById('lemonLeft').classList.remove('lemon-squeezing');
-      document.getElementById('lemonRight').classList.remove('lemon-squeezing');
-
       document.getElementById('ch3RoundPill').textContent = 'Round 1 of 3 第 1 回合（共 3 回合）';
-      document.getElementById('lemonLiveStatus').textContent = 'Ready: Tighten your fists to squeeze! 準備：握緊拳頭擠檸檬！';
-      document.getElementById('lemonTimerBadge').textContent = '5';
-      document.getElementById('fistCueBadge').textContent = '✊✊ Tighten your fists! 用力握緊拳頭！';
-      document.getElementById('lemonStartRoundBtn').style.display = 'inline-flex';
-      document.getElementById('lemonStartRoundBtn').textContent = '🍋 Grab Lemons & Tighten Fists (Round 1) 握緊拳頭開始第 1 回合';
-    }
-
-    function squishLemonTap(el) {
-      playPopSound(680, 0.14);
-      el.style.transform = 'scale(0.75, 1.2)';
-      setTimeout(() => { el.style.transform = 'scale(1, 1)'; }, 220);
-    }
-
-    function runLemonRound() {
+      document.getElementById('lemonSqueezeStage').style.display = 'block';
+      document.getElementById('shakeItOffStage').style.display = 'none';
+      document.getElementById('lemonJuiceSplash').style.display = 'none';
+      document.getElementById('fistCueBadge').textContent = '✊✊ Tighten your fist! 用力握緊拳頭！';
+      document.getElementById('lemonCountdown').textContent = '4';
+      document.getElementById('fistMeterFill').style.width = '0%';
       const btn = document.getElementById('lemonStartRoundBtn');
-      const statusEl = document.getElementById('lemonLiveStatus');
-      const badgeEl = document.getElementById('lemonTimerBadge');
-      const fistCue = document.getElementById('fistCueBadge');
-      const leftL = document.getElementById('lemonLeft');
-      const rightL = document.getElementById('lemonRight');
+      btn.style.display = 'inline-flex';
+      btn.textContent = '🍋 Squeeze Lemons (Round 1 / 3) 開始第 1 回合擠檸檬';
+      speakGuideStep('ch3_intro');
+    }
 
-      btn.style.display = 'none';
+    function startLemonRound() {
+      document.getElementById('lemonStartRoundBtn').style.display = 'none';
+      const leftL = document.getElementById('leftLemonSvg');
+      const rightL = document.getElementById('rightLemonSvg');
+      const cueBadge = document.getElementById('fistCueBadge');
+      const countEl = document.getElementById('lemonCountdown');
+      const meterEl = document.getElementById('fistMeterFill');
+      const splashEl = document.getElementById('lemonJuiceSplash');
 
       const steps = [
         {
-          label: `Round ${lemonRound}: INHALE & TIGHTEN FISTS! 吸氣並握緊拳頭擠檸檬！`,
-          cue: '✊✊ Tighten your fists hard! 用力握緊雙拳！',
-          squeezing: true,
-          tone: 'inhale'
+          key: 'ch3_squeeze',
+          badge: '✊✊ Tighten your fist! Squeeze the lemon! 用力握緊拳頭！榨檸檬汁！',
+          secs: 4,
+          squeeze: true,
+          meter: '100%'
         },
         {
-          label: `Round ${lemonRound}: HOLD TIGHT! 保持緊握拳頭！`,
-          cue: '✊✊ Keep fists tight! 繼續緊握拳頭！',
-          squeezing: true,
-          tone: 'hold'
-        },
-        {
-          label: `Round ${lemonRound}: EXHALE & OPEN FISTS! 呼氣並鬆開拳頭放鬆！`,
-          cue: '🖐️🖐️ Open your fists & relax! 鬆開拳頭放輕鬆！',
-          squeezing: false,
-          tone: 'exhale'
+          key: 'ch3_release',
+          badge: '🖐️🖐️ Let go and relax your hands! 放鬆雙手！',
+          secs: 3,
+          squeeze: false,
+          meter: '15%'
         }
       ];
 
       let sIdx = 0;
-      let sec = 5;
+      let sec = steps[0].secs;
 
-      function applyStep() {
+      function applyLemonStep() {
         const st = steps[sIdx];
-        statusEl.textContent = st.label;
-        badgeEl.textContent = sec;
-        fistCue.textContent = st.cue;
-        if (st.squeezing) {
-          leftL.classList.add('lemon-squeezing');
-          rightL.classList.add('lemon-squeezing');
+        cueBadge.textContent = st.badge;
+        countEl.textContent = sec;
+        meterEl.style.width = st.meter;
+
+        if (st.squeeze) {
+          leftL.classList.add('lemon-squeezed');
+          rightL.classList.add('lemon-squeezed');
+          if (splashEl) splashEl.style.display = 'none';
+          playLemonSqueezeSqueak();
         } else {
-          leftL.classList.remove('lemon-squeezing');
-          rightL.classList.remove('lemon-squeezing');
+          leftL.classList.remove('lemon-squeezed');
+          rightL.classList.remove('lemon-squeezed');
+          if (splashEl) splashEl.style.display = 'block';
+          playLemonSplashRelease();
         }
-        playBreathTone(st.tone);
+
+        if (voiceGuideLang !== 'off') {
+          speakWithDualEngine(GUIDE_SCRIPTS[st.key][voiceGuideLang], voiceGuideLang, false);
+        }
       }
 
-      applyStep();
-      lemonTimer = setInterval(() => {
+      applyLemonStep();
+      ch3Interval = setInterval(() => {
         sec--;
         if (sec > 0) {
-          badgeEl.textContent = sec;
+          countEl.textContent = sec;
         } else {
           sIdx++;
           if (sIdx < steps.length) {
-            sec = 5;
-            applyStep();
+            sec = steps[sIdx].secs;
+            applyLemonStep();
           } else {
-            clearInterval(lemonTimer);
-            lemonTimer = null;
-            leftL.classList.remove('lemon-squeezing');
-            rightL.classList.remove('lemon-squeezing');
+            clearInterval(ch3Interval);
+            ch3Interval = null;
+            leftL.classList.remove('lemon-squeezed');
+            rightL.classList.remove('lemon-squeezed');
+            if (splashEl) splashEl.style.display = 'none';
+            meterEl.style.width = '0%';
 
             if (lemonRound < 3) {
               lemonRound++;
               document.getElementById('ch3RoundPill').textContent = `Round ${lemonRound} of 3 第 ${lemonRound} 回合（共 3 回合）`;
-              statusEl.textContent = `Great! Ready for Round ${lemonRound}: Tighten your fists! 很棒！準備第 ${lemonRound} 回合：握緊拳頭！`;
-              badgeEl.textContent = '5';
-              fistCue.textContent = '✊✊ Tighten your fists! 用力握緊拳頭！';
-              btn.textContent = `🍋 Tighten Fists for Round ${lemonRound} 握緊拳頭開始第 ${lemonRound} 回合`;
+              cueBadge.textContent = `✨ Ready for Round ${lemonRound}! 準備第 ${lemonRound} 回合！`;
+              const btn = document.getElementById('lemonStartRoundBtn');
               btn.style.display = 'inline-flex';
-              playPopSound(640);
+              btn.textContent = `🍋 Squeeze Lemons (Round ${lemonRound} / 3) 開始第 ${lemonRound} 回合擠檸檬`;
             } else {
-              // Proceed to Step 6: Shake It Off
               document.getElementById('lemonSqueezeStage').style.display = 'none';
-              document.getElementById('shakeItOffBox').style.display = 'flex';
-              document.getElementById('shakeMeterFill').style.width = '0%';
-              playSparkleFanfare();
+              document.getElementById('shakeItOffStage').style.display = 'block';
+              document.getElementById('wiggleTimerLabel').textContent = '5';
+              document.getElementById('startWiggleBtn').style.display = 'inline-flex';
+              document.getElementById('ch3NextBtn').style.display = 'none';
+              speakGuideStep('ch3_shake');
             }
           }
         }
       }, 1000);
     }
 
-    function shakeHandsAction() {
-      shakeCount++;
-      playPopSound(440 + shakeCount * 45, 0.1);
-      const pct = Math.min(100, shakeCount * 20);
-      document.getElementById('shakeMeterFill').style.width = `${pct}%`;
+    function startWiggleCountdown() {
+      document.getElementById('startWiggleBtn').style.display = 'none';
+      const emoji = document.getElementById('wiggleEmoji');
+      const timerEl = document.getElementById('wiggleTimerLabel');
+      emoji.classList.add('wiggle-active');
 
-      const hands = document.getElementById('shakeHandsGraphic');
-      hands.classList.add('hands-shaking');
-      setTimeout(() => hands.classList.remove('hands-shaking'), 300);
-
-      if (pct >= 100) {
-        awardStar('lemon');
-        setTimeout(() => startFinale(), 1100);
-      }
-    }
-
-    // =========================================================================
-    // 7. CHAPTER 4 / FINALE: SPEAK BRAVELY (TRILINGUAL TTS + MIC SENSOR)
-    // =========================================================================
-    const PHRASE_DATA = [
-      {
-        display: '“Hello, nice to meet you!” 「你好，很高興認識你！」',
-        tts: {
-          'zh-HK': '你好，很高興認識你！',
-          'zh-CN': '你好，很高兴认识你！',
-          'en-US': 'Hello, nice to meet you!'
-        },
-        wholeTargets: [
-          'hellonicetomeetyou',
-          '你好很高興認識你',
-          '你好很高兴认识你',
-          '你好我好高興認識你',
-          '你好我好高兴认识你'
-        ]
-      },
-      {
-        display: '“Excuse me, may I have a turn?” 「唔好意思，請問可以輪到我嗎？」',
-        tts: {
-          'zh-HK': '唔好意思，請問可以輪到我嗎？',
-          'zh-CN': '不好意思，请问可以轮到我吗？',
-          'en-US': 'Excuse me, may I have a turn?'
-        },
-        wholeTargets: [
-          'excusememayihaveaturn',
-          '唔好意思請問可以輪到我嗎',
-          '唔好意思请问可以轮到我吗',
-          '唔好意思請問可唔可以輪到我',
-          '唔好意思请问可不可以轮到我',
-          '不好意思請問可以輪到我嗎',
-          '不好意思请问可以轮到我吗'
-        ]
-      },
-      {
-        display: '“Thank you very much!” 「非常多謝你！」',
-        tts: {
-          'zh-HK': '非常多謝你！',
-          'zh-CN': '非常谢谢你！',
-          'en-US': 'Thank you very much!'
-        },
-        wholeTargets: [
-          'thankyouverymuch',
-          '非常多謝你',
-          '非常多谢你',
-          '非常謝謝你',
-          '非常谢谢你',
-          '非常唔該你',
-          '非常唔该你'
-        ]
-      },
-      {
-        display: '“My favorite color is rainbow!” 「我最喜歡的顏色是彩虹色！」',
-        tts: {
-          'zh-HK': '我最鍾意嘅顏色係彩虹色！',
-          'zh-CN': '我最喜欢的颜色是彩虹色！',
-          'en-US': 'My favorite color is rainbow!'
-        },
-        wholeTargets: [
-          'myfavoritecolorisrainbow',
-          'myfavouritecolorisrainbow',
-          '我最喜歡的顏色是彩虹色',
-          '我最喜欢的颜色是彩虹色',
-          '我最鍾意嘅顏色係彩虹色',
-          '我最钟意的颜色是彩虹色',
-          '我最喜歡的顏色是彩虹',
-          '我最喜欢的颜色是彩虹',
-          '我最鍾意嘅顏色係彩虹'
-        ]
-      }
-    ];
-
-    function updateSelectedPhraseDisplay() {
-      const disp = document.getElementById('selectedPhraseDisplay');
-      if (disp && PHRASE_DATA[selectedPhraseIdx]) {
-        disp.textContent = PHRASE_DATA[selectedPhraseIdx].display;
-      }
-    }
-
-    function selectSpeakPrompt(cardEl, idx) {
+      let sec = 5;
+      timerEl.textContent = sec;
       playPopSound(580);
-      selectedPhraseIdx = idx;
-      document.querySelectorAll('.speak-prompt-card').forEach(c => c.classList.remove('active'));
-      if (cardEl) cardEl.classList.add('active');
-      updateSelectedPhraseDisplay();
 
-      resetThreeLangSttDisplay();
-      const txBox = document.getElementById('speechTranscriptBox');
-      if (txBox) txBox.style.display = 'none';
-      const nextWrap = document.getElementById('nextStepBraveWrap');
-      if (nextWrap) nextWrap.style.display = 'none';
-      braveVoiceScore = 0;
-      const meterEl = document.getElementById('braveVoiceMeter');
-      if (meterEl) meterEl.style.width = '0%';
+      wiggleInterval = setInterval(() => {
+        sec--;
+        if (sec > 0) {
+          timerEl.textContent = sec;
+          playPopSound(520 + (5 - sec) * 55, 0.1);
+        } else {
+          clearInterval(wiggleInterval);
+          wiggleInterval = null;
+          emoji.classList.remove('wiggle-active');
+          timerEl.textContent = '⭐';
+          document.getElementById('ch3NextBtn').style.display = 'inline-flex';
+          playCelebrationFanfare();
+          awardStar('lemon');
+          speakGuideStep('ch3_done');
+        }
+      }, 1000);
     }
 
-    function resetThreeLangSttDisplay() {
-      const wholeTextEl = document.getElementById('liveSttWholeText');
-      if (wholeTextEl) {
-        wholeTextEl.textContent = '—';
-        wholeTextEl.style.background = '#ffffff';
-        wholeTextEl.style.borderColor = '#e2e8f0';
-        wholeTextEl.style.color = '#1e293b';
+    // =========================================================================
+    // 9. FINALE: TRILINGUAL SPEAKERS, MIC PERMISSION, UNIFIED STT & CERTIFICATE
+    // =========================================================================
+    let speechRec = null;
+    let isListening = false;
+    let isSpeechInProgress = false;
+    let recLangIdx = 0;
+    const BASE_REC_LANGS = ['zh-HK', 'zh-CN', 'en-US'];
+
+    function getOrderedRecLangs() {
+      if (voiceGuideLang && voiceGuideLang !== 'off' && BASE_REC_LANGS.includes(voiceGuideLang)) {
+        return [voiceGuideLang, ...BASE_REC_LANGS.filter(l => l !== voiceGuideLang)];
       }
-      const heardLabel = document.getElementById('speechHeardLabel');
-      if (heardLabel) heardLabel.textContent = '';
+      return [...BASE_REC_LANGS];
     }
 
-    function speakBravePhrase(langCode) {
-      const item = PHRASE_DATA[selectedPhraseIdx];
-      if (!item) return;
+    function startFinale() {
+      playPopSound(600);
+      showScreen('screen-ch4');
+      document.getElementById('bravePracticeStage').style.display = 'block';
+      document.getElementById('braveCertificateStage').style.display = 'none';
+      document.getElementById('nextStepCertRow').style.display = 'none';
+      document.getElementById('micDiagnosticBanner').style.display = 'none';
+      resetSpeechTranscriptUI();
+      renderSelectedPhrase();
+      speakGuideStep('finale_intro');
+    }
 
-      ensureAudioCtx();
-      stopAllPronunciationAudio();
+    function selectPresetPhrase(idx) {
+      playPopSound(560);
+      activePhrase = { ...PRESET_PHRASES[idx], isCustom: false };
+      stopSpeechRecognition(true);
+      document.getElementById('nextStepCertRow').style.display = 'none';
+      const banner = document.getElementById('speakerStatusBanner');
+      if (banner) banner.style.display = 'none';
+      resetSpeechTranscriptUI();
+      renderSelectedPhrase();
+    }
 
-      const textToSpeak = item.tts[langCode] || item.tts['en-US'];
-      const langNames = {
+    async function translatePhraseClient(text, targetLang) {
+      try {
+        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(targetLang)}&dt=t&q=${encodeURIComponent(text)}`;
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 3200);
+        const res = await fetch(url, { signal: controller.signal });
+        clearTimeout(timeoutId);
+        if (!res.ok) return text;
+        const data = await res.json();
+        if (Array.isArray(data) && Array.isArray(data[0])) {
+          const joined = data[0].map(seg => (seg && seg[0]) ? seg[0] : '').join('').trim();
+          return joined || text;
+        }
+      } catch (_) {}
+      return text;
+    }
+
+    async function applyCustomPhrase() {
+      const input = document.getElementById('customPhraseInput');
+      const applyBtn = document.getElementById('applyCustomBtn');
+      const raw = (input ? input.value : '').trim();
+      if (!raw) return;
+
+      playPopSound(600);
+      stopSpeechRecognition(true);
+      document.getElementById('nextStepCertRow').style.display = 'none';
+      const banner = document.getElementById('speakerStatusBanner');
+      if (banner) banner.style.display = 'none';
+
+      // Immediately set base custom phrase so UI responds right away
+      activePhrase = {
+        en: raw,
+        zhHK: raw,
+        zhCN: raw,
+        acceptEn: [raw],
+        acceptZh: [raw],
+        isCustom: true
+      };
+      renderSelectedPhrase();
+      resetSpeechTranscriptUI();
+
+      if (applyBtn) {
+        applyBtn.disabled = true;
+        applyBtn.textContent = '⏳ Preparing 3 Languages 準備三語中...';
+      }
+
+      // Translate/prepare Cantonese (zh-TW/HK), Putonghua (zh-CN), and English (en) forms in parallel
+      const [enTrans, zhHKTrans, zhCNTrans] = await Promise.all([
+        translatePhraseClient(raw, 'en'),
+        translatePhraseClient(raw, 'zh-TW'),
+        translatePhraseClient(raw, 'zh-CN')
+      ]);
+
+      const acceptEnSet = new Set([raw, enTrans].filter(Boolean));
+      const acceptZhSet = new Set([raw, zhHKTrans, zhCNTrans].filter(Boolean));
+
+      activePhrase = {
+        en: enTrans || raw,
+        zhHK: zhHKTrans || raw,
+        zhCN: zhCNTrans || raw,
+        acceptEn: Array.from(acceptEnSet),
+        acceptZh: Array.from(acceptZhSet),
+        isCustom: true
+      };
+
+      if (applyBtn) {
+        applyBtn.disabled = false;
+        applyBtn.textContent = '✏️ Use Custom Phrase 使用自訂句子';
+      }
+
+      renderSelectedPhrase();
+      resetSpeechTranscriptUI();
+    }
+
+    function renderSelectedPhrase() {
+      const el = document.getElementById('selectedPhraseDisplay');
+      if (!el) return;
+      if (activePhrase.isCustom) {
+        const hasDifferentEn = normalizePhrase(activePhrase.en) !== normalizePhrase(activePhrase.zhHK);
+        el.textContent = hasDifferentEn
+          ? `“${activePhrase.en}” 「${activePhrase.zhHK}」`
+          : `“${activePhrase.en}”`;
+      } else {
+        el.textContent = `“${activePhrase.en}” 「${activePhrase.zhHK}」`;
+      }
+    }
+
+    function resetSpeechTranscriptUI() {
+      const meter = document.getElementById('braveVoiceMeter');
+      const box = document.getElementById('speechTranscriptBox');
+      const textEl = document.getElementById('liveTranscriptText');
+      const noteEl = document.getElementById('micStatusNote');
+      if (meter) meter.style.width = '0%';
+      if (box) box.className = 'mt-3 bg-white border-2 border-slate-200 rounded-2xl p-4 transition-all';
+      if (textEl) {
+        textEl.textContent = '—';
+        textEl.className = 'min-h-[48px] flex items-center justify-center text-lg sm:text-xl font-extrabold text-slate-800 bg-slate-50 rounded-xl px-4 py-2.5 border border-slate-200';
+      }
+      if (noteEl) {
+        noteEl.className = 'text-xs sm:text-sm font-bold text-slate-600 mt-2';
+        noteEl.textContent = 'Tap a speaker 🔊 to listen, then speak the whole phrase into the microphone! 點擊喇叭 🔊 聆聽讀音，再按麥克風大聲讀出整句句子！';
+      }
+    }
+
+    function speakTargetPhrase(langCode) {
+      const textToSpeak = langCode === 'en-US'
+        ? activePhrase.en
+        : (langCode === 'zh-CN' ? activePhrase.zhCN : activePhrase.zhHK);
+
+      const labelMap = {
         'zh-HK': 'Cantonese 粵語',
         'zh-CN': 'Putonghua 普通話',
         'en-US': 'English 英語'
@@ -1885,483 +2423,330 @@
 
       const banner = document.getElementById('speakerStatusBanner');
       if (banner) {
-        banner.style.display = 'block';
-        banner.textContent = `🔊 Playing (${langNames[langCode] || langCode}): ${textToSpeak}`;
+        banner.style.display = 'inline-block';
+        banner.textContent = `🔊 Playing (${labelMap[langCode]}): “${textToSpeak}”`;
       }
 
-      // Build fallback online TTS URLs (works inside sandboxed iframes where speechSynthesis is blocked)
-      const tlMap = { 'zh-HK': 'zh-HK', 'zh-CN': 'zh-CN', 'en-US': 'en' };
-      const tl = tlMap[langCode] || 'en';
-      const fallbackUrls = [
-        `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=${encodeURIComponent(tl)}&q=${encodeURIComponent(textToSpeak)}`,
-        `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(textToSpeak)}&le=${langCode === 'en-US' ? 'eng' : 'zh'}`
-      ];
-
-      function playFallbackAudio(urlIndex = 0) {
-        if (urlIndex >= fallbackUrls.length) {
-          playPopSound(580, 0.16);
-          if (banner) {
-            banner.textContent = `💬 Read aloud 一起讀 (${langNames[langCode]}): ${textToSpeak}`;
-          }
-          return;
-        }
-        try {
-          const audio = new Audio();
-          audio.crossOrigin = 'anonymous';
-          audio.src = fallbackUrls[urlIndex];
-          activeTtsAudio = audio;
-          audio.onended = () => {
-            if (banner) banner.style.display = 'none';
-          };
-          audio.onerror = () => {
-            playFallbackAudio(urlIndex + 1);
-          };
-          const playPromise = audio.play();
-          if (playPromise && typeof playPromise.catch === 'function') {
-            playPromise.catch(() => playFallbackAudio(urlIndex + 1));
-          }
-        } catch (_) {
-          playFallbackAudio(urlIndex + 1);
-        }
-      }
-
-      // Try native Web Speech Synthesis first if supported & has matching voice, otherwise fall back immediately
-      if ('speechSynthesis' in window) {
-        try {
-          const voices = window.speechSynthesis.getVoices();
-          const matchedVoice =
-            voices.find(v => v.lang.toLowerCase() === langCode.toLowerCase()) ||
-            voices.find(v => v.lang.toLowerCase().startsWith(langCode.toLowerCase())) ||
-            (langCode === 'zh-HK'
-              ? voices.find(v => /cantonese|hong\s*kong|zh-hk|yue/i.test(`${v.name} ${v.lang}`))
-              : voices.find(v => v.lang.toLowerCase().startsWith(langCode.slice(0, 2).toLowerCase())));
-
-          // If browser has no voice for this language (common on desktop/Android for Cantonese), use audio fallback
-          if (voices.length > 0 && !matchedVoice) {
-            playFallbackAudio(0);
-            return;
-          }
-
-          const utter = new SpeechSynthesisUtterance(textToSpeak);
-          utter.lang = langCode;
-          utter.rate = 0.92;
-          utter.pitch = 1.06;
-          if (matchedVoice) utter.voice = matchedVoice;
-
-          let started = false;
-          utter.onstart = () => { started = true; };
-          utter.onend = () => {
-            if (banner) banner.style.display = 'none';
-          };
-          utter.onerror = () => {
-            playFallbackAudio(0);
-          };
-
-          window.speechSynthesis.speak(utter);
-
-          // If sandboxed iframe silently blocks speechSynthesis without firing onerror, trigger audio fallback after 450ms
-          setTimeout(() => {
-            if (!started && !window.speechSynthesis.speaking) {
-              try { window.speechSynthesis.cancel(); } catch (_) {}
-              playFallbackAudio(0);
-            }
-          }, 450);
-          return;
-        } catch (_) {
-          playFallbackAudio(0);
-          return;
-        }
-      }
-
-      playFallbackAudio(0);
+      speakWithDualEngine(textToSpeak, langCode, true);
     }
 
-    function normalizeForCompare(str) {
-      return str
-        .toLowerCase()
-        .replace(/[.,!?;:'"“”「」，。！？、\s]/g, '');
-    }
-
-    function checkPhraseMatch(spokenRaw) {
-      const normSpoken = normalizeForCompare(spokenRaw);
-      if (!normSpoken) return false;
-      const item = PHRASE_DATA[selectedPhraseIdx];
-      if (!item || !item.wholeTargets) return false;
-      return item.wholeTargets.some(target => {
-        const normTarget = normalizeForCompare(target);
-        return normSpoken.includes(normTarget);
-      });
-    }
-
-    function boostBraveVoice(score) {
-      braveVoiceScore = Math.min(100, score);
-      const meterEl = document.getElementById('braveVoiceMeter');
-      if (meterEl) meterEl.style.width = `${braveVoiceScore}%`;
-      if (braveVoiceScore >= 100) {
+    // Parent Declaration Modal before opening Microphone
+    function openMicPermissionModal() {
+      if (isListening) {
         stopSpeechRecognition(true);
-        awardStar('brave');
-        const note = document.getElementById('micStatusNote');
-        if (note) {
-          note.textContent = `✅ Correct! Microphone stopped. Tap "Next Step" below! 正確！麥克風已停止感應，請按下方「下一步」！`;
-        }
-        const nextWrap = document.getElementById('nextStepBraveWrap');
-        if (nextWrap) {
-          nextWrap.style.display = 'block';
-        }
-      }
-    }
-
-    function goToBraveCertificate() {
-      playSparkleFanfare();
-      document.getElementById('bravePracticeStage').style.display = 'none';
-      document.getElementById('braveCertificateStage').style.display = 'block';
-    }
-
-    function startFinale() {
-      playPopSound(620);
-      showScreen('screen-ch4');
-      braveVoiceScore = 0;
-      const practiceStage = document.getElementById('bravePracticeStage');
-      const certStage = document.getElementById('braveCertificateStage');
-      const meterEl = document.getElementById('braveVoiceMeter');
-      const txBox = document.getElementById('speechTranscriptBox');
-      const nextWrap = document.getElementById('nextStepBraveWrap');
-      const micNote = document.getElementById('micStatusNote');
-      const diagBanner = document.getElementById('micDiagnosticBanner');
-
-      if (practiceStage) practiceStage.style.display = 'flex';
-      if (certStage) certStage.style.display = 'none';
-      if (meterEl) meterEl.style.width = '0%';
-      resetThreeLangSttDisplay();
-      if (txBox) txBox.style.display = 'none';
-      if (nextWrap) nextWrap.style.display = 'none';
-      if (diagBanner) diagBanner.style.display = 'none';
-      if (micNote) micNote.textContent = t('micNoteDefault');
-      updateSelectedPhraseDisplay();
-    }
-
-    function showMicDiagnostic(reasonCode) {
-      const diagBanner = document.getElementById('micDiagnosticBanner');
-      if (!diagBanner) return;
-
-      const inIframe = (() => {
-        try { return window.self !== window.top; } catch (_) { return true; }
-      })();
-
-      let msg = '';
-      if (inIframe) {
-        msg = `🔒 Embedded Frame Notice (${reasonCode}): This page is inside a restricted preview/embed iframe without microphone hardware permission. To use the live microphone, open this HTML file directly in Chrome/Edge or host it on an HTTPS page—or tap the green “Parent Confirm” button above right now!<br>嵌入式視窗提示（${reasonCode}）：目前頁面位於受安全限制的預覽或嵌入框架中，瀏覽器會封鎖麥克風。請在 Chrome/Edge 直接開啟檔案或上載至 HTTPS 網頁以使用即時收音，或直接按上方綠色「家長確認已勇敢讀出」按鈕！`;
-      } else {
-        msg = `⚠️ Microphone Status (${reasonCode}): Please allow microphone permission in your browser address bar (🔒) or system settings, or tap “Parent Confirm” above.<br>麥克風狀態（${reasonCode}）：請在瀏覽器網址列（🔒）或系統設定中允許麥克風權限，或按上方「家長確認已勇敢讀出」。`;
-      }
-      diagBanner.innerHTML = msg;
-      diagBanner.style.display = 'block';
-    }
-
-    function toggleMicListener() {
-      if (isListeningSpeech) {
-        stopSpeechRecognition();
         return;
       }
-
-      const diagBanner = document.getElementById('micDiagnosticBanner');
-      if (diagBanner) diagBanner.style.display = 'none';
-
-      if (!micPermissionGranted) {
-        openMicPermissionModal();
-      } else {
-        startSpeechRecognition();
-      }
-    }
-
-    function openMicPermissionModal() {
-      playPopSound(560);
-      const modal = document.getElementById('micPermissionModal');
-      if (modal) modal.style.display = 'flex';
+      playPopSound(580);
+      document.getElementById('micPermissionModal').style.display = 'flex';
     }
 
     function closeMicPermissionModal() {
       playPopSound(440);
-      const modal = document.getElementById('micPermissionModal');
-      if (modal) modal.style.display = 'none';
+      document.getElementById('micPermissionModal').style.display = 'none';
     }
 
-    async function confirmAndRequestMicPermission() {
-      closeMicPermissionModal();
+    async function approveAndStartMicrophone() {
+      document.getElementById('micPermissionModal').style.display = 'none';
+      document.getElementById('micDiagnosticBanner').style.display = 'none';
+      stopAllGuideAudio();
+      stopAllPronounceAudio();
 
-      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-        try {
-          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          // Stop the raw audio stream immediately so SpeechRecognition can claim the mic cleanly
-          stream.getTracks().forEach(track => track.stop());
-          micPermissionGranted = true;
-          startSpeechRecognition();
-        } catch (err) {
-          micPermissionGranted = false;
-          const note = document.getElementById('micStatusNote');
-          if (note) note.textContent = t('micNoteError');
-          showMicDiagnostic(err && err.name ? err.name : 'NotAllowedError');
-        }
-      } else {
-        micPermissionGranted = true;
-        startSpeechRecognition();
-      }
-    }
-
-    function startSpeechRecognition() {
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      const note = document.getElementById('micStatusNote');
-      const btn = document.getElementById('micListenBtn');
-      const txBox = document.getElementById('speechTranscriptBox');
-      const heardLabel = document.getElementById('speechHeardLabel');
-
-      if (!SpeechRecognition) {
-        note.textContent = t('micNoteError');
-        showMicDiagnostic('SpeechRecognitionUnsupported');
+      // 1. Check secure context (Web Speech API requires HTTPS or localhost)
+      if (!window.isSecureContext && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+        showMicBlockedDiagnostic(
+          'Insecure HTTP detected (window.isSecureContext = false). Chrome, Edge, and Safari block Speech-to-Text on http:// pages. Please deploy on HTTPS (e.g. GitHub Pages) to use live Speech-to-Text. / 偵測到非加密 HTTP 網頁，瀏覽器語音轉文字必須在 HTTPS 網址運作。'
+        );
         return;
       }
 
-      if (!micPermissionGranted) {
-        openMicPermissionModal();
-      } else {
-        startSpeechRecognition();
-      }
-    }
-
-    function openMicPermissionModal() {
-      playPopSound(560);
-      const modal = document.getElementById('micPermissionModal');
-      if (modal) modal.style.display = 'flex';
-    }
-
-    function closeMicPermissionModal() {
-      playPopSound(440);
-      const modal = document.getElementById('micPermissionModal');
-      if (modal) modal.style.display = 'none';
-    }
-
-    async function confirmAndRequestMicPermission() {
-      closeMicPermissionModal();
-      const note = document.getElementById('micStatusNote');
-
-      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-        try {
-          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          // Stop the raw audio stream immediately so SpeechRecognition can claim the mic cleanly
-          stream.getTracks().forEach(track => track.stop());
-          micPermissionGranted = true;
-          startSpeechRecognition();
-        } catch (err) {
-          // Even if getUserMedia throws inside a restricted frame, attempt SpeechRecognition directly
-          micPermissionGranted = true;
-          startSpeechRecognition();
-        }
-      } else {
-        micPermissionGranted = true;
-        startSpeechRecognition();
-      }
-    }
-
-    function startSpeechRecognition() {
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      const note = document.getElementById('micStatusNote');
-      const btn = document.getElementById('micListenBtn');
-      const txBox = document.getElementById('speechTranscriptBox');
-      const heardLabel = document.getElementById('speechHeardLabel');
-
-      if (!SpeechRecognition) {
-        note.textContent = t('micNoteError');
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showMicBlockedDiagnostic('MediaDevices API unavailable in this frame or browser. / 此瀏覽器或預覽框不支援麥克風存取。');
         return;
       }
 
-      stopSpeechRecognition();
-      isListeningSpeech = true;
-      btn.textContent = t('micListeningBtn');
-      note.textContent = t('micNoteActive');
-      resetThreeLangSttDisplay();
-      txBox.style.display = 'block';
-      txBox.style.background = '#f8fafc';
-      txBox.style.borderColor = '#cbd5e1';
-      txBox.style.color = '#334155';
-      heardLabel.textContent = t('heardTryAgain');
+      try {
+        // 2. Request permission via getUserMedia, then IMMEDIATELY release all tracks
+        // so Windows/macOS/mobile audio drivers do not lock the mic away from SpeechRecognition
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        stream.getTracks().forEach(track => track.stop());
 
-      let pulseVal = 15;
-      micInterval = setInterval(() => {
-        pulseVal = pulseVal === 15 ? 35 : 15;
-        const meterEl = document.getElementById('braveVoiceMeter');
-        if (braveVoiceScore < 100 && meterEl) {
-          meterEl.style.width = `${pulseVal}%`;
-        }
-      }, 450);
+        setTimeout(() => {
+          startUnifiedSpeechRecognition();
+        }, 180);
+      } catch (err) {
+        showMicBlockedDiagnostic(`${err.name || 'NotAllowedError'}: ${err.message || 'Microphone access blocked by frame or browser policy.'}`);
+      }
+    }
 
-      // Cycle across Cantonese (zh-HK), Putonghua (zh-CN), and English (en-US)
-      const recognitionLangs = [
-        { code: 'zh-HK', label: 'Cantonese 粵語' },
-        { code: 'zh-CN', label: 'Putonghua 普通話' },
-        { code: 'en-US', label: 'English 英語' }
-      ];
-      activeRecLangIdx = 0;
+    function showMicBlockedDiagnostic(reason) {
+      const banner = document.getElementById('micDiagnosticBanner');
+      const detail = document.getElementById('micDiagnosticDetail');
+      const note = document.getElementById('micStatusNote');
+      if (detail) {
+        detail.innerHTML = `<strong>Diagnostic 診斷資訊 (${reason}):</strong><br>Please allow microphone permissions in your browser and open this HTML file on a standalone <strong>https://</strong> page (such as GitHub Pages) to use live Speech-to-Text.<br>請在瀏覽器允許麥克風權限，並在獨立的 <strong>https://</strong> 網址（例如 GitHub Pages）開啟以使用即時語音辨識！`;
+      }
+      if (banner) banner.style.display = 'block';
+      if (note) {
+        note.textContent = 'Speech-to-Text unavailable in current context. Please allow microphone access on HTTPS! 語音辨識暫未能啟動，請在 HTTPS 網頁允許麥克風權限！';
+      }
+    }
+
+    function normalizePhrase(str) {
+      return (str || '')
+        .toLowerCase()
+        .replace(/[.,!?;:'"’“”「」『』，。！？；：、\-\s]/g, '')
+        // Normalize common Traditional <-> Simplified character pairs for reliable custom phrase matching
+        .replace(/們/g, '们').replace(/個/g, '个').replace(/這/g, '这').replace(/裡/g, '里')
+        .replace(/麼/g, '么').replace(/為/g, '为').replace(/說/g, '说').replace(/話/g, '话')
+        .replace(/請/g, '请').replace(/謝/g, '谢').replace(/對/g, '对').replace(/起/g, '起')
+        .replace(/沒/g, '没').replace(/關/g, '关').replace(/係/g, '系').replace(/歡/g, '欢')
+        .replace(/迎/g, '迎').replace(/高/g, '高').replace(/興/g, '兴').replace(/認/g, '认')
+        .replace(/識/g, '识').replace(/幫/g, '帮').replace(/忙/g, '忙').replace(/愛/g, '爱')
+        .replace(/喜歡/g, '喜欢').replace(/開/g, '开').replace(/心/g, '心').replace(/快樂/g, '快乐')
+        .replace(/學/g, '学').replace(/習/g, '习').replace(/老師/g, '老师').replace(/同學/g, '同学')
+        .replace(/朋友/g, '朋友').replace(/媽/g, '妈').replace(/爸/g, '爸').replace(/爺/g, '爷')
+        .replace(/奶/g, '奶').replace(/哥哥/g, '哥哥').replace(/姐姐/g, '姐姐').replace(/弟弟/g, '弟弟')
+        .replace(/妹妹/g, '妹妹').replace(/吃/g, '吃').replace(/喝/g, '喝').replace(/水/g, '水')
+        .replace(/飯/g, '饭').replace(/覺/g, '觉').replace(/睡/g, '睡').replace(/廁/g, '厕')
+        .replace(/所/g, '所').replace(/去/g, '去').replace(/來/g, '来').replace(/回/g, '回')
+        .replace(/家/g, '家').replace(/學校/g, '学校').replace(/玩/g, '玩').replace(/聽/g, '听')
+        .replace(/看/g, '看').replace(/讀/g, '读').replace(/寫/g, '写').replace(/畫/g, '画')
+        .replace(/唱/g, '唱').replace(/歌/g, '歌').replace(/跳/g, '跳').replace(/舞/g, '舞')
+        .replace(/給/g, '给').replace(/讓/g, '让').replace(/問/g, '问').replace(/題/g, '题')
+        .replace(/點/g, '点').replace(/樣/g, '样').replace(/嗎/g, '吗').replace(/呢/g, '呢')
+        .replace(/吧/g, '吧').replace(/啊/g, '啊').replace(/呀/g, '呀').replace(/啦/g, '啦')
+        .replace(/係/g, '是').replace(/唔/g, '不').replace(/佢/g, '他').replace(/佢哋/g, '他们')
+        .replace(/我哋/g, '我们').replace(/你哋/g, '你们').replace(/嘅/g, '的').replace(/咗/g, '了')
+        .replace(/喺/g, '在').replace(/邊/g, '边').replace(/度/g, '度').replace(/點解/g, '为什么');
+    }
+
+    function matchesWholeBravePhrase(transcript) {
+      const clean = normalizePhrase(transcript);
+      if (!clean) return false;
+      const targets = [...activePhrase.acceptEn, ...activePhrase.acceptZh]
+        .map(normalizePhrase)
+        .filter(Boolean);
+      return targets.some(t => clean.includes(t) || (t.length >= 2 && clean === t));
+    }
+
+    function matchesWholeBravePhrase(transcript) {
+      const clean = normalizePhrase(transcript);
+      if (!clean) return false;
+      const targets = [...activePhrase.acceptEn, ...activePhrase.acceptZh].map(normalizePhrase);
+      return targets.some(t => t && clean.includes(t));
+    }
+
+    function startUnifiedSpeechRecognition() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        showMicBlockedDiagnostic('SpeechRecognition API is not supported in this browser (try Chrome, Edge, or Safari on HTTPS).');
+        return;
+      }
+
+      isListening = true;
+      isSpeechInProgress = false;
+      recLangIdx = 0;
+      const orderedLangs = getOrderedRecLangs();
+
+      const micBtn = document.getElementById('micListenBtn');
+      const textEl = document.getElementById('liveTranscriptText');
+      const noteEl = document.getElementById('micStatusNote');
+
+      if (micBtn) {
+        micBtn.classList.add('mic-listening-pulse');
+        micBtn.textContent = '🛑 Listening... Tap to Stop 正在聆聽（點擊停止）';
+      }
+      if (textEl) textEl.textContent = 'Listening... 正在聆聽...';
+      if (noteEl) {
+        noteEl.textContent = 'Speak the whole phrase clearly! 請大聲並完整讀出上面的句子！';
+      }
 
       function launchSingleRecognizer() {
-        if (!isListeningSpeech) return;
-        const langObj = recognitionLangs[activeRecLangIdx % recognitionLangs.length];
-        const rec = new SpeechRecognition();
-        rec.lang = langObj.code;
-        rec.continuous = false;
-        rec.interimResults = true;
+        if (!isListening) return;
+        const lang = orderedLangs[recLangIdx % orderedLangs.length];
 
-        rec.onresult = (event) => {
-          if (!isListeningSpeech) return;
-          let combinedTranscript = '';
-          for (let i = event.resultIndex; i < event.results.length; i++) {
-            combinedTranscript += event.results[i][0].transcript + ' ';
-          }
-          const trimmed = combinedTranscript.trim();
-          if (!trimmed) return;
-
-          txBox.style.display = 'block';
-          const wholeTextEl = document.getElementById('liveSttWholeText');
-          if (wholeTextEl) {
-            wholeTextEl.textContent = `“${trimmed}”`;
-          }
-
-          const matched = checkPhraseMatch(trimmed);
-
-          if (matched) {
-            if (wholeTextEl) {
-              wholeTextEl.style.background = '#dcfce7';
-              wholeTextEl.style.borderColor = '#16a34a';
-              wholeTextEl.style.color = '#065f46';
-              wholeTextEl.textContent = `✅ “${trimmed}”`;
-            }
-            txBox.style.background = '#ecfdf5';
-            txBox.style.borderColor = '#34d399';
-            txBox.style.color = '#065f46';
-            heardLabel.textContent = `✅ Correct! 正確！`;
-            playPopSound(780);
-            boostBraveVoice(100);
-          } else {
-            if (wholeTextEl) {
-              wholeTextEl.style.background = '#ffffff';
-              wholeTextEl.style.borderColor = '#fbbf24';
-              wholeTextEl.style.color = '#92400e';
-            }
-            txBox.style.background = '#fffbeb';
-            txBox.style.borderColor = '#fbbf24';
-            txBox.style.color = '#92400e';
-            heardLabel.textContent = t('heardTryAgain');
-            const meterEl = document.getElementById('braveVoiceMeter');
-            if (meterEl) meterEl.style.width = '50%';
-          }
-        };
-
-        rec.onerror = (e) => {
-          const errCode = e && e.error ? e.error : 'mic-error';
-          if (errCode === 'not-allowed' || errCode === 'service-not-allowed' || errCode === 'audio-capture') {
-            micPermissionGranted = false;
-            note.textContent = t('micNoteError');
-            showMicDiagnostic(errCode);
-            stopSpeechRecognition();
-          }
-        };
-
-        rec.onend = () => {
-          if (isListeningSpeech && braveVoiceScore < 100) {
-            activeRecLangIdx++;
-            setTimeout(launchSingleRecognizer, 120);
-          }
-        };
-
-        activeSpeechRec = rec;
         try {
-          rec.start();
+          speechRec = new SpeechRecognition();
+          speechRec.lang = lang;
+          speechRec.continuous = true;
+          speechRec.interimResults = true;
+          speechRec.maxAlternatives = 3;
+
+          speechRec.onspeechstart = () => {
+            isSpeechInProgress = true;
+            const meter = document.getElementById('braveVoiceMeter');
+            if (meter) meter.style.width = '45%';
+          };
+
+          speechRec.onspeechend = () => {
+            isSpeechInProgress = false;
+          };
+
+          speechRec.onresult = (event) => {
+            if (!isListening) return;
+            isSpeechInProgress = true;
+
+            let fullSessionTranscript = '';
+            for (let i = 0; i < event.results.length; i++) {
+              fullSessionTranscript += event.results[i][0].transcript;
+            }
+            const cleanDisplay = fullSessionTranscript.trim();
+
+            if (cleanDisplay && textEl) {
+              // Single unified Speech-to-Text display without language labels
+              textEl.textContent = `“${cleanDisplay}”`;
+              const meter = document.getElementById('braveVoiceMeter');
+              if (meter) meter.style.width = '75%';
+            }
+
+            let matched = matchesWholeBravePhrase(cleanDisplay);
+            if (!matched) {
+              for (let i = event.resultIndex; i < event.results.length; i++) {
+                for (let j = 0; j < event.results[i].length; j++) {
+                  if (matchesWholeBravePhrase(event.results[i][j].transcript)) {
+                    matched = true;
+                    break;
+                  }
+                }
+                if (matched) break;
+              }
+            }
+
+            if (matched) {
+              isSpeechInProgress = false;
+              handleBravePhraseMatched(cleanDisplay);
+            }
+          };
+
+          speechRec.onerror = (e) => {
+            isSpeechInProgress = false;
+            const errCode = e.error || 'unknown';
+            if (errCode === 'not-allowed' || errCode === 'service-not-allowed') {
+              isListening = false;
+              stopSpeechRecognition(true);
+              showMicBlockedDiagnostic(
+                `SpeechRecognition (${errCode}): Browser blocked speech service (ensure page is served over https:// and microphone is allowed).`
+              );
+            } else if (errCode === 'audio-capture') {
+              isListening = false;
+              stopSpeechRecognition(true);
+              showMicBlockedDiagnostic(
+                'SpeechRecognition (audio-capture): No active microphone hardware found or another app is locking the mic.'
+              );
+            } else if (errCode === 'network') {
+              if (noteEl) {
+                noteEl.textContent = '⚠️ Network error reaching speech service. Please check your internet connection and try again! 語音服務連線異常，請檢查網絡連線後再試！';
+              }
+            } else if (errCode === 'no-speech') {
+              if (noteEl) {
+                noteEl.textContent = '🎤 No speech detected yet — speak closer and louder into the microphone! 未偵測到聲音，請靠近麥克風大聲讀出句子！';
+              }
+            }
+          };
+
+          speechRec.onend = () => {
+            if (isListening) {
+              if (!isSpeechInProgress) {
+                recLangIdx++;
+              }
+              isSpeechInProgress = false;
+              setTimeout(launchSingleRecognizer, 200);
+            }
+          };
+
+          speechRec.start();
         } catch (err) {
-          note.textContent = t('micNoteError');
-          showMicDiagnostic(err && err.name ? err.name : 'StartError');
-          stopSpeechRecognition();
+          isListening = false;
+          stopSpeechRecognition(true);
+          showMicBlockedDiagnostic(err.message || 'Failed to initialize SpeechRecognition.');
         }
       }
 
       launchSingleRecognizer();
     }
 
-    function stopSpeechRecognition(keepSuccessNote = false) {
-      isListeningSpeech = false;
-      if (micInterval) {
-        clearInterval(micInterval);
-        micInterval = null;
+    function stopSpeechRecognition(silent = false) {
+      isListening = false;
+      isSpeechInProgress = false;
+      if (speechRec) {
+        try { speechRec.abort(); } catch (_) {}
+        speechRec = null;
       }
-      if (activeSpeechRec) {
-        activeSpeechRec.onend = null;
-        try { activeSpeechRec.abort(); } catch (_) {
-          try { activeSpeechRec.stop(); } catch (__) {}
+      const micBtn = document.getElementById('micListenBtn');
+      if (micBtn) {
+        micBtn.classList.remove('mic-listening-pulse');
+        micBtn.textContent = '🎤 Speak into Microphone (粵語 / 普通話 / EN) 開咪說話';
+      }
+      if (!silent) {
+        const noteEl = document.getElementById('micStatusNote');
+        if (noteEl) {
+          noteEl.textContent = 'Microphone stopped. Tap again to speak! 麥克風已停止，點擊按鈕可再次說話。';
         }
-        activeSpeechRec = null;
+      }
+    }
+
+    function handleBravePhraseMatched(recognizedText) {
+      // Immediately stop sensing once whole phrase matches
+      stopSpeechRecognition(true);
+
+      const box = document.getElementById('speechTranscriptBox');
+      const textEl = document.getElementById('liveTranscriptText');
+      const noteEl = document.getElementById('micStatusNote');
+      const meter = document.getElementById('braveVoiceMeter');
+
+      if (meter) meter.style.width = '100%';
+      if (box) {
+        box.className = 'mt-3 bg-emerald-50 border-2 border-emerald-500 rounded-2xl p-4 transition-all';
+      }
+      if (textEl) {
+        textEl.className = 'min-h-[48px] flex items-center justify-center text-lg sm:text-2xl font-extrabold text-emerald-900 bg-emerald-100 rounded-xl px-4 py-2.5 border border-emerald-400';
+        textEl.textContent = `✅ “${recognizedText}”`;
+      }
+      if (noteEl) {
+        noteEl.className = 'text-sm sm:text-base font-extrabold text-emerald-800 mt-2';
+        noteEl.textContent = '✅ Correct! 正確！';
       }
 
-      const btn = document.getElementById('micListenBtn');
-      const note = document.getElementById('micStatusNote');
-      if (btn) btn.textContent = t('useMicBtn');
-      if (note && !keepSuccessNote) note.textContent = t('micNoteDefault');
+      document.getElementById('nextStepCertRow').style.display = 'block';
+      playCelebrationFanfare();
+      awardStar('brave');
+      speakGuideStep('finale_correct');
+    }
+
+    function goToBraveCertificate() {
+      playCelebrationFanfare();
+      document.getElementById('bravePracticeStage').style.display = 'none';
+      document.getElementById('braveCertificateStage').style.display = 'block';
+      const dateEl = document.getElementById('certDateDisplay');
+      if (dateEl) {
+        const today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+        dateEl.textContent = `Awarded on 頒發日期：${today}`;
+      }
+      speakGuideStep('cert_done');
+    }
+
+    function updateCertificateName(val) {
+      const display = document.getElementById('certChildNameDisplay');
+      if (display) {
+        display.textContent = val.trim() ? val.trim() : 'Brave Star 勇敢小勇士';
+      }
     }
 
     // =========================================================================
-    // 8. CONFETTI CELEBRATION ANIMATION
+    // 10. INITIALIZE ON WINDOW LOAD
     // =========================================================================
-    function launchConfetti() {
-      const canvas = document.getElementById('confettiCanvas');
-      const ctx = canvas.getContext('2d');
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-
-      const colors = ['#f87171', '#fbbf24', '#4ade80', '#38bdf8', '#c084fc', '#f472b6'];
-      const pieces = Array.from({ length: 70 }, () => ({
-        x: Math.random() * canvas.width,
-        y: -20 - Math.random() * 140,
-        r: 5 + Math.random() * 6,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        vy: 3 + Math.random() * 4,
-        vx: -2 + Math.random() * 4,
-        rot: Math.random() * Math.PI * 2
-      }));
-
-      let frame = 0;
-      function draw() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        pieces.forEach(p => {
-          p.x += p.vx;
-          p.y += p.vy;
-          p.rot += 0.08;
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rot);
-          ctx.fillStyle = p.color;
-          ctx.fillRect(-p.r, -p.r * 0.6, p.r * 2, p.r * 1.2);
-          ctx.restore();
-        });
-        frame++;
-        if (frame < 120) {
-          requestAnimationFrame(draw);
-        } else {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-        }
-      }
-      draw();
-    }
-
-    window.addEventListener('resize', () => {
-      const canvas = document.getElementById('confettiCanvas');
-      if (canvas) {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      }
-    });
-
     window.onload = function () {
       if ('speechSynthesis' in window) {
         window.speechSynthesis.getVoices();
+        window.speechSynthesis.onvoiceschanged = () => {
+          window.speechSynthesis.getVoices();
+        };
       }
-      applyTranslations();
+      renderSelectedPhrase();
+      currentGuideKey = 'hub';
+      setTimeout(() => {
+        speakGuideStep('hub');
+      }, 350);
     };
   </script>
 </body>
